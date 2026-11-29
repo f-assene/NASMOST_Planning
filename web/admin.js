@@ -309,7 +309,7 @@ async function githubSave(path, content, token) {
   if (g.status === 404) throw new Error("fichier introuvable dans le dépôt.");
   if (!g.ok) throw new Error("lecture impossible (" + g.status + ").");
   const sha = (await g.json()).sha;
-  const body = { message: `admin : edition manuelle de ${path}`, content: b64utf8(content), sha, branch: BRANCH };
+  const body = { message: `admin : edition manuelle de ${path} [skip ci]`, content: b64utf8(content), sha, branch: BRANCH };
   const p = await fetch(api, { method: "PUT", headers: { ...head, "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!p.ok) { const e = await p.json().catch(() => ({})); throw new Error(e.message || ("échec (" + p.status + ").")); }
   return (await p.json()).commit.sha;
