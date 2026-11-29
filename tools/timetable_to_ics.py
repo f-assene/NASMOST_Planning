@@ -606,6 +606,10 @@ def main(root: Path) -> int:
         target = root / dept / f"{dept}_{level}_{start:%d_%m}_{end:%d_%m_%Y}.ics"
         target.parent.mkdir(exist_ok=True)
         wanted.add(target.resolve())
+        # Emploi du temps édité à la main depuis la page d'administration : ne pas le régénérer
+        # (il porte le marqueur X-NASMOST-MANUAL et reste dans « wanted », donc il n'est pas supprimé).
+        if target.exists() and "X-NASMOST-MANUAL" in target.read_text(encoding="utf-8", errors="ignore"):
+            continue
         monday = start - dt.timedelta(days=start.weekday())
         label = source["path"] + (f" (page {source['page']})" if source["priority"] == 1 else "")
         try:

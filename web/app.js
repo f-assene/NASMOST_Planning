@@ -828,7 +828,7 @@ function renderAbout() {
 
 // ------------------------------------------------------------------ navigation
 async function renderAdminPage(periodKey) {
-  setTopbar({ title: lang === "en" ? "Statistics" : "Statistiques", subtitle: lang === "en" ? "Administration" : "Administration", back: true });
+  setTopbar({ title: "Administration", back: true });
   try {
     await new Promise((resolve, reject) => {
       if (window.renderAdmin) return resolve();
