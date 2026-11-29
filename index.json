@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T09:41:20Z",
+ "generated": "2026-11-29T10:03:55Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3546,20 +3546,20 @@
   {
    "path": "tools/timetable_to_ics.py",
    "type": "blob",
-   "sha": "eea4024310c006d683e06d84ce238fc9a442cc62",
-   "size": 32428
+   "sha": "a055f00ea9a934d3acd2b5938f2b5c9d4517b217",
+   "size": 32764
   },
   {
    "path": "web/admin.js",
    "type": "blob",
-   "sha": "0064aead6d473bcacc5aeebd43a93b88605bfb17",
-   "size": 12146
+   "sha": "07f69d744f1a53681ac40f14e189362134278067",
+   "size": 33274
   },
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "8ba1fe7246414765c54e2ce431aeb9625e9a9f27",
-   "size": 80278
+   "sha": "ee06ee687b4bd9d594fcb4222cf4d4913ca9027f",
+   "size": 80186
   },
   {
    "path": "web/apple-touch-icon.png",
