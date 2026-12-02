@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T16:16:31Z",
+ "generated": "2026-11-29T10:48:42Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -1703,8 +1703,8 @@
   {
    "path": "GOHM/GOHM_N4_30_11_06_12_2026.ics",
    "type": "blob",
-   "sha": "9407573b4bf1ff2e80144ab0a5f43dbf9961da43",
-   "size": 3438
+   "sha": "876a0b64e371702ce69d468e7218956c7038f31a",
+   "size": 3447
   },
   {
    "path": "GOHM/README.md",
@@ -1774,8 +1774,21 @@
   {
    "path": "NMSI/EDT_GNM_3_30_11_06_12_2026.docx",
    "type": "blob",
-   "sha": "6635ade9a5277172e504c37ceb361af63787b459",
-   "size": 43992,
+   "sha": "e2343060bc1168bb80a5e93c0c518b5635d7987e",
+   "size": 43110,
+   "week": [
+    "2026-11-30",
+    "2026-12-06"
+   ],
+   "departments": [
+    "NMSI"
+   ]
+  },
+  {
+   "path": "NMSI/EDT_GNM_3_30_11_06_12_2026.pdf",
+   "type": "blob",
+   "sha": "18de959e140927ce89fa1e31718169155929ef30",
+   "size": 121049,
    "week": [
     "2026-11-30",
     "2026-12-06"
@@ -1850,10 +1863,23 @@
    ]
   },
   {
+   "path": "NMSI/EDT_GNM_4_30_11_06_12_2026.docx",
+   "type": "blob",
+   "sha": "c1d032dc7bbfb059807e305a23cafb2d093ddc6e",
+   "size": 44418,
+   "week": [
+    "2026-11-30",
+    "2026-12-06"
+   ],
+   "departments": [
+    "NMSI"
+   ]
+  },
+  {
    "path": "NMSI/EDT_GNM_4_30_11_06_12_2026.pdf",
    "type": "blob",
-   "sha": "97404a2843ea7f5d4f1e9730616d5ef29a3d0df1",
-   "size": 133096,
+   "sha": "be07046eb71f1da22eaebcc2aefeff0c2acd0b7d",
+   "size": 124074,
    "week": [
     "2026-11-30",
     "2026-12-06"
@@ -1914,8 +1940,8 @@
   {
    "path": "NMSI/NMSI_N3_30_11_06_12_2026.ics",
    "type": "blob",
-   "sha": "83ea80c71639141bb24898ac72022ffd96370e61",
-   "size": 6688
+   "sha": "d435c6204e4f47099254426beb94044c5bd1d34e",
+   "size": 5200
   },
   {
    "path": "NMSI/NMSI_N4_02_11_08_11_2026.ics",
@@ -1956,8 +1982,8 @@
   {
    "path": "NMSI/NMSI_N4_30_11_06_12_2026.ics",
    "type": "blob",
-   "sha": "108422ff6aa20f6505eb881e4e810061c139fcf7",
-   "size": 5753
+   "sha": "52b5864ef23278c9f07d1561de4f6358ba5394d4",
+   "size": 6591
   },
   {
    "path": "NMSI/Projet d'Emp. du Temps 3GNM - 08-13_Juin. 26-6.docx",
@@ -2209,8 +2235,8 @@
   {
    "path": "PEM/PEM_N4_30_11_06_12_2026.ics",
    "type": "blob",
-   "sha": "4e3aa3a7d3b94163457c908b18c4ccaaa40a8cc7",
-   "size": 6566
+   "sha": "54415a3628481fda18dbeb16637f5d32292d6185",
+   "size": 6533
   },
   {
    "path": "PEM/README.md",
@@ -3478,8 +3504,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "09a5bddca0e9d332ecd01fe76442d2f021fd4ab8",
-   "size": 36757
+   "sha": "e83ad8cbf924bdf140d0ac5d825f5e96d5570143",
+   "size": 37176
   },
   {
    "path": "tools/annonce_version_web.txt",
@@ -3520,20 +3546,20 @@
   {
    "path": "tools/timetable_to_ics.py",
    "type": "blob",
-   "sha": "eea4024310c006d683e06d84ce238fc9a442cc62",
-   "size": 32428
+   "sha": "a055f00ea9a934d3acd2b5938f2b5c9d4517b217",
+   "size": 32764
   },
   {
    "path": "web/admin.js",
    "type": "blob",
-   "sha": "0064aead6d473bcacc5aeebd43a93b88605bfb17",
-   "size": 12146
+   "sha": "07f69d744f1a53681ac40f14e189362134278067",
+   "size": 33274
   },
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "8ba1fe7246414765c54e2ce431aeb9625e9a9f27",
-   "size": 80278
+   "sha": "ee06ee687b4bd9d594fcb4222cf4d4913ca9027f",
+   "size": 80186
   },
   {
    "path": "web/apple-touch-icon.png",
