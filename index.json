@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:54:46Z",
+ "generated": "2026-12-09T08:52:41Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -778,6 +778,19 @@
    ]
   },
   {
+   "path": "GMM/EDT_GMM_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "95825a909df41229b58ad1d8a7842ec0b7bd1d0d",
+   "size": 65741,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GMM"
+   ]
+  },
+  {
    "path": "GMM/EDT_GMM_3_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "e2aae6be00556ff16626396b0d001afb596dacae",
@@ -824,6 +837,19 @@
    "week": [
     "2026-12-07",
     "2026-12-13"
+   ],
+   "departments": [
+    "GMM"
+   ]
+  },
+  {
+   "path": "GMM/EDT_GMM_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "8d0702a7b62f43e055b359e92e3c783b5b6e8126",
+   "size": 64995,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "GMM"
@@ -920,6 +946,12 @@
    "size": 6959
   },
   {
+   "path": "GMM/GMM_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "caf59a52449df6aef9994cee42eab58548873552",
+   "size": 6365
+  },
+  {
    "path": "GMM/GMM_N3_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "ec882859aeaf62a3703d5033b6a616a80187a02e",
@@ -954,6 +986,12 @@
    "type": "blob",
    "sha": "9b89a2a8043dfe6f9995d650358934d4f3850afc",
    "size": 7094
+  },
+  {
+   "path": "GMM/GMM_N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "071d69f5f61b00384f0162c0e83ba0a9a6a37962",
+   "size": 6001
   },
   {
    "path": "GMM/GMM_N4_16_11_22_11_2026.ics",
@@ -2083,6 +2121,19 @@
    ]
   },
   {
+   "path": "NMSI/EDT_GNM_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "0f743494d1de668a0a800b65690245180b46a74c",
+   "size": 122386,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "NMSI"
+   ]
+  },
+  {
    "path": "NMSI/EDT_GNM_3_16_11_22_11_2026.docx",
    "type": "blob",
    "sha": "0b409739cc55779d1d2735239cc23a8e6a444d4b",
@@ -2168,6 +2219,19 @@
    "week": [
     "2026-11-09",
     "2026-11-15"
+   ],
+   "departments": [
+    "NMSI"
+   ]
+  },
+  {
+   "path": "NMSI/EDT_GNM_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "bd310593238239dd6424b20949234d36b779e726",
+   "size": 122408,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "NMSI"
@@ -2264,6 +2328,12 @@
    "size": 6413
   },
   {
+   "path": "NMSI/NMSI_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "878ceb24257fecf49d398731f83b0ca5df1b953a",
+   "size": 6447
+  },
+  {
    "path": "NMSI/NMSI_N3_15_06_21_06_2026.ics",
    "type": "blob",
    "sha": "1db890d2fe6665feaf538eda328c12e64e1d3f11",
@@ -2308,14 +2378,20 @@
   {
    "path": "NMSI/NMSI_N4_07_12_13_12_2026.ics",
    "type": "blob",
-   "sha": "f5ee85dfa7eb1dbb7c85f99b5bab2b7865f8c230",
-   "size": 4562
+   "sha": "0fe1ca367925719da3913551b01627b247f7b13c",
+   "size": 3999
   },
   {
    "path": "NMSI/NMSI_N4_09_11_15_11_2026.ics",
    "type": "blob",
    "sha": "bf75ad1652d321ad1fa29dee1805410517874974",
    "size": 7987
+  },
+  {
+   "path": "NMSI/NMSI_N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "6bf8d189df0d06e87b943a0629de1b733fe8a96e",
+   "size": 6199
   },
   {
    "path": "NMSI/NMSI_N4_16_11_22_11_2026.ics",
@@ -2667,7 +2743,7 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "211272fef5a506ffdd572bbed4fbcf36d8215b10",
+   "sha": "1fe5e0a53c79a6a2c4a739f405ea04637d4c7e8a",
    "size": 6214
   },
   {
@@ -2729,6 +2805,19 @@
    ]
   },
   {
+   "path": "SGMP/EDT_SGMP_1_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "743415d194c6f8f6ec66909820d9ca79548c5e58",
+   "size": 482931,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "SGMP"
+   ]
+  },
+  {
    "path": "SGMP/EDT_SGMP_1_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "f9ce65f6ce671a7dc1d094c8d12cf42950976765",
@@ -2775,6 +2864,19 @@
    "week": [
     "2026-11-02",
     "2026-11-08"
+   ],
+   "departments": [
+    "SGMP"
+   ]
+  },
+  {
+   "path": "SGMP/EDT_SGMP_2_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "f8b94f13717e6b58875747b0c0181d81efb4dd67",
+   "size": 480267,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "SGMP"
@@ -2857,6 +2959,12 @@
    "size": 4495
   },
   {
+   "path": "SGMP/SGMP_N1_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "ca9d49d62fddbeb5311952a127376d45e3248eaf",
+   "size": 6176
+  },
+  {
    "path": "SGMP/SGMP_N1_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "5c6532e1c808186767ca51cbd614d3808ed24286",
@@ -2891,6 +2999,12 @@
    "type": "blob",
    "sha": "5af78e245a8259ee139188b99dbe0eef448f6de6",
    "size": 5168
+  },
+  {
+   "path": "SGMP/SGMP_N2_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "a621b39a931a88b0cb7c0bfafa9d90b82c4773ef",
+   "size": 6679
   },
   {
    "path": "SGMP/SGMP_N2_16_11_22_11_2026.ics",
@@ -3254,6 +3368,19 @@
    ]
   },
   {
+   "path": "STMO/EDT_STMO_1_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "a3fadbf85944a6e67181e05cc9e40acd0d2b409b",
+   "size": 170344,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "STMO"
+   ]
+  },
+  {
    "path": "STMO/EDT_STMO_1_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "4acd5aaf4914fb608cab215688dfe1cf7f4e3e83",
@@ -3326,6 +3453,19 @@
    "week": [
     "2026-11-09",
     "2026-11-15"
+   ],
+   "departments": [
+    "STMO"
+   ]
+  },
+  {
+   "path": "STMO/EDT_STMO_2_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "48032f825a4ee33ca962ace0471080aab9a64e38",
+   "size": 164495,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "STMO"
@@ -3448,6 +3588,12 @@
    "size": 5251
   },
   {
+   "path": "STMO/STMO_N1_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "0068657bb3b64540cab3bca35f42628058f0f879",
+   "size": 7792
+  },
+  {
    "path": "STMO/STMO_N1_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "4d01bee725b10f0cbfc6407e7f2fdeebeee72e49",
@@ -3488,6 +3634,12 @@
    "type": "blob",
    "sha": "34fc16ea56f1a96853f4776300577493a9fb5626",
    "size": 6912
+  },
+  {
+   "path": "STMO/STMO_N2_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "a6544885d33698cfec04b5a1250f2fb0c64c1f36",
+   "size": 5246
   },
   {
    "path": "STMO/STMO_N2_16_11_21_11_2026.ics",
@@ -3980,8 +4132,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "e2d813b5b1622a654820c9c23fb380dc8e64867e",
-   "size": 42610
+   "sha": "21ad29c4fa03b45eea8ba0481d9f5d9dfbd9d938",
+   "size": 44278
   },
   {
    "path": "tools/annonce_version_web.txt",
