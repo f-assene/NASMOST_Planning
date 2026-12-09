@@ -1,0 +1,196 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ENSTMO NASMOST Planning//timetable_to_ics//FR
+X-NASMOST-GENERATED:timetable_to_ics
+X-NASMOST-SOURCE:ANCR/EDT_ANCR_3_07_12_12_12_2026.docx
+BEGIN:VEVENT
+UID:ancr-n3-20261207t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261207T073000
+DTEND;TZID=Africa/Douala:20261207T123000
+CATEGORIES:ANCR-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261208t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261208T073000
+DTEND;TZID=Africa/Douala:20261208T123000
+CATEGORIES:ANCR-N3
+SUMMARY:Technologie de Construction navale et Construction Mécanique
+DESCRIPTION:Cours de Technologie de Construction navale et Construction Mé
+ canique (ACN-3212)\navec Dr NNAR /Dr ATANGANA
+LOCATION:Campus Ebouyè\, Salle 2
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261209t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261209T073000
+DTEND;TZID=Africa/Douala:20261209T123000
+CATEGORIES:ANCR-N3
+SUMMARY:Technologie de Construction navale et Construction Mécanique
+DESCRIPTION:Cours de Technologie de Construction navale et Construction Mé
+ canique (ACN-3212)\navec Dr NNAR /Dr ATANGANA
+LOCATION:Campus Ebouyè\, Salle 2
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261210t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261210T073000
+DTEND;TZID=Africa/Douala:20261210T123000
+CATEGORIES:ANCR-N3
+SUMMARY:Connaissances générales du navire
+DESCRIPTION:Cours de Connaissances générales du navire (ACN-3111)\navec P
+ r PANDONG / Dr NGATCHA A350
+LOCATION:Campus Ebouyè
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261211t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261211T073000
+DTEND;TZID=Africa/Douala:20261211T123000
+CATEGORIES:ANCR-N3
+SUMMARY:Connaissances générales du navire
+DESCRIPTION:Cours de Connaissances générales du navire (ACN-3111)\navec P
+ r PANDONG / Dr NGATCHA A350
+LOCATION:Campus Ebouyè
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261212t0730@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261212T073000
+DTEND;TZID=Africa/Douala:20261212T123000
+CATEGORIES:ANCR-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261207t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261207T130000
+DTEND;TZID=Africa/Douala:20261207T170000
+CATEGORIES:ANCR-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261208t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261208T130000
+DTEND;TZID=Africa/Douala:20261208T170000
+CATEGORIES:ANCR-N3
+SUMMARY:Technologie de Construction navale et Construction Mécanique
+DESCRIPTION:Cours de Technologie de Construction navale et Construction Mé
+ canique (ACN-3212)\navec Dr NNAR /Dr ATANGANA
+LOCATION:Campus Ebouyè\, Salle 2
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261209t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261209T130000
+DTEND;TZID=Africa/Douala:20261209T170000
+CATEGORIES:ANCR-N3
+SUMMARY:Technologie de Construction navale et Construction Mécanique
+DESCRIPTION:Cours de Technologie de Construction navale et Construction Mé
+ canique (ACN-3212)\navec Dr NNAR /Dr ATANGANA
+LOCATION:Campus Ebouyè\, Salle 2
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Technologie de Construction navale et Construction Mécanique d
+ ans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261210t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261210T130000
+DTEND;TZID=Africa/Douala:20261210T170000
+CATEGORIES:ANCR-N3
+SUMMARY:Connaissances générales du navire
+DESCRIPTION:Cours de Connaissances générales du navire (ACN-3111)\navec P
+ r PANDONG / Dr NGATCHA A350
+LOCATION:Campus Ebouyè
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261211t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261211T130000
+DTEND;TZID=Africa/Douala:20261211T170000
+CATEGORIES:ANCR-N3
+SUMMARY:Connaissances générales du navire
+DESCRIPTION:Cours de Connaissances générales du navire (ACN-3111)\navec P
+ r PANDONG / Dr NGATCHA A350
+LOCATION:Campus Ebouyè
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Connaissances générales du navire dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ancr-n3-20261212t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261212T130000
+DTEND;TZID=Africa/Douala:20261212T170000
+CATEGORIES:ANCR-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+END:VCALENDAR

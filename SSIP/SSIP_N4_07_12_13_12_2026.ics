@@ -1,0 +1,213 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ENSTMO NASMOST Planning//timetable_to_ics//FR
+X-NASMOST-GENERATED:timetable_to_ics
+X-NASMOST-SOURCE:SSIP/EDT_SSIP_4_07_12_13_12_2026.pdf
+X-NASMOST-EC:classe=SSIP-N4;prevus=10;acheves=4;programmes=7;restants=6
+BEGIN:VEVENT
+UID:ssip-n4-20261207t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261207T070000
+DTEND;TZID=Africa/Douala:20261207T120000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261208t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261208T070000
+DTEND;TZID=Africa/Douala:20261208T120000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261209t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261209T070000
+DTEND;TZID=Africa/Douala:20261209T120000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261210t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261210T070000
+DTEND;TZID=Africa/Douala:20261210T120000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261211t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261211T070000
+DTEND;TZID=Africa/Douala:20261211T120000
+CATEGORIES:SSIP-N4
+SUMMARY:Évaluation de la sûreté des installations portuaires et des plat
+ eformes pétrolières (EIES & PGES)
+DESCRIPTION:Cours de Évaluation de la sûreté des installations portuaire
+ s et des plateformes pétrolières (EIES & PGES) (SIP-4151)\navec Pr MBOG 
+ MBOG Ing. ONDIGUI MENGUE
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Évaluation de la sûreté des installations portuaires et des 
+ plateformes pétrolières (EIES & PGES) dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Évaluation de la sûreté des installations portuaires et des 
+ plateformes pétrolières (EIES & PGES) dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261212t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261212T070000
+DTEND;TZID=Africa/Douala:20261212T120000
+CATEGORIES:SSIP-N4
+SUMMARY:des plateformes pétrolières et des opérations maritimes
+DESCRIPTION:Cours de des plateformes pétrolières et des opérations marit
+ imes (SIP-4142)\navec Ingénierie de la sécurité Ing MENDOUGA
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261213t0700@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261213T070000
+DTEND;TZID=Africa/Douala:20261213T120000
+CATEGORIES:SSIP-N4
+SUMMARY:des plateformes pétrolières et des opérations maritimes
+DESCRIPTION:Cours de des plateformes pétrolières et des opérations marit
+ imes (SIP-4142)\navec Ingénierie de la sécurité Ing MENDOUGA
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261207t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261207T130000
+DTEND;TZID=Africa/Douala:20261207T170000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261208t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261208T130000
+DTEND;TZID=Africa/Douala:20261208T170000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261209t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261209T130000
+DTEND;TZID=Africa/Douala:20261209T170000
+CATEGORIES:SSIP-N4
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261210t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261210T130000
+DTEND;TZID=Africa/Douala:20261210T170000
+CATEGORIES:SSIP-N4
+SUMMARY:Évaluation de la sûreté des installations portuaires et des plat
+ eformes pétrolières (EIES & PGES)
+DESCRIPTION:Cours de Évaluation de la sûreté des installations portuaire
+ s et des plateformes pétrolières (EIES & PGES) (SIP-4151)\navec Pr MBOG 
+ MBOG Ing. ONDIGUI MENGUE
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Évaluation de la sûreté des installations portuaires et des 
+ plateformes pétrolières (EIES & PGES) dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261211t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261211T130000
+DTEND;TZID=Africa/Douala:20261211T170000
+CATEGORIES:SSIP-N4
+SUMMARY:Évaluation de la sûreté des installations portuaires et des plat
+ eformes pétrolières (EIES & PGES)
+DESCRIPTION:Cours de Évaluation de la sûreté des installations portuaire
+ s et des plateformes pétrolières (EIES & PGES) (SIP-4151)\navec Pr MBOG 
+ MBOG Ing. ONDIGUI MENGUE
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Évaluation de la sûreté des installations portuaires et des 
+ plateformes pétrolières (EIES & PGES) dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261212t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261212T130000
+DTEND;TZID=Africa/Douala:20261212T170000
+CATEGORIES:SSIP-N4
+SUMMARY:des plateformes pétrolières et des opérations maritimes
+DESCRIPTION:Cours de des plateformes pétrolières et des opérations marit
+ imes (SIP-4142)\navec Ingénierie de la sécurité Ing MENDOUGA
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ssip-n4-20261213t1300@nasmost-planning
+DTSTAMP:20261204T105446Z
+DTSTART;TZID=Africa/Douala:20261213T130000
+DTEND;TZID=Africa/Douala:20261213T170000
+CATEGORIES:SSIP-N4
+SUMMARY:des plateformes pétrolières et des opérations maritimes
+DESCRIPTION:Cours de des plateformes pétrolières et des opérations marit
+ imes (SIP-4142)\navec Ingénierie de la sécurité Ing MENDOUGA
+LOCATION:Campus Ebouyè\, Salle 3
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:des plateformes pétrolières et des opérations maritimes dans
+  15 min
+END:VALARM
+END:VEVENT
+END:VCALENDAR
