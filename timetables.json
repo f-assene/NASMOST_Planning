@@ -117,6 +117,24 @@
   "ics": "GCO/GCO_N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "GCO/EDT_GCO_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GCO",
+  "level": "N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GCO/GCO_N3_14_12_20_12_2026.ics"
+ },
+ {
+  "source": "GCO/EDT_GCO_3_21_12_23_12_2026.pdf",
+  "scan": false,
+  "department": "GCO",
+  "level": "N3",
+  "start": "2026-12-21",
+  "end": "2026-12-23",
+  "ics": "GCO/GCO_N3_21_12_23_12_2026.ics"
+ },
+ {
   "source": "GCO/EDT_GCO_3_23_11_29_11_2026.pdf",
   "scan": false,
   "department": "GCO",
@@ -151,6 +169,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "GCO/GCO_N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "GCO/EDT_GCO_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GCO",
+  "level": "N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GCO/GCO_N4_14_12_20_12_2026.ics"
  },
  {
   "source": "GCO/EDT_GCO_4_16_11_22_11_2026.pdf",
@@ -225,6 +252,15 @@
   "ics": "GEM/GEM_N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "GEM/EDT_GEM_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GEM",
+  "level": "N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GEM/GEM_N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "GEM/EDT_GEM_3_16_11_22_11_2026.pdf",
   "scan": false,
   "department": "GEM",
@@ -268,6 +304,15 @@
   "start": "2026-12-07",
   "end": "2026-12-13",
   "ics": "GEM/GEM_N4_07_12_13_12_2026.ics"
+ },
+ {
+  "source": "GEM/EDT_GEM_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GEM",
+  "level": "N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GEM/GEM_N4_14_12_20_12_2026.ics"
  },
  {
   "source": "GEM/EDT_GEM_4_16_11_22_11_2026.pdf",
