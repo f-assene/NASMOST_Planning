@@ -1,0 +1,214 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ENSTMO NASMOST Planning//timetable_to_ics//FR
+X-NASMOST-GENERATED:timetable_to_ics
+X-NASMOST-SOURCE:GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf
+BEGIN:VEVENT
+UID:gohm-n3-20261214t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261214T073000
+DTEND;TZID=Africa/Douala:20261214T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Géodésie\, SIG et cartographie appliquée
+DESCRIPTION:Cours de Géodésie\, SIG et cartographie appliquée (OHM-3112)
+ \navec Pr. ABESSOLO\nCM : 15 h\, TD : 12 h\, TP : 9 h\, TPE : 9 h
+LOCATION:Campus Ebouyè\, Salle: 4
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Géodésie\, SIG et cartographie appliquée dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Géodésie\, SIG et cartographie appliquée dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261215t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261215T073000
+DTEND;TZID=Africa/Douala:20261215T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Géodésie\, SIG et cartographie appliquée
+DESCRIPTION:Cours de Géodésie\, SIG et cartographie appliquée (OHM-3112)
+ \navec Pr. ABESSOLO\nCM : 15 h\, TD : 12 h\, TP : 9 h\, TPE : 9 h
+LOCATION:Campus Ebouyè\, Salle: 4
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Géodésie\, SIG et cartographie appliquée dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Géodésie\, SIG et cartographie appliquée dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261216t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261216T073000
+DTEND;TZID=Africa/Douala:20261216T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261217t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261217T073000
+DTEND;TZID=Africa/Douala:20261217T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261218t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261218T073000
+DTEND;TZID=Africa/Douala:20261218T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261219t0730@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261219T073000
+DTEND;TZID=Africa/Douala:20261219T123000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 30 min
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261214t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261214T130000
+DTEND;TZID=Africa/Douala:20261214T170000
+CATEGORIES:GOHM-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261215t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261215T130000
+DTEND;TZID=Africa/Douala:20261215T170000
+CATEGORIES:GOHM-N3
+SUMMARY:ETUDES
+DESCRIPTION:Heures creuses
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261216t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261216T130000
+DTEND;TZID=Africa/Douala:20261216T170000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261217t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261217T130000
+DTEND;TZID=Africa/Douala:20261217T170000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261218t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261218T130000
+DTEND;TZID=Africa/Douala:20261218T170000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gohm-n3-20261219t1300@nasmost-planning
+DTSTAMP:20261210T095412Z
+DTSTART;TZID=Africa/Douala:20261219T130000
+DTEND;TZID=Africa/Douala:20261219T170000
+CATEGORIES:GOHM-N3
+SUMMARY:Océanographie biologique et microbiologie
+DESCRIPTION:Cours de Océanographie biologique et microbiologie (OHM-3122)\
+ navec Dr.BILOUNGA\nCM : 20 h\, TD : 00 h\, TP : 16 h\, TPE : 09 h
+LOCATION:Campus Ebouyè\, Salle : 6
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Océanographie biologique et microbiologie dans 15 min
+END:VALARM
+END:VEVENT
+END:VCALENDAR

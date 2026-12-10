@@ -891,6 +891,15 @@
   "ics": "GMP/GMP_GSE-N4_30_11_06_12_2026.ics"
  },
  {
+  "source": "GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GOHM",
+  "level": "N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GOHM/GOHM_N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "GOHM/EDT_GHOM_4_16_11_21_11_2026.pdf",
   "scan": false,
   "department": "GOHM",
