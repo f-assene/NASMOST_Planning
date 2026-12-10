@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:23:56Z",
+ "generated": "2026-12-10T14:27:05Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -2880,6 +2880,19 @@
    ]
   },
   {
+   "path": "PEM/EDT_PEM_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "c1176c1064058ad05ec50b0c8a9eb72347ceb67c",
+   "size": 285034,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "PEM"
+   ]
+  },
+  {
    "path": "PEM/EDT_PEM_3_30_11_05_12_2026.pdf",
    "type": "blob",
    "sha": "44671cf0a0f22d75d02a16e402d97d4f463158ee",
@@ -2913,6 +2926,19 @@
    "week": [
     "2026-12-07",
     "2026-12-13"
+   ],
+   "departments": [
+    "PEM"
+   ]
+  },
+  {
+   "path": "PEM/EDT_PEM_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "449614aa57dea4d4edcc28973497ccb97f8f6285",
+   "size": 282990,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "PEM"
@@ -2964,6 +2990,12 @@
    "size": 8122
   },
   {
+   "path": "PEM/PEM_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "30c329e571c234bccf5a2a8cb21adc62f41b7ec0",
+   "size": 7746
+  },
+  {
    "path": "PEM/PEM_N3_30_11_06_12_2026.ics",
    "type": "blob",
    "sha": "b61042df0a98eee4868bbcb9b80070a0070ac5d9",
@@ -2980,6 +3012,12 @@
    "type": "blob",
    "sha": "f6babb5cb936213aaa864e2485b8392e375fc7d7",
    "size": 7998
+  },
+  {
+   "path": "PEM/PEM_N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "f02d0772faf81566996d4e417b0091b6597f3a4a",
+   "size": 7110
   },
   {
    "path": "PEM/PEM_N4_16_11_22_11_2026.ics",
@@ -3028,7 +3066,7 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "1d8654a50973acc76129bcc286fd925a32c7e503",
+   "sha": "045e73b264711b5bc1b6fec0379c27eb2f01fa42",
    "size": 6128
   },
   {
@@ -4455,8 +4493,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "743c5f469417b082a4b1d46d7e2384fc80d48bd5",
-   "size": 47843
+   "sha": "c10aacaa2035c88e6793d32be0902dd8504c2d4c",
+   "size": 48253
   },
   {
    "path": "tools/annonce_version_web.txt",
