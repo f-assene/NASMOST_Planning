@@ -1,6 +1,8 @@
-# Fichiers créés par Windows lors d'une copie vers WSL
+# Fichiers créés par Windows/OfficeWriter lors d'une copie vers WSL
 *:Zone.Identifier
 *Zone.Identifier
+*:WPSSyncID
+*update.sh
 __pycache__/
 web/feeds/
 
