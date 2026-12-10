@@ -2,11 +2,11 @@
 
 Mis à jour automatiquement à chaque dépôt. Les fichiers en erreur ne sont pas publiés ; tous les autres le sont.
 
-**177 emploi(s) du temps publié(s), 32 version(s) signée(s), 1 erreur(s).**
+**177 emploi(s) du temps publié(s), 32 version(s) signée(s), 0 erreur(s).**
 
 ## Erreurs (fichier non publié)
 
-- `SSIP/EDT_SSIP_3_07_12_13_12_2026.pdf` : page 2 : tableau de l'emploi du temps introuvable
+Aucun.
 
 ## Avertissements
 
