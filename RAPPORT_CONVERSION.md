@@ -2,11 +2,10 @@
 
 Mis à jour automatiquement à chaque dépôt. Les fichiers en erreur ne sont pas publiés ; tous les autres le sont.
 
-**176 emploi(s) du temps publié(s), 32 version(s) signée(s), 2 erreur(s).**
+**177 emploi(s) du temps publié(s), 32 version(s) signée(s), 1 erreur(s).**
 
 ## Erreurs (fichier non publié)
 
-- `GOHM/EDT_GHOM_4_14_12_20_12_2026.pdf` : niveau introuvable (ex. « NIVEAU : SGMP 1 » dans l'en-tête)
 - `SSIP/EDT_SSIP_3_07_12_13_12_2026.pdf` : page 2 : tableau de l'emploi du temps introuvable
 
 ## Avertissements
