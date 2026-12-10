@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:07:56Z",
+ "generated": "2026-12-10T10:15:43Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3028,8 +3028,8 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "e7d70f3988bd092e3e5eac0fa897a7fde0a387ff",
-   "size": 6214
+   "sha": "1d8654a50973acc76129bcc286fd925a32c7e503",
+   "size": 6128
   },
   {
    "path": "README.md",
@@ -3346,8 +3346,8 @@
   {
    "path": "SSIP/EDT_SSIP_3_07_12_13_12_2026.pdf",
    "type": "blob",
-   "sha": "331a65e0c3cdb208f8b524bbaabd47ee846bed84",
-   "size": 180872,
+   "sha": "5cc6b576eb4909ef5cceb8ff511929df94166f05",
+   "size": 169197,
    "week": [
     "2026-12-07",
     "2026-12-13"
@@ -3522,8 +3522,8 @@
   {
    "path": "SSIP/SSIP_N3_07_12_13_12_2026.ics",
    "type": "blob",
-   "sha": "dabf9c5eeddcedff243ca4f566fdd26b8fc8a42e",
-   "size": 8079
+   "sha": "e7e6a990bbf18dc5143625d19dea119428c9a026",
+   "size": 8070
   },
   {
    "path": "SSIP/SSIP_N3_14_12_20_12_2026.ics",
