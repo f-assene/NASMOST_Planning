@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T09:47:10Z",
+ "generated": "2026-12-10T09:54:12Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -2109,14 +2109,21 @@
   {
    "path": "GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf",
    "type": "blob",
-   "sha": "bb5bcfa6e8aaed0d2c8baeba9cf678eee79e0fb3",
-   "size": 209689
+   "sha": "f815e15ba9c8d8197e97bd2a09a349ce181b4a1b",
+   "size": 209827,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GOHM"
+   ]
   },
   {
    "path": "GOHM/EDT_GHOM_4_14_12_20_12_2026.pdf",
    "type": "blob",
-   "sha": "2795f6c8c20a4aadc546ae8b8af239e3a03d8a5e",
-   "size": 260086
+   "sha": "d38abdce74e36b7513b59913ecbe4bc365ae5a7d",
+   "size": 260304
   },
   {
    "path": "GOHM/EDT_GHOM_4_16_11_21_11_2026.pdf",
@@ -2272,6 +2279,12 @@
    "type": "blob",
    "sha": "f0dbb8656bf933dc445823ad977c46bba118fb5e",
    "size": 7551
+  },
+  {
+   "path": "GOHM/GOHM_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "103a2bf3e48ac3e53dba75b9962fc857e7353b69",
+   "size": 7067
   },
   {
    "path": "GOHM/GOHM_N3_30_11_06_12_2026.ics",
@@ -3002,8 +3015,8 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "bef26a7773ef1ad7084c4c3c7e482257cffa708d",
-   "size": 6426
+   "sha": "5c1de1f963bcce072b969a034575413e5ff72004",
+   "size": 6320
   },
   {
    "path": "README.md",
@@ -4429,8 +4442,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "cd5c2f5c5944faa70224044fb0870b315f68259a",
-   "size": 47423
+   "sha": "edba39c4cded13ca602177baedb09234ca26b90c",
+   "size": 47633
   },
   {
    "path": "tools/annonce_version_web.txt",
