@@ -2,10 +2,12 @@
 
 Mis à jour automatiquement à chaque dépôt. Les fichiers en erreur ne sont pas publiés ; tous les autres le sont.
 
-**165 emploi(s) du temps publié(s), 32 version(s) signée(s), 1 erreur(s).**
+**175 emploi(s) du temps publié(s), 32 version(s) signée(s), 3 erreur(s).**
 
 ## Erreurs (fichier non publié)
 
+- `GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf` : niveau introuvable (ex. « NIVEAU : SGMP 1 » dans l'en-tête)
+- `GOHM/EDT_GHOM_4_14_12_20_12_2026.pdf` : niveau introuvable (ex. « NIVEAU : SGMP 1 » dans l'en-tête)
 - `SSIP/EDT_SSIP_3_07_12_13_12_2026.pdf` : page 2 : tableau de l'emploi du temps introuvable
 
 ## Avertissements
@@ -22,6 +24,8 @@ Mis à jour automatiquement à chaque dépôt. Les fichiers en erreur ne sont pa
 - `GCO/EDT_GCO_4_30_11_06_12_2026.pdf` : GCO N4 du 30/11/2026 existe aussi dans GCO/EDT_GCO_4_07_12_13_12_2026.pdf : ce fichier-ci est utilisé
 - `GCO/EDT_GNM_3_07_12_13_12_2026.pdf` : emploi du temps de NMSI N3 : le fichier .ics est rangé dans NMSI/
 - `GCO/EDT_GNM_4_07_12_13_12_2026.pdf` : emploi du temps de NMSI N4 : le fichier .ics est rangé dans NMSI/
+- `GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf` : les dates du nom (14/12 au 20/12/2026) diffèrent de l'en-tête (14/12 au 19/12/2026) : l'en-tête est utilisé
+- `GOHM/EDT_GHOM_4_14_12_20_12_2026.pdf` : les dates du nom (14/12 au 20/12/2026) diffèrent de l'en-tête (14/12 au 19/12/2026) : l'en-tête est utilisé
 - `GOHM/EDT_GHOM_4_19_10_25_10_2026.docx` : les dates du nom (19/10 au 25/10/2026) diffèrent de l'en-tête (19/10 au 24/10/2026) : l'en-tête est utilisé
 - `GOHM/EDT_GOHM_3_30_11_05_12_2026.pdf` : les dates du nom (30/11 au 05/12/2026) diffèrent de l'en-tête (30/11 au 06/12/2026) : l'en-tête est utilisé
 - `GOHM/EDT_GOHM_4_16_11_21_11_2026.pdf` : GOHM N4 du 16/11/2026 existe aussi dans GOHM/EDT_GHOM_4_16_11_21_11_2026.pdf : ce fichier-ci est utilisé

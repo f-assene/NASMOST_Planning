@@ -9,6 +9,15 @@
   "ics": "ANCR/ANCR_N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "ANCR/EDT_ANCR_3_14_12_20_12_2026.docx",
+  "scan": false,
+  "department": "ANCR",
+  "level": "N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "ANCR/ANCR_N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "ANCR/EDT_ANCR_3_23_11_29_11_2026.docx",
   "scan": false,
   "department": "ANCR",
@@ -52,6 +61,15 @@
   "start": "2026-11-06",
   "end": "2026-11-12",
   "ics": "ANCR/ANCR_N4_06_11_12_11_2026.ics"
+ },
+ {
+  "source": "ANCR/EDT_ANCR_4_14_12_20_12_2026.docx",
+  "scan": false,
+  "department": "ANCR",
+  "level": "N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "ANCR/ANCR_N4_14_12_20_12_2026.ics"
  },
  {
   "source": "ANCR/EDT_ANCR_4_16_11_22_11_2026.docx",
@@ -504,6 +522,15 @@
   "ics": "GMP/GMP_GLP-N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GLP_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GLP-N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GLP-N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "GMP/EDT_GLP_3_16_11_22_11_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -556,6 +583,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "GMP/GMP_GLP-N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GLP_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GLP-N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GLP-N4_14_12_20_12_2026.ics"
  },
  {
   "source": "GMP/EDT_GLP_4_16_11_22_11_2026.pdf",
@@ -612,6 +648,15 @@
   "ics": "GMP/GMP_GOP-N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GOP_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GOP-N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GOP-N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "GMP/EDT_GOP_3_16_11_22_11_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -664,6 +709,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "GMP/GMP_GOP-N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GOP_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GOP-N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GOP-N4_14_12_20_12_2026.ics"
  },
  {
   "source": "GMP/EDT_GOP_4_16_11_22_11_2026.pdf",
@@ -720,6 +774,15 @@
   "ics": "GMP/GMP_GSE-N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GSE_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GSE-N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GSE-N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "GMP/EDT_GSE_3_16_11_22_11_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -772,6 +835,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "GMP/GMP_GSE-N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GSE_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GSE-N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "GMP/GMP_GSE-N4_14_12_20_12_2026.ics"
  },
  {
   "source": "GMP/EDT_GSE_4_16_11_22_11_2026.pdf",
@@ -1341,6 +1413,15 @@
   "ics": "SSIP/SSIP_N3_07_12_13_12_2026.ics"
  },
  {
+  "source": "SSIP/EDT_SSIP_3_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "SSIP",
+  "level": "N3",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "SSIP/SSIP_N3_14_12_20_12_2026.ics"
+ },
+ {
   "source": "SSIP/EDT_SSIP_3_30_11_06_12_2026.pdf",
   "scan": false,
   "department": "SSIP",
@@ -1375,6 +1456,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "SSIP/SSIP_N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "SSIP/EDT_SSIP_4_14_12_20_12_2026.pdf",
+  "scan": false,
+  "department": "SSIP",
+  "level": "N4",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "ics": "SSIP/SSIP_N4_14_12_20_12_2026.ics"
  },
  {
   "source": "SSIP/EDT_SSIP_4_16_11_22_11_2026.pdf",

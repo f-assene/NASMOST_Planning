@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T16:58:16Z",
+ "generated": "2026-12-10T09:33:08Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -12,6 +12,12 @@
    "type": "blob",
    "sha": "2a37ebfdd68d54728ade8a8ffc167f61806da47d",
    "size": 6030
+  },
+  {
+   "path": "ANCR/ANCR_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "35c626b454c85ff57158e01fd4d6d311699b6394",
+   "size": 5954
   },
   {
    "path": "ANCR/ANCR_N3_23_11_29_11_2026.ics",
@@ -42,6 +48,12 @@
    "type": "blob",
    "sha": "138fe168b1dc0e7ff347de0a3667bc2b72f80bb3",
    "size": 6951
+  },
+  {
+   "path": "ANCR/ANCR_N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "5154d249623bd73089e30358e595b09722a83ffe",
+   "size": 6355
   },
   {
    "path": "ANCR/ANCR_N4_16_11_22_11_2026.ics",
@@ -75,6 +87,19 @@
    "week": [
     "2026-12-07",
     "2026-12-13"
+   ],
+   "departments": [
+    "ANCR"
+   ]
+  },
+  {
+   "path": "ANCR/EDT_ANCR_3_14_12_20_12_2026.docx",
+   "type": "blob",
+   "sha": "a6fcf7eab4d41d9620c8eca849bca2097859695c",
+   "size": 67736,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "ANCR"
@@ -127,6 +152,19 @@
    "week": [
     "2026-11-06",
     "2026-11-12"
+   ],
+   "departments": [
+    "ANCR"
+   ]
+  },
+  {
+   "path": "ANCR/EDT_ANCR_4_14_12_20_12_2026.docx",
+   "type": "blob",
+   "sha": "01e500d44af0807d43902039b7bea9ad0b0314d7",
+   "size": 67275,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "ANCR"
@@ -1194,6 +1232,19 @@
    ]
   },
   {
+   "path": "GMP/EDT_GLP_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "5fea6be47e44293423ca0c514bc5c0b0de6f16c6",
+   "size": 228016,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
    "path": "GMP/EDT_GLP_3_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "1c7905ec15720fa6560a0caac989ff6c5c1e52ae",
@@ -1266,6 +1317,19 @@
    "week": [
     "2026-11-09",
     "2026-11-15"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
+   "path": "GMP/EDT_GLP_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "2bc7cd39970353ee55ca1c324a329ddfe25e5430",
+   "size": 226994,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "GMP"
@@ -1350,6 +1414,19 @@
    ]
   },
   {
+   "path": "GMP/EDT_GOP_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "5fea6be47e44293423ca0c514bc5c0b0de6f16c6",
+   "size": 228016,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
    "path": "GMP/EDT_GOP_3_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "1c7905ec15720fa6560a0caac989ff6c5c1e52ae",
@@ -1422,6 +1499,19 @@
    "week": [
     "2026-11-09",
     "2026-11-15"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
+   "path": "GMP/EDT_GOP_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "8be7bf5e6ad62b2836200d8c2cadf4f47901ef10",
+   "size": 226301,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "GMP"
@@ -1506,6 +1596,19 @@
    ]
   },
   {
+   "path": "GMP/EDT_GSE_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "5fea6be47e44293423ca0c514bc5c0b0de6f16c6",
+   "size": 228016,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
    "path": "GMP/EDT_GSE_3_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "1c7905ec15720fa6560a0caac989ff6c5c1e52ae",
@@ -1584,6 +1687,19 @@
    ]
   },
   {
+   "path": "GMP/EDT_GSE_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "9928d618c72449bce859830ec1919e95b06dade8",
+   "size": 226501,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "GMP"
+   ]
+  },
+  {
    "path": "GMP/EDT_GSE_4_16_11_22_11_2026.pdf",
    "type": "blob",
    "sha": "4e5c84d845794d1337ff5ca2f9617afe3b8f4c5a",
@@ -1655,6 +1771,12 @@
    "size": 6907
   },
   {
+   "path": "GMP/GMP_GLP-N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "a778ff0ef7d802a9b1db49ded3c997200d77fb7d",
+   "size": 6546
+  },
+  {
    "path": "GMP/GMP_GLP-N3_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "40c6c8955385c5de2728f120f3ed1aec5597b5cf",
@@ -1689,6 +1811,12 @@
    "type": "blob",
    "sha": "c4a9e1f060ea9164e56a2a3db16dee126075eeb6",
    "size": 6706
+  },
+  {
+   "path": "GMP/GMP_GLP-N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "3f42cef44549ea160dabc1ec97eb72d578952323",
+   "size": 5446
   },
   {
    "path": "GMP/GMP_GLP-N4_16_11_22_11_2026.ics",
@@ -1727,6 +1855,12 @@
    "size": 6907
   },
   {
+   "path": "GMP/GMP_GOP-N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "85b07e303cf7f4a499386c85f90b926d169f48fc",
+   "size": 6546
+  },
+  {
    "path": "GMP/GMP_GOP-N3_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "11321629883294000beb4170b5ee6bb0e6939b33",
@@ -1761,6 +1895,12 @@
    "type": "blob",
    "sha": "cd044d0e4019759547facbbcba7f318b0a375f89",
    "size": 6351
+  },
+  {
+   "path": "GMP/GMP_GOP-N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "ccacc58a7d4b5f7580377e392f221c1fa39caed4",
+   "size": 6463
   },
   {
    "path": "GMP/GMP_GOP-N4_16_11_22_11_2026.ics",
@@ -1799,6 +1939,12 @@
    "size": 6907
   },
   {
+   "path": "GMP/GMP_GSE-N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "42805dce4338d78f8f37d9eec41154f781e5a5b9",
+   "size": 6546
+  },
+  {
    "path": "GMP/GMP_GSE-N3_16_11_22_11_2026.ics",
    "type": "blob",
    "sha": "2991f2cb2f2e84fce87750df5a75430e48ea401a",
@@ -1833,6 +1979,12 @@
    "type": "blob",
    "sha": "7c89e3a6b45a6f70ab3b64b3e6feea3327db84a8",
    "size": 7043
+  },
+  {
+   "path": "GMP/GMP_GSE-N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "55695ad9d9e7ad42b0973496e08b88e493e255ac",
+   "size": 6417
   },
   {
    "path": "GMP/GMP_GSE-N4_16_11_22_11_2026.ics",
@@ -1953,6 +2105,18 @@
     "GMP"
    ],
    "signed": true
+  },
+  {
+   "path": "GOHM/EDT_GHOM_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "9b34a98a7ca807765156c9e4dbab54bdb3acc336",
+   "size": 199069
+  },
+  {
+   "path": "GOHM/EDT_GHOM_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "59277c6ba27d24affb923fcdcab4705ed011c12c",
+   "size": 250383
   },
   {
    "path": "GOHM/EDT_GHOM_4_16_11_21_11_2026.pdf",
@@ -2838,8 +3002,8 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "f12e662e30e868011906956d2edfc2ac89ac276a",
-   "size": 6214
+   "sha": "cc307a7eaae1fcedfdb2f48f85fdf40b1740a0ae",
+   "size": 6736
   },
   {
    "path": "README.md",
@@ -3167,6 +3331,19 @@
    ]
   },
   {
+   "path": "SSIP/EDT_SSIP_3_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "aeef1bf6a47f9c6f02949021a4e217a074b8d4b1",
+   "size": 178777,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "departments": [
+    "SSIP"
+   ]
+  },
+  {
    "path": "SSIP/EDT_SSIP_3_30_11_06_12_2026.pdf",
    "type": "blob",
    "sha": "8d3fcbeb290e3153815a64d4bf73daac5246040f",
@@ -3213,6 +3390,19 @@
    "week": [
     "2026-11-09",
     "2026-11-15"
+   ],
+   "departments": [
+    "SSIP"
+   ]
+  },
+  {
+   "path": "SSIP/EDT_SSIP_4_14_12_20_12_2026.pdf",
+   "type": "blob",
+   "sha": "e120498fbceae9fccb9cfc55f918689d266cbdb4",
+   "size": 180595,
+   "week": [
+    "2026-12-14",
+    "2026-12-20"
    ],
    "departments": [
     "SSIP"
@@ -3310,6 +3500,12 @@
    "size": 8079
   },
   {
+   "path": "SSIP/SSIP_N3_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "d4c38312cee4e65a0c4d67224d6d5913ee08f740",
+   "size": 5073
+  },
+  {
    "path": "SSIP/SSIP_N3_30_11_06_12_2026.ics",
    "type": "blob",
    "sha": "a351a9c052872b721beb13b9a1f5e06e9f6e4328",
@@ -3332,6 +3528,12 @@
    "type": "blob",
    "sha": "232250c6940e9ec2275cd3ce07505e4903e38921",
    "size": 8192
+  },
+  {
+   "path": "SSIP/SSIP_N4_14_12_20_12_2026.ics",
+   "type": "blob",
+   "sha": "340fafb8c8d69d6583e70bf49d2431109e7b3846",
+   "size": 7078
   },
   {
    "path": "SSIP/SSIP_N4_16_11_22_11_2026.ics",
@@ -4227,8 +4429,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "c23362ae82cd0b9b3de69c2b7825d9c9882ea485",
-   "size": 45303
+   "sha": "cd5c2f5c5944faa70224044fb0870b315f68259a",
+   "size": 47423
   },
   {
    "path": "tools/annonce_version_web.txt",
