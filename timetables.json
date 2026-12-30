@@ -387,6 +387,15 @@
   "ics": "GMM/GMM_N4_02_11_08_11_2026.ics"
  },
  {
+  "source": "GMM/EDT_GMM_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMM",
+  "level": "N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMM/GMM_N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "GMM/EDT_GMM_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "GMM",
@@ -439,6 +448,15 @@
   "start": "2026-11-09",
   "end": "2026-11-15",
   "ics": "GMM/GMM_N4_09_11_15_11_2026.ics"
+ },
+ {
+  "source": "GMM/EDT_GMM_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMM",
+  "level": "N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMM/GMM_N4_04_01_10_01_2027.ics"
  },
  {
   "source": "GMM/EDT_GMM_4_07_12_13_12_2026.pdf",
@@ -513,6 +531,15 @@
   "ics": "GMM/GMM_N4_30_11_06_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GLP_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GLP-N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GLP-N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "GMP/EDT_GLP_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -565,6 +592,15 @@
   "start": "2026-11-02",
   "end": "2026-11-08",
   "ics": "GMP/GMP_GLP-N4_02_11_08_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GLP_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GLP-N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GLP-N4_04_01_10_01_2027.ics"
  },
  {
   "source": "GMP/EDT_GLP_4_07_12_13_12_2026.pdf",
@@ -639,6 +675,15 @@
   "ics": "GMP/GMP_GLP-N4_30_11_06_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GOP_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GOP-N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GOP-N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "GMP/EDT_GOP_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -691,6 +736,15 @@
   "start": "2026-11-02",
   "end": "2026-11-08",
   "ics": "GMP/GMP_GOP-N4_02_11_08_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GOP_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GOP-N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GOP-N4_04_01_10_01_2027.ics"
  },
  {
   "source": "GMP/EDT_GOP_4_07_12_13_12_2026.pdf",
@@ -765,6 +819,15 @@
   "ics": "GMP/GMP_GOP-N4_30_11_06_12_2026.ics"
  },
  {
+  "source": "GMP/EDT_GSE_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GSE-N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GSE-N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "GMP/EDT_GSE_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "GMP",
@@ -817,6 +880,15 @@
   "start": "2026-11-02",
   "end": "2026-11-08",
   "ics": "GMP/GMP_GSE-N4_02_11_08_11_2026.ics"
+ },
+ {
+  "source": "GMP/EDT_GSE_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GMP",
+  "level": "GSE-N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GMP/GMP_GSE-N4_04_01_10_01_2027.ics"
  },
  {
   "source": "GMP/EDT_GSE_4_07_12_13_12_2026.pdf",
@@ -1017,6 +1089,15 @@
   "ics": "NMSI/NMSI_N3_22_06_28_06_2026.ics"
  },
  {
+  "source": "NMSI/EDT_GNM_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "NMSI",
+  "level": "N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "NMSI/NMSI_N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "NMSI/EDT_GNM_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "NMSI",
@@ -1078,6 +1159,15 @@
   "start": "2026-11-02",
   "end": "2026-11-08",
   "ics": "NMSI/NMSI_N4_02_11_08_11_2026.ics"
+ },
+ {
+  "source": "NMSI/EDT_GNM_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "NMSI",
+  "level": "N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "NMSI/NMSI_N4_04_01_10_01_2027.ics"
  },
  {
   "source": "NMSI/EDT_GNM_4_07_12_13_12_2026.pdf",
@@ -1440,7 +1530,7 @@
   "ics": "SGMP/SGMP_N2_26_10_01_11_2026.ics"
  },
  {
-  "source": "SSIP/EDT_SSIP_3_07_12_13_12_2026.pdf",
+  "source": "SSIP/EDT_SSIP_3_07_12_13_12_2026(1).pdf",
   "scan": false,
   "department": "SSIP",
   "level": "N3",
