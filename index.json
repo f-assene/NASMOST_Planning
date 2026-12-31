@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T23:46:42Z",
+ "generated": "2026-12-31T13:50:46Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3256,7 +3256,7 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "a0cf3b4b8bccc884e49423be299674749fdb7776",
+   "sha": "fd7aff2156075fde09e71c5ccdb9879d928c2167",
    "size": 6128
   },
   {
@@ -3312,6 +3312,19 @@
    "week": [
     "2026-03-09",
     "2026-03-15"
+   ],
+   "departments": [
+    "SGMP"
+   ]
+  },
+  {
+   "path": "SGMP/EDT_SGMP_1_04_01_10_01_2027.pdf",
+   "type": "blob",
+   "sha": "ebfdf412c98db25059a718281f5ba5933b714777",
+   "size": 483939,
+   "week": [
+    "2027-01-04",
+    "2027-01-10"
    ],
    "departments": [
     "SGMP"
@@ -3464,6 +3477,12 @@
    "type": "blob",
    "sha": "673851d68ca969bd007fef88a7130bebe96b0fcf",
    "size": 4981
+  },
+  {
+   "path": "SGMP/SGMP_N1_04_01_10_01_2027.ics",
+   "type": "blob",
+   "sha": "66c9225cfaef48f7ff7140e464c5b9572191a224",
+   "size": 7411
   },
   {
    "path": "SGMP/SGMP_N1_09_03_15_03_2026.ics",
@@ -4683,8 +4702,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "fe80bbb923b8428720f27006061639a65c7270e2",
-   "size": 50362
+   "sha": "4be4526dfab8d502b790279eb62e8d30f46c2997",
+   "size": 50572
   },
   {
    "path": "tools/annonce_version_web.txt",
