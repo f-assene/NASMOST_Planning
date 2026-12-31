@@ -1008,6 +1008,15 @@
   "ics": "GOHM/GOHM_N4_23_11_28_11_2026.ics"
  },
  {
+  "source": "GOHM/EDT_GOHM_3_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GOHM",
+  "level": "N3",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GOHM/GOHM_N3_04_01_10_01_2027.ics"
+ },
+ {
   "source": "GOHM/EDT_GOHM_3_07_12_13_12_2026.pdf",
   "scan": false,
   "department": "GOHM",
@@ -1033,6 +1042,15 @@
   "start": "2026-11-02",
   "end": "2026-11-08",
   "ics": "GOHM/GOHM_N4_02_11_08_11_2026.ics"
+ },
+ {
+  "source": "GOHM/EDT_GOHM_4_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "GOHM",
+  "level": "N4",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "GOHM/GOHM_N4_04_01_10_01_2027.ics"
  },
  {
   "source": "GOHM/EDT_GOHM_4_07_12_13_12_2026.pdf",
