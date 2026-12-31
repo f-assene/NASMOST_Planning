@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T16:31:29Z",
+ "generated": "2026-12-31T16:47:06Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -590,6 +590,19 @@
    "signed": true
   },
   {
+   "path": "GEM/EDT_GEM_3_04_01_10_01_2027.pdf",
+   "type": "blob",
+   "sha": "8a2b7473570e2124eae1f77b9d88f25f4eaa6fc2",
+   "size": 523043,
+   "week": [
+    "2027-01-04",
+    "2027-01-10"
+   ],
+   "departments": [
+    "GEM"
+   ]
+  },
+  {
    "path": "GEM/EDT_GEM_3_07_12_13_12_2026.pdf",
    "type": "blob",
    "sha": "55b415a5c3cdbf76a16c89f0e439cc75c5a40f2a",
@@ -662,6 +675,19 @@
    "week": [
     "2026-11-02",
     "2026-11-08"
+   ],
+   "departments": [
+    "GEM"
+   ]
+  },
+  {
+   "path": "GEM/EDT_GEM_4_04_01_10_01_2027.pdf",
+   "type": "blob",
+   "sha": "00a45556109b9bced18ca2b29c7f265dda9efe8d",
+   "size": 525600,
+   "week": [
+    "2027-01-04",
+    "2027-01-10"
    ],
    "departments": [
     "GEM"
@@ -759,6 +785,12 @@
    ]
   },
   {
+   "path": "GEM/GEM_N3_04_01_10_01_2027.ics",
+   "type": "blob",
+   "sha": "8ae7f5716864127f0543a744761c0b0b62ed0940",
+   "size": 11357
+  },
+  {
    "path": "GEM/GEM_N3_07_12_13_12_2026.ics",
    "type": "blob",
    "sha": "dff0da263a856fc760941051866132ae2d2be12a",
@@ -793,6 +825,12 @@
    "type": "blob",
    "sha": "082ad6dedd9c04c833e9dfe816176167509cf5be",
    "size": 11396
+  },
+  {
+   "path": "GEM/GEM_N4_04_01_10_01_2027.ics",
+   "type": "blob",
+   "sha": "d1bbbf1758cf28e6c5e70dfb892fd435ab9e9e2a",
+   "size": 10817
   },
   {
    "path": "GEM/GEM_N4_07_12_13_12_2026.ics",
@@ -3294,7 +3332,7 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "6b04e47158c57146d8a130b46e9e07120e796e53",
+   "sha": "404c05207889e05cf43087f3c1ea0d143037bf0d",
    "size": 6128
   },
   {
@@ -4759,8 +4797,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "f98b0ee983b906e26871e0566a3a0521152de0a5",
-   "size": 51202
+   "sha": "1625f24c2cc550a14f53eb7073e1a0f7fc86decd",
+   "size": 51612
   },
   {
    "path": "tools/annonce_version_web.txt",
