@@ -1440,6 +1440,15 @@
   "ics": "SGMP/SGMP_N2_09_03_15_03_2026.ics"
  },
  {
+  "source": "SGMP/EDT_SGMP_1_04_01_10_01_2027.pdf",
+  "scan": false,
+  "department": "SGMP",
+  "level": "N1",
+  "start": "2027-01-04",
+  "end": "2027-01-10",
+  "ics": "SGMP/SGMP_N1_04_01_10_01_2027.ics"
+ },
+ {
   "source": "SGMP/EDT_SGMP_1_14_12_20_12_2026.pdf",
   "scan": false,
   "department": "SGMP",
