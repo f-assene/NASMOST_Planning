@@ -6,9 +6,9 @@
  *    cache si le réseau manque.
  * Changer VERSION à chaque modification de l'interface pour que les téléphones la rechargent.
  */
-const VERSION = "nasmost-web-1.4";
+const VERSION = "nasmost-web-1.4b";
 const SHELL = [
-  "./", "index.html", "style.css", "photo.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
+  "./", "index.html", "style.css", "photo.js", "mer.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "welcome.webp", "logo-enstmo.webp", "logo-ueb.webp", "cote.webp",
 ];
 

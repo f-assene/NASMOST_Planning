@@ -7,7 +7,7 @@ l'onglet **GMP** de l'application NASMOST Planning.
 
 | Code | Filière |
 |---|---|
-| `GSE` | Gestion Environnementale et Sécurité |
+| `GSE` | Gestion de la Sécurité Environnementale |
 | `GOP` | Gestion des Opérations Portuaires |
 | `GLP` | Gestion de la Logistique Portuaire et Ingénierie de la Supply Chain |
 

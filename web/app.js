@@ -28,7 +28,7 @@ const DEPARTMENTS = [
   { code: "GEM", fr: "Génie Énergétique de Marine", en: "Marine Energy Engineering", levels: LEVELS_PRO },
   { code: "GMM", fr: "Génie Mécanique de Marine", en: "Marine Mechanical Engineering", levels: LEVELS_PRO },
   { code: "GMP", fr: "Gestion Maritime et Portuaire", en: "Maritime and Port Management", levels: LEVELS_PRO, tracks: [
-    { code: "GSE", fr: "Gestion Environnementale et Sécurité", en: "Environmental Management and Safety" },
+    { code: "GSE", fr: "Gestion de la Sécurité Environnementale", en: "Environmental Safety Management" },
     { code: "GOP", fr: "Gestion des Opérations Portuaires", en: "Port Operations Management" },
     { code: "GLP", fr: "Gestion de la Logistique Portuaire et Ingénierie de la Supply Chain", en: "Port Logistics Management and Supply Chain Engineering" },
   ] },
@@ -95,7 +95,7 @@ const TEXTS = {
     version: "Version", versionText: `Version web ${VERSION}`, apk: "Télécharger l'app Android (avec alarmes)", admin: "Administration · statistiques",
     roles: ["Contributeur et coordinateur du développement de SEA-FORWARD", "Formateur en Python et en modélisation aux écoles d'été GGOSSS (Gulf of Guinea Ocean Sciences Summer School)", "Formateur du cours 3 du MOOC « Fundamentals of Ocean Forecasting » (FutureLearn)"],
     changelog: [
-      "Version 1.4 — janvier 2027\n• Nouvelle page d'accueil avec toutes les rubriques, et une bannière photo pour chacune\n• Une vraie photo par département : navire océanographique, aquaculture, terminal, cale sèche… ; l'eau y suit la houle prévue à Kribi\n• La semaine d'un coup d'œil sur la photo : touchez une séance pour y aller\n• Séance en cours : temps restant en direct\n• Glissez le doigt pour changer de semaine\n• Nouvelle ouverture, sur l'affiche de l'école\n• Administration : jeton GitHub mieux protégé",
+      "Version 1.4 — janvier 2027\n• Nouvelle page d'accueil : port de Kribi, rubriques en couleurs, et une bannière photo pour chacune\n• Mer et météo à Kribi sur la page d'accueil : marées (pleines et basses mers), vagues, vent, pluie et lune, du jour et des 5 jours suivants, mises à jour chaque matin à 4 h\n• Une vraie photo par département : navire océanographique, aquaculture, terminal, cale sèche… ; l'eau y suit la houle prévue à Kribi\n• La semaine d'un coup d'œil sur la photo, une couleur par moment : touchez une séance pour y aller\n• Intitulé de chaque matière dans la couleur de sa barre\n• Filière GSE : Gestion de la Sécurité Environnementale\n• Séance en cours : temps restant en direct\n• Glissez le doigt pour changer de semaine\n• Nouvelle ouverture, sur l'affiche de l'école\n• Administration : jeton GitHub mieux protégé",
       "Version 1.3.2 — novembre 2026\n• Seul le PDF officiel scanné et signé de l'emploi du temps est proposé",
       "Version 1.3.1 — octobre 2026\n• Loupe de recherche : une séance de cours par intitulé, code, enseignant, salle, classe ou jour, dans toutes les classes ; toucher un résultat ouvre l'emploi du temps de la classe sur le bon jour\n• Emplois du temps mieux lus : plus d'espace parasite après é, è, ë ; cours d'une case découpée en plusieurs lignes lus en entier",
       "Version web — 20 octobre 2026\n• NASMOST Planning dans le navigateur : emplois du temps, annonces, actualités, opportunités, espaces étudiants et Mon parcours",
@@ -156,7 +156,7 @@ const TEXTS = {
     version: "Version", versionText: `Web version ${VERSION}`, apk: "Download the Android app (with alarms)", admin: "Administration · statistics",
     roles: ["Contributor to and coordinator of the development of SEA-FORWARD", "Instructor in Python and numerical modelling at the GGOSSS summer schools (Gulf of Guinea Ocean Sciences Summer School)", "Instructor for Course 3 of the MOOC “Fundamentals of Ocean Forecasting” (FutureLearn)"],
     changelog: [
-      "Version 1.4 — January 2027\n• New home page with every section, and a photo banner for each\n• A real photo for each department: research vessel, fish farm, terminal, dry dock…; its water follows the swell forecast off Kribi\n• The week at a glance on the photo: tap a session to go there\n• Session in progress: time left, live\n• Swipe to change week\n• New opening, on the school's poster\n• Administration: better protected GitHub token",
+      "Version 1.4 — January 2027\n• New home page: port of Kribi, colourful sections, and a photo banner for each\n• Sea and weather at Kribi on the home page: tides (high and low water), waves, wind, rain and moon, for today and the next 5 days, updated every morning at 4:00\n• A real photo for each department: research vessel, fish farm, terminal, dry dock…; its water follows the swell forecast off Kribi\n• The week at a glance on the photo, one colour for each moment: tap a session to go there\n• Each course title in the colour of its bar\n• GSE programme: Environmental Safety Management\n• Session in progress: time left, live\n• Swipe to change week\n• New opening, on the school's poster\n• Administration: better protected GitHub token",
       "Version 1.3.2 — November 2026\n• Only the scanned and signed official timetable PDF is offered",
       "Version 1.3.1 — October 2026\n• Search (magnifying glass): find a class session by title, code, lecturer, room, class or day, across every class; tapping a result opens the class timetable on the right day\n• Timetables read more accurately: no more stray space after é, è, ë; sessions in a cell split over several lines read in full",
       "Web version — 20 October 2026\n• NASMOST Planning in the browser: timetables, announcements, news, opportunities, student spaces and My academic path",
@@ -174,13 +174,13 @@ const SCENE_TEXTS = {
     left: (d) => `encore ${d}`, now: (c, d) => `Encore ${d} : ${c}`, next: (d, h) => `Prochaine séance : ${d} à ${h}`, in: (d) => `Prochaine séance dans ${d}`,
     over: (n) => `Semaine terminée, ${n} séance${n > 1 ? "s" : ""}`, none: "Aucune séance cette semaine", plan: (n) => `${n} séance${n > 1 ? "s" : ""} cette semaine`,
     sea: (h, p) => `Mer à Kribi : ${h} m, ${p} s`, seaTitle: "Houle prévue au large de Kribi (modèle, Open-Meteo). Ne pas utiliser pour naviguer.",
-    strip: "Séances de la semaine", tones: { past: "Jours passés", done: "Faite aujourd'hui", now: "En cours", next: "Prochaine", later: "À venir" }, welcome: (n) => (n ? `Bienvenue ${n}` : "Bienvenue"), planning: "Planning des cours", anyDept: (n) => `${n} départements`, fresh: "nouveau", wish: "Bonne année 2027", wishText: "NASMOST Planning vous souhaite une année de réussite, en salle comme en mer.", wishAlt: "Carte de vœux. Chers enseignants, responsables administratifs, personnels et étudiants, que 2027 vous apporte, à vous et à vos familles, santé, paix et réussite. Merci pour le chemin parcouru. Gardons ensemble le cap. Pr. Achille PANDONG, Directeur de l'ENSTMO.", states: { done: "faite", now: "en cours", next: "à venir" }, credits: "Photos", days: ["L", "M", "M", "J", "V", "S", "D"],
+    strip: "Séances de la semaine", tones: { past: "Jours passés", done: "Faite aujourd'hui", now: "En cours", next: "Prochaine", later: "À venir" }, welcome: (n) => (n ? `Bienvenue ${n}` : "Bienvenue"), slogan: ["De Kribi pour conquérir le monde !", "ENSTMO"], planning: "Planning des cours", anyDept: (n) => `${n} départements`, fresh: "nouveau", wish: "Bonne année 2027", wishText: "NASMOST Planning vous souhaite une année de réussite, en salle comme en mer.", wishAlt: "Carte de vœux. Chers enseignants, responsables administratifs, personnels et étudiants, que 2027 vous apporte, à vous et à vos familles, santé, paix et réussite. Merci pour le chemin parcouru. Gardons ensemble le cap. Pr. Achille PANDONG, Directeur de l'ENSTMO.", states: { done: "faite", now: "en cours", next: "à venir" }, credits: "Photos", days: ["L", "M", "M", "J", "V", "S", "D"],
   },
   en: {
     left: (d) => `${d} left`, now: (c, d) => `${d} left: ${c}`, next: (d, h) => `Next session: ${d} at ${h}`, in: (d) => `Next session in ${d}`,
     over: (n) => `Week complete, ${n} session${n > 1 ? "s" : ""}`, none: "No sessions this week", plan: (n) => `${n} session${n > 1 ? "s" : ""} this week`,
     sea: (h, p) => `Sea at Kribi: ${h} m, ${p} s`, seaTitle: "Swell forecast off Kribi (model, Open-Meteo). Not for navigation.",
-    strip: "Sessions of the week", tones: { past: "Past days", done: "Done today", now: "In progress", next: "Next", later: "Coming up" }, welcome: (n) => (n ? `Welcome ${n}` : "Welcome"), planning: "Class timetable", anyDept: (n) => `${n} departments`, fresh: "new", wish: "Happy New Year 2027", wishText: "NASMOST Planning wishes you a successful year, in class and at sea.", wishAlt: "Greeting card. Dear lecturers, administrative officers, staff and students, may 2027 bring you and your families health, peace and success. Thank you for the journey so far. Let us stay the course, together. Pr. Achille PANDONG, Director of NASMOST.", states: { done: "done", now: "in progress", next: "to come" }, credits: "Photos", days: ["M", "T", "W", "T", "F", "S", "S"],
+    strip: "Sessions of the week", tones: { past: "Past days", done: "Done today", now: "In progress", next: "Next", later: "Coming up" }, welcome: (n) => (n ? `Welcome ${n}` : "Welcome"), slogan: ["From Kribi to conquer the world!", "NASMOST"], planning: "Class timetable", anyDept: (n) => `${n} departments`, fresh: "new", wish: "Happy New Year 2027", wishText: "NASMOST Planning wishes you a successful year, in class and at sea.", wishAlt: "Greeting card. Dear lecturers, administrative officers, staff and students, may 2027 bring you and your families health, peace and success. Thank you for the journey so far. Let us stay the course, together. Pr. Achille PANDONG, Director of NASMOST.", states: { done: "done", now: "in progress", next: "to come" }, credits: "Photos", days: ["M", "T", "W", "T", "F", "S", "S"],
   },
 };
 const S = () => SCENE_TEXTS[lang];
@@ -590,6 +590,12 @@ function currentSea() {
 }
 const HOME_PHOTO = innerWidth >= 760 ? "ACCUEILG" : "ACCUEIL"; // port de Kribi, cadré pour l'écran
 const PHOTO_ORDER = [HOME_PHOTO, ...DEPARTMENTS.map((d) => d.code)]; // sens du glissement d'une photo à l'autre
+/** Mer et météo à Kribi : préparées chaque jour à 4 h ; relues au retour sur l'application. */
+async function loadForecast() {
+  try { state.forecast = JSON.parse(await fetchText("feeds/previsions.json")); } catch { return; }
+  const el = $("seaPanel"); if (el) NasmostSea.show(el, state.forecast, lang, T().locale);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && state.forecast && Date.now() - Date.parse(state.forecast.generated) > 24 * 3600e3) loadForecast(); });
 /** Page d'accueil : le nom enregistré dans « Mon parcours », puis une entrée par rubrique. */
 function renderHome() {
   const t = T(), x = S(), profile = store.get("profile", {}), dept = byCode(profile.department), day = fmt(new Date(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -598,9 +604,10 @@ function renderHome() {
     ["parcours", "school", t.menuParcours], ["accueil", "compass", t.menuWelcome, unseen("accueil")], ["assistance", "help", t.menuHelp, unseen("assistance")],
     ["campus", "people", t.menuCampus, unseen("campus")], ["recherche", "search", t.search], ["infos", "info", t.menuAbout, aboutUnseen()]];
   const main = $("main"); main.className = "main home";
-  main.innerHTML = `<div class="scene"></div><div class="home-in"><div class="home-head"><h2>${esc(x.welcome((profile.name || "").trim()))}</h2><p>${esc(day.charAt(0).toUpperCase() + day.slice(1))}</p></div>` +
+  main.innerHTML = `<div class="scene"></div><div class="home-in"><div class="home-head"><h2>${esc(x.welcome((profile.name || "").trim()))}</h2><p>${esc(day.charAt(0).toUpperCase() + day.slice(1))}</p><p class="slogan">${esc(x.slogan[0])}<b>${esc(x.slogan[1])}</b></p></div>` +
     `<nav class="tiles"><a class="tile wide" href="#/planning">${svg("planning")}<span>${esc(x.planning)}<small>${esc(dept ? `${deptName(dept)}${profile.level ? `, ${profile.level}` : ""}` : x.anyDept(DEPARTMENTS.length))}</small></span>${svg("right")}</a>` +
-    tiles.map(([page, icon, label, isNew]) => `<a class="tile" href="#/${page}">${svg(icon)}<span>${esc(label)}</span>${isNew ? `<i class="badge" role="img" aria-label="${esc(x.fresh)}"></i>` : ""}</a>`).join("") + `</nav></div>`;
+    tiles.map(([page, icon, label, isNew]) => `<a class="tile t-${page}" href="#/${page}">${svg(icon)}${svg(icon)}<span>${esc(label)}</span>${isNew ? `<i class="badge" role="img" aria-label="${esc(x.fresh)}"></i>` : ""}</a>`).join("") + `</nav><section class="sea-panel" id="seaPanel"></section></div>`;
+  NasmostSea.show($("seaPanel"), state.forecast, lang, t.locale);
   main.querySelector(".wide").onclick = () => { if (dept) { state.dept = dept.code; store.set("dept", dept.code); } }; // sa filière d'abord
   sceneCanvas.setAttribute("aria-hidden", "true"); main.querySelector(".scene").prepend(sceneCanvas);
   const sea = currentSea(); if (sea) NasmostPhoto.sea(sea);
@@ -1158,6 +1165,7 @@ async function start() {
   try { await loadIndex(); } catch { $("main").innerHTML = `<div class="empty">${esc(T().syncError)}</div>`; return; }
   try { state.feeds = JSON.parse(await fetchText("feeds/opportunites.json")); } catch { state.feeds = null; }
   try { state.sea = JSON.parse(await fetchText("feeds/mer.json")); } catch { state.sea = null; } // mer par défaut
+  loadForecast();
   const week = pickDefaultWeek(state.weeks, todayDate()); state.weekStart = week ? week.start : null;
   render(); if (opening.ready) opening.ready();
 }

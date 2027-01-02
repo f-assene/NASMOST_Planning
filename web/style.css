@@ -120,14 +120,42 @@ a { color: var(--main); }
 .home-head { min-height: 286px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 108px; padding: 12px; background: #fff; color: var(--text); text-decoration: none; border-radius: 6px; font-size: 14.5px; line-height: 1.2; font-weight: 620; font-stretch: 92%; transition: background-color .15s; }
-.tile:hover { background: var(--shoal); }
-.tile:active { background: #D3E3EC; }
-.tile svg { width: 30px; height: 30px; flex: none; fill: #146C94; }
-.tile .badge { position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+/* Chaque rubrique a sa couleur, son logo et un motif : le logo en filigrane sur une vague */
+.tile:not(.wide) { --t: #146C94; overflow: hidden; color: #fff; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 16C20 2 40 2 60 14S100 26 120 10V40H0z' fill='%23000' fill-opacity='.13'/%3E%3Cpath d='M0 28C22 16 42 18 64 27S104 34 120 24V40H0z' fill='%23000' fill-opacity='.13'/%3E%3C/svg%3E") 0 100% / 100% 46% no-repeat var(--t); transition: filter .15s; }
+.tile:not(.wide):hover { filter: brightness(1.1); } .tile:not(.wide):active { filter: brightness(.9); }
+.tile.t-annonces { --t: #BF4410; } .tile.t-opportunites { --t: #8C5A00; } .tile.t-actualites { --t: #1D68AE; }
+.tile.t-parcours { --t: #6B41A6; } .tile.t-accueil { --t: #1C7A55; } .tile.t-assistance { --t: #BE2C43; }
+.tile.t-campus { --t: #0D7680; } .tile.t-recherche { --t: #44596B; } .tile.t-infos { --t: #4352AE; }
+.tile svg { width: 30px; height: 30px; flex: none; fill: #fff; }
+.tile:not(.wide) svg:nth-of-type(2) { position: absolute; right: -14px; top: -10px; width: 84px; height: 84px; opacity: .17; transform: rotate(-12deg); }
+.tile span { position: relative; }
+@media (max-width: 520px) { .t-annonces:lang(en) span { font-size: min(14.5px, 3.25vw); font-stretch: 84%; } }
+.tile .badge { position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: #FFD23F; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
 .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; min-height: 84px; padding: 14px 12px 14px 16px; background: #146C94; color: #fff; font-size: 20px; font-weight: 720; font-stretch: 88%; }
 .tile.wide:hover { background: #105A7C; }
 .tile.wide svg { width: 36px; height: 36px; fill: #fff; } .tile.wide svg:last-child { width: 26px; height: 26px; }
 .tile.wide span { flex: 1; min-width: 0; } .tile small { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 450; font-stretch: 100%; line-height: 1.25; }
+.home .slogan { margin-top: 20px; max-width: 15em; font-size: 22px; line-height: 1.15; font-weight: 640; font-stretch: 88%; text-wrap: balance; text-shadow: 0 1px 10px rgba(3,26,34,.75), 0 0 2px rgba(3,26,34,.6); }
+.slogan b { display: block; margin-top: 2px; font-size: 27px; font-weight: 820; font-stretch: 100%; color: #FFD65A; }
+/* mer et météo à Kribi */
+.sea-panel { margin-top: 20px; padding: 16px; background: #0B3440; border-radius: 6px; color: #fff; }
+.sea-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .sea-panel h3 { margin: 0; font-size: 22px; font-weight: 760; font-stretch: 86%; } .sea-panel .sea-head p { margin: 0; font-size: 13.5px; color: #B9D5DA; }
+.sea-days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+.sea-days button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 84px; padding: 8px 0; border: 0; border-bottom: 3px solid transparent; border-radius: 4px; background: #0F4250; color: #fff; font-size: 13px; transition: background-color .15s; }
+.sea-days button:hover { background: #155466; } .sea-days button[aria-pressed=true] { background: #146C94; border-bottom-color: #FFD23F; } .sea-days b { font-size: 15px; }
+.sea-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; margin: 16px 0 14px; }
+.stat span { display: block; font-size: 13px; color: #B9D5DA; } .stat b { display: flex; align-items: center; gap: 6px; min-height: 28px; font-size: 18px; line-height: 1.1; font-weight: 720; font-stretch: 88%; } .stat small { display: block; font-size: 13px; line-height: 1.25; color: #D6E8EB; }
+.stat.long b { font-size: 15.5px; } .stat svg { flex: none; } .vane path, path.vane { fill: #fff; }
+.sea-read { display: flex; flex-wrap: wrap; gap: 2px 12px; min-height: 40px; align-content: flex-start; padding-top: 12px; border-top: 1px solid #2A5B68; font-size: 13.5px; color: #D6E8EB; } .sea-read b { color: #FFD23F; }
+.sea-chart { margin-top: 10px; } .sea-chart svg { display: block; touch-action: pan-y; cursor: crosshair; }
+.sea-chart text { font-size: 12px; fill: #D6E8EB; text-anchor: middle; } .sea-chart .k { font-size: 13.5px; font-weight: 700; fill: #fff; text-anchor: start; } .sea-chart .u { font-size: 12px; font-weight: 450; fill: #B9D5DA; } .sea-chart .v { font-weight: 680; fill: #fff; } .sea-chart .end { text-anchor: end; }
+.sea-chart .night { fill: #04181F; opacity: .42; } .sea-chart .grid { stroke: rgba(255,255,255,.12); fill: none; } .sea-chart .base { stroke: rgba(255,255,255,.35); }
+.sea-chart .sea { fill: #0E6672; opacity: .75; } .sea-chart .tide { fill: none; stroke: #6FE9DA; stroke-width: 2.5; stroke-linecap: round; } .sea-chart .turn { fill: #0B3440; stroke: #6FE9DA; stroke-width: 2; }
+.sea-chart .wfill { fill: #6CB8FF; opacity: .22; } .sea-chart .wave { fill: none; stroke: #6CB8FF; stroke-width: 2; } .sea-chart .rain { fill: #6CB8FF; }
+.sea-chart .now { stroke: #FFD23F; stroke-width: 1.5; } .sea-chart .dot { fill: #FFD23F; stroke: #0B3440; stroke-width: 2.5; } .sea-chart .cross { stroke: #fff; stroke-width: 1; }
+.sea-table { margin-top: 12px; border-top: 1px solid #2A5B68; } .sea-table summary { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 620; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .sea-table div { overflow-x: auto; } .sea-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; } .sea-table th, .sea-table td { padding: 7px 6px; text-align: right; border-bottom: 1px solid #1E4C59; font-weight: 450; } .sea-table thead th { color: #B9D5DA; vertical-align: bottom; } .sea-table th:first-child { text-align: left; }
+.sea-panel .sea-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.4; color: #B9D5DA; max-width: 75ch; }
+@media (min-width: 760px) { .home .slogan { margin-top: 28px; font-size: 30px; } .slogan b { font-size: 38px; } .sea-panel { margin-top: 28px; padding: 22px 24px; } .sea-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .sea-panel h3 { font-size: 28px; } }
 .home :focus-visible { outline-color: #FFD65A; }
 @media (min-width: 760px) { .home .scene { height: 580px; } .home-in { padding-top: 34px; } .home-head { min-height: 440px; } .home h2 { font-size: 52px; } .home p { font-size: 18px; } .tiles { gap: 12px; } .tile { min-height: 116px; padding: 16px; font-size: 17px; } }
 
