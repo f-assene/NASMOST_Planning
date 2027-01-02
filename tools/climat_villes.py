@@ -4,7 +4,7 @@ température mensuelles, textes français et anglais. Les figures sont dessinée
 
 Usage : python tools/climat_villes.py <dossier des données brutes>
 Données brutes, une par ville : chirps3_<ville>.json (CHIRPS 3.0 final, cumuls mensuels, carré de 0,15° contenant
-la ville ; pour Conakry, presqu'île trop étroite, carré de 0,2° juste à l'est : 13,70 à 13,50°O, 9,53 à 9,73°N),
+la ville ; Limbé et Idenau : pluviomètres, voir PLUVIO ; pour Conakry, presqu'île trop étroite, carré de 0,2° juste à l'est : 13,70 à 13,50°O, 9,53 à 9,73°N),
 vent_<ville>.json et temp_<ville>.json (Open-Meteo, ERA5), vagues_<ville>.json (Open-Meteo, ERA5-Ocean, vagues totales).
 Cartes : tools/climat_cartes.json (Natural Earth 1:10 m, en pixels autour du point de mer) et web/climat/<ville>.webp
 (Esri World Imagery, même emprise). Rien n'est inventé : une ville dont une donnée manque est laissée de côté.
@@ -29,10 +29,18 @@ VENT = [(7, (0, 2, 4, 6)), (10, (0, 3, 5, 8)), (99, (0, 4, 7, 10))]             
 VAGUES = [(.8, (0, .25, .5, .75, 1)), (1.5, (0, .75, 1, 1.25, 1.5)), (2.3, (0, 1, 1.5, 2, 2.5)), (99, (0, 1.5, 2, 3, 4))]
 
 
-# Ce que l'estimation par satellite ne voit pas, dit sous la figure (Idenau : Kew, Tropical Important Plant Areas, 8 392 mm par an).
-PLUIE = {"idenau": ("Au pied du mont Cameroun, cette estimation par satellite est beaucoup trop faible : les pluviomètres d'Idenau donnent environ 8 400 mm par an.",
-                    "At the foot of Mount Cameroon this satellite estimate is far too low: rain gauges at Idenau give about 8,400 mm a year."),
-         "limbe": ("Au pied du mont Cameroun, cette estimation par satellite est sans doute trop faible.", "At the foot of Mount Cameroon this satellite estimate is probably too low."),
+# Au pied du mont Cameroun, le satellite voit beaucoup trop peu de pluie : relevés de pluviomètres de la Cameroon Development
+# Corporation à la place de CHIRPS. Valeurs mensuelles publiées (mm), de janvier à décembre, puis période et source.
+PLUVIO = {
+    "limbe": ((44.05, 92.77, 191.85, 216.46, 304.54, 822.38, 1143.97, 1030.90, 664.80, 331.82, 145.18, 45.33), 1985, 2015,
+              "pluviomètre de Bota à Limbé, Cameroon Development Corporation, publié dans Advances in Environmental and Engineering Research (2022, vol. 3, n° 1)",
+              "Bota rain gauge in Limbe, Cameroon Development Corporation, published in Advances in Environmental and Engineering Research (2022, vol. 3, no. 1)"),
+    "idenau": ((83.1, 94.2, 150.1, 234.2, 366.9, 844.5, 1052.9, 832.3, 891.5, 747.9, 365.6, 63.5), 1982, 2002,
+               "pluviomètre de Bibunde, près d'Idenau, Cameroon Development Corporation, publié par Fonge et al. (2011)",
+               "Bibunde rain gauge, near Idenau, Cameroon Development Corporation, published by Fonge et al. (2011)"),
+}
+# Précisions sur la pluie, dites sous la figure (Idenau : Fraser et al. 1998, cité par Kew, Tropical Important Plant Areas).
+PLUIE = {"idenau": ("D'une année à l'autre, la pluie varie beaucoup ici : une série plus ancienne donne 8 392 mm par an.", "Rain varies a lot from year to year here: an older series gives 8,392 mm a year."),
          "conakry": ("La pluie est mesurée juste à l'est de la ville, car la presqu'île est trop étroite pour le satellite.", "Rain is taken just east of the city, as the peninsula is too narrow for the satellite grid."),
          "luderitz": ("Dans ce désert où il ne pleut presque pas, cette estimation par satellite est peu sûre.", "In this desert where it hardly rains, this satellite estimate is uncertain.")}
 
@@ -87,7 +95,8 @@ def city(slug):
     name = NOMS[slug] if isinstance(NOMS[slug], tuple) else (NOMS[slug],) * 2
     chirps = load("chirps3")["pluie"]
     assert len(chirps) == 120, (slug, "pluie", len(chirps))
-    rain = [round(sum(chirps[m::12]) / 10, 1) for m in range(12)]
+    gauge = PLUVIO.get(slug)
+    rain = [round(v, 1) for v in gauge[0]] if gauge else [round(sum(chirps[m::12]) / 10, 1) for m in range(12)]
     t, w, a = load("temp"), load("vent"), load("vagues")
     temp = [round(v, 2) for v in monthly(t["daily"]["time"], t["daily"]["temperature_2m_mean"])]
     wh, ah = w["hourly"], a["hourly"]
@@ -127,6 +136,13 @@ def city(slug):
                   "source": f"Wind, waves and temperature: ERA5 reanalysis (Copernicus, via Open-Meteo). Temperature is that of the land near the city. Wind is taken at sea {dw}{u}km from the city, waves {da}{u}km; they include wind sea and swell. Rain: CHIRPS 3.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth.",
                   "altVent": f"Wind rose off {name[1]}: the wind comes {of[1]}from the {WAY[wk]}, {en(ws)}% of the time.", "altHoule": f"Swell rose off {name[1]}: waves come {oe[1]}from the {WAY[ak]}, {en(as_)}% of the time.",
                   "altPluie": f"Rain and temperature in {name[1]}: {en(total)} mm a year, peak in {MONTH[ir]}. {den}. Temperature from {en(temp[cold])} to {en(temp[hot])} °C."}}
+    if gauge:
+        _, a0, a1, sfr, sen = gauge
+        out["fr"]["annees"] += f" ; pluie : pluviomètre, de {a0} à {a1}"
+        out["en"]["annees"] += f"; rain: rain gauge, {a0} to {a1}"
+        out["fr"]["source"] = out["fr"]["source"].replace("Pluie : CHIRPS 3.0.", f"Pluie : {sfr}.")
+        out["en"]["source"] = out["en"]["source"].replace("Rain: CHIRPS 3.0.", f"Rain: {sen}.")
+        assert "CHIRPS" not in out["fr"]["source"] + out["en"]["source"]
     for lang, note in zip(("fr", "en"), PLUIE.get(slug, ())):
         out[lang]["pluie"] += " " + note
     for r in (out["vent"], out["vagues"]):
