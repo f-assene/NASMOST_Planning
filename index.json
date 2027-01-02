@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T13:49:15Z",
+ "generated": "2027-01-02T14:04:22Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3376,8 +3376,8 @@
   {
    "path": "README.md",
    "type": "blob",
-   "sha": "8146fce68697350685eae9e22d08930b7a9347a6",
-   "size": 11871
+   "sha": "826ceb5adec4751a5651db3e1afcddaee42a6f61",
+   "size": 12015
   },
   {
    "path": "SGMP/EDT SGMP 1 -02-08 MARS 2026.pdf",
@@ -4869,6 +4869,12 @@
    "size": 6793
   },
   {
+   "path": "tools/build_home_tiles.py",
+   "type": "blob",
+   "sha": "af6de974e6073a6d5234768a15b948865a199039",
+   "size": 2551
+  },
+  {
    "path": "tools/build_index.py",
    "type": "blob",
    "sha": "d9ceb0efa8118e3e9f76480fdead30eea91899b5",
@@ -4925,8 +4931,8 @@
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "8d1a32a01c6050e5f9a9bc7bd3b1a30ce232b12f",
-   "size": 104548
+   "sha": "a336e7f35800f2dd4336b740fd54453064822d8b",
+   "size": 104665
   },
   {
    "path": "web/apple-touch-icon.png",
@@ -5015,8 +5021,8 @@
   {
    "path": "web/mer.js",
    "type": "blob",
-   "sha": "f90f05506dafe1ef1ea20fafebe138a535055ba6",
-   "size": 15038
+   "sha": "ff2c38c37ac2db32a9966c1a04d7600d3e561ba1",
+   "size": 20696
   },
   {
    "path": "web/photo.js",
@@ -5063,8 +5069,8 @@
   {
    "path": "web/photos/CREDITS.txt",
    "type": "blob",
-   "sha": "8560d97a29b8cac79e21e8f5b215395c055451c3",
-   "size": 2728
+   "sha": "2c8a6dcb4b620d74b83b656006d16d86b0f098c9",
+   "size": 3014
   },
   {
    "path": "web/photos/GCO-1000.webp",
@@ -5241,6 +5247,24 @@
    "size": 43688
   },
   {
+   "path": "web/photos/mer-ciel.webp",
+   "type": "blob",
+   "sha": "a159116140b344afee2e3464f7ce4ad07cde228a",
+   "size": 10804
+  },
+  {
+   "path": "web/photos/mer-eau.webp",
+   "type": "blob",
+   "sha": "1c51c752e8009e7c45e0296ae292ca925f124f40",
+   "size": 21340
+  },
+  {
+   "path": "web/photos/mer-plage.webp",
+   "type": "blob",
+   "sha": "e0507ff458d43de7b9862ba23ee256085cb8d56c",
+   "size": 50786
+  },
+  {
    "path": "web/photos/page-accueil.webp",
    "type": "blob",
    "sha": "aa2678e6a4e50f6c45fc4f9431bd4c51af574aa9",
@@ -5273,8 +5297,8 @@
   {
    "path": "web/photos/page-infos.webp",
    "type": "blob",
-   "sha": "5250e9e48e774e0eea2c5282b8c54bed54a47a54",
-   "size": 45038
+   "sha": "100e049d67ef6d07b9074099eccb46e03e51e770",
+   "size": 115976
   },
   {
    "path": "web/photos/page-opportunites.webp",
@@ -5295,21 +5319,81 @@
    "size": 47402
   },
   {
+   "path": "web/photos/tuile-accueil.webp",
+   "type": "blob",
+   "sha": "184afee1c238f59c23e572a32d5088299a82d0d3",
+   "size": 30888
+  },
+  {
+   "path": "web/photos/tuile-actualites.webp",
+   "type": "blob",
+   "sha": "fc7d3df94338ffde193f6c84a2c23e28f0370f6b",
+   "size": 30198
+  },
+  {
+   "path": "web/photos/tuile-annonces.webp",
+   "type": "blob",
+   "sha": "dc292df1848882c3ae1e18d74e875dd02b2c0c8c",
+   "size": 5254
+  },
+  {
+   "path": "web/photos/tuile-assistance.webp",
+   "type": "blob",
+   "sha": "33c769bafcb78494f5183791efb54ce2319ca0b1",
+   "size": 24872
+  },
+  {
+   "path": "web/photos/tuile-campus.webp",
+   "type": "blob",
+   "sha": "b90da44ba6855a1e58228ddc319da94661dd582f",
+   "size": 26214
+  },
+  {
+   "path": "web/photos/tuile-infos.webp",
+   "type": "blob",
+   "sha": "b33fb9ab4f93ab2e44efdc9b2e9f20e2de61dcc8",
+   "size": 42438
+  },
+  {
+   "path": "web/photos/tuile-opportunites.webp",
+   "type": "blob",
+   "sha": "397f0b993f66d6cf7cddf1ac150cc899a76d2f98",
+   "size": 31298
+  },
+  {
+   "path": "web/photos/tuile-parcours.webp",
+   "type": "blob",
+   "sha": "4e918d5202b4a3254c36fc9dc10962c3dcaf532f",
+   "size": 20086
+  },
+  {
+   "path": "web/photos/tuile-planning.webp",
+   "type": "blob",
+   "sha": "8954a50ecc25ba19e846d12b813c6e689ce1951a",
+   "size": 45144
+  },
+  {
+   "path": "web/photos/tuile-recherche.webp",
+   "type": "blob",
+   "sha": "2e586935a0df9e708fe94a6f85404090b1ebc09a",
+   "size": 21090
+  },
+  {
    "path": "web/photos/vignettes.webp",
    "type": "blob",
-   "sha": "2521acb6ffea5893558b5285b5e46ff8a8fed5d8",
-   "size": 34852
+   "sha": "929ddf02e194a262420e999eaa45ca6c81427942",
+   "size": 36422
   },
   {
    "path": "web/style.css",
    "type": "blob",
-   "sha": "42880c064f5a1835cb43d94bc593093e95b93330",
-   "size": 38077
+   "sha": "0e3134eac3d63fbe9d6ee89439502d7a1ec06bb7",
+   "size": 41941
   },
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "18afd52a2de9e08abe75b3711f45478207be6203",
+   "sha": "5b920857ded80fb7d50b21e4381e427f98fe67ec",
    "size": 2005
   },
   {
