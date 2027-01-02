@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T12:40:56Z",
+ "generated": "2027-01-02T13:15:56Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -2247,8 +2247,8 @@
   {
    "path": "GMP/README.md",
    "type": "blob",
-   "sha": "f8d7707fe548ac94009ecbd041d134a8aa02b758",
-   "size": 2498
+   "sha": "2d96e4b709265da77926747d7d99150279a4851e",
+   "size": 2501
   },
   {
    "path": "GMP/scan_EDT_GLP_3_16_11_22_11_2026.pdf",
@@ -3376,8 +3376,8 @@
   {
    "path": "README.md",
    "type": "blob",
-   "sha": "4f5f6e3133d3f6392479b008b1627ccfc8d1c111",
-   "size": 11579
+   "sha": "8146fce68697350685eae9e22d08930b7a9347a6",
+   "size": 11871
   },
   {
    "path": "SGMP/EDT SGMP 1 -02-08 MARS 2026.pdf",
@@ -4857,6 +4857,12 @@
    "size": 786
   },
   {
+   "path": "tools/build_forecast.py",
+   "type": "blob",
+   "sha": "b55f53dac463c79c658b11da54de4647811e6b59",
+   "size": 7157
+  },
+  {
    "path": "tools/build_home_photo.py",
    "type": "blob",
    "sha": "a195775b8390b1452b34f73cd5f6a2d48fe41408",
@@ -4919,8 +4925,8 @@
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "f964e85277c25d5a2a93ffaefffbb8678d462103",
-   "size": 102880
+   "sha": "228710432985076292da4db3072dff322c9047bf",
+   "size": 104379
   },
   {
    "path": "web/apple-touch-icon.png",
@@ -4955,8 +4961,8 @@
   {
    "path": "web/index.html",
    "type": "blob",
-   "sha": "8858d23b7526b5dd94286c397d1f8d588e8742b0",
-   "size": 3864
+   "sha": "d4014414e4141184383a62676f03028fec8ae80b",
+   "size": 3897
   },
   {
    "path": "web/liens/futurelearn.webp",
@@ -5005,6 +5011,12 @@
    "type": "blob",
    "sha": "8d3511af1b5323f99a64e99f33c85a73bfb832a2",
    "size": 711
+  },
+  {
+   "path": "web/mer.js",
+   "type": "blob",
+   "sha": "f90f05506dafe1ef1ea20fafebe138a535055ba6",
+   "size": 15038
   },
   {
    "path": "web/photo.js",
@@ -5291,14 +5303,14 @@
   {
    "path": "web/style.css",
    "type": "blob",
-   "sha": "067154fe730f9a32052b5d770afef72e85bfe77e",
-   "size": 32674
+   "sha": "42880c064f5a1835cb43d94bc593093e95b93330",
+   "size": 38077
   },
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "688a7ce33776ebb357a13ea1edea9e91d442a854",
-   "size": 1994
+   "sha": "93d8d19e6cb1f50384dbe3ca1ada2aeb89e96fc8",
+   "size": 2005
   },
   {
    "path": "web/vendor/LICENSES.txt",
