@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:36:28Z",
+ "generated": "2027-01-02T15:16:00Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -4575,6 +4575,12 @@
    "type": "blob",
    "sha": "9129c8a7a8c30181b64e1a5c6eb802d20ff48646",
    "size": 4686
+  },
+  {
+   "path": "docs/images/banniere.jpg",
+   "type": "blob",
+   "sha": "881208507408cd5da7aaaf9b47d801a765985edf",
+   "size": 215095
   },
   {
    "path": "docs/images/menu.png",
