@@ -3,7 +3,8 @@ Dessine les trois figures du climat de Kribi (rose des vents, rose de houle, dia
 à partir de tools/climat_kribi.json. Une figure par langue, en SVG, dans web/climat/.
 
 Usage : python tools/build_climat.py
-Les rayons des roses sont proportionnels aux fréquences ; une goutte vaut 50 mm de pluie.
+La terre est une image satellite Esri World Imagery (web/climat/terre.webp, emprise 7,720 à 10,5°E et 1,186 à 3,966°N),
+découpée au trait de côte. Les rayons des roses sont proportionnels aux fréquences ; une goutte vaut 50 mm de pluie.
 """
 import json
 import math
@@ -51,18 +52,21 @@ def petal(deg, half, a, b, tip):
     return f"M{n(x1)} {n(y1)}{end}L{n(x4)} {n(y4)}{inner}Z"
 
 
-def rose(kind, lang):
+def rose(kind, lang, small=False):
+    """small : deux roses côte à côte sur un téléphone ; textes deux fois plus gros, moins d'étiquettes."""
     t = T[lang]; wind = kind == "vent"; colors = WIND if wind else WAVE
     rows = [(i * 22.5, r) for i, r in enumerate(D["vent"]["table"])] if wind else [(int(k), r) for k, r in D["vagues"]["table"].items()]
     top, rings, half = (45, (10, 20, 30, 40), 9) if wind else (62, (20, 40, 60), 4.7)
-    scale = 196 / top; deep, mid = ("#063F4A", "#0E6B78") if wind else ("#04233B", "#0B4E74"); uid = f"{kind}-{lang}"
+    scale = 196 / top; deep, mid = ("#063F4A", "#0E6B78") if wind else ("#04233B", "#0B4E74"); uid = f"{kind}-{lang}-{int(small)}"
     land = "".join("M" + "L".join(f"{n(CX + (x - LON) * DEG)} {n(CY - (y - LAT) * DEG)}" for x, y in r) + "Z" for r in D["cote"])
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64 360 500" role="img" aria-label="{t["wa" if wind else "sa"]}">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-64 if not small else -58} 360 {500 if not small else 516}" role="img" aria-label="{t["wa" if wind else "sa"]}">',
            f'<defs><clipPath id="h-{uid}"><circle cx="{HX}" cy="{HY}" r="{R}"/></clipPath><radialGradient id="d-{uid}" cx=".34" cy=".7" r=".85"><stop offset="0" stop-color="{mid}"/><stop offset="1" stop-color="{deep}"/></radialGradient></defs>',
            f'<g clip-path="url(#h-{uid})"><rect width="360" height="360" fill="url(#d-{uid})"/>']
     icon = ("M0 9h20a5 5 0 1 0-5-5M0 16h29a5.5 5.5 0 1 1-5.5 5.500M0 23h13a4 4 0 1 1-4 4" if wind else "M0 14q5-8 10 0t10 0 10 0M0 23q5-8 10 0t10 0 10 0")
     head = (f'<path transform="translate(14 -58)" d="{icon}" fill="none" stroke="{"#E8641F" if wind else "#0E7FA8"}" stroke-width="3.400" stroke-linecap="round"/>'
             f'<text x="56" y="-37" font-size="25" font-weight="800" fill="#07607F">{t["wt" if wind else "st"]}</text><text x="56" y="-18" font-size="13.500" fill="#3A5A66">{t["from_w" if wind else "from_s"]}</text>')
+    if small:
+        head = f'<path transform="translate(14 -50) scale(1.25)" d="{icon}" fill="none" stroke="{"#E8641F" if wind else "#0E7FA8"}" stroke-width="3.600" stroke-linecap="round"/><text x="68" y="-15" font-size="44" font-weight="800" fill="#07607F">{t["wt" if wind else "st"]}</text>'
     if wind:   # filets d'air, du sud-ouest vers la terre
         out.append('<g class="air" fill="none" stroke="#BFEDE6" stroke-width="1.6" stroke-linecap="round">')
         for i in range(21):
@@ -76,8 +80,9 @@ def rose(kind, lang):
         out.append('<g class="crest" fill="none" stroke="#CFF1F7">')
         out += [f'<circle cx="{n(ox)}" cy="{n(oy)}" r="{r}" stroke-width="{1.2 + (i % 3) * .7:.1f}" opacity="{.16 + (i % 3) * .07:.2f}"/>' for i, r in enumerate(range(396, 740, 17))]
         out.append("</g>")
-    out.append(f'<path d="{land}" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="9" stroke-linejoin="round"/><path d="{land}" fill="{"#2E7D5B" if wind else "#1F5B4C"}" stroke="#F3E2AE" stroke-width="2.4" stroke-linejoin="round"/>')
-    out.append(f'<text x="262" y="222" fill="#E9F7E9" font-size="13" font-weight="600">{t["land"]}</text><text x="{n(CX + (8.69 - LON) * DEG)}" y="{n(CY - (3.5 - LAT) * DEG + 4)}" text-anchor="middle" fill="#fff" stroke="#1F5B4C" stroke-width="3" paint-order="stroke" font-size="12" font-weight="650">{t["bioko"]}</text>')
+    out.append(f'<path d="{land}" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="9" stroke-linejoin="round"/><clipPath id="l-{uid}"><path d="{land}"/></clipPath><path d="{land}" fill="#2E5A3C"/><image href="climat/terre.webp" x="{HX - R}" y="{HY - R}" width="{2 * R}" height="{2 * R}" preserveAspectRatio="none" clip-path="url(#l-{uid})"/><path d="{land}" fill="none" stroke="#F3E2AE" stroke-width="2.4" stroke-linejoin="round"/>')
+    if not small:
+        out.append(f'<text x="262" y="222" fill="#fff" stroke="#14301F" stroke-width="3" paint-order="stroke" font-size="13" font-weight="650">{t["land"]}</text><text x="{n(CX + (8.69 - LON) * DEG)}" y="{n(CY - (3.5 - LAT) * DEG + 4)}" text-anchor="middle" fill="#fff" stroke="#14301F" stroke-width="3" paint-order="stroke" font-size="12" font-weight="650">{t["bioko"]}</text>')
     for p in rings:
         out.append(f'<circle cx="{CX}" cy="{CY}" r="{n(p * scale)}" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 4"/>')
     for deg, row in sorted(rows, key=lambda x: sum(x[1])):
@@ -87,20 +92,26 @@ def rose(kind, lang):
                 a += v; continue
             lo, hi = a * scale, (a + v) * scale
             out.append(f'<path d="{petal(deg, half, lo, hi, i == last)}" fill="{colors[i]}" stroke="{deep}" stroke-width=".9"><title>{n(total)} %</title></path>'); a += v
-    for p in rings:
-        x, y = polar(184, p * scale)
-        out.append(f'<text x="{n(x)}" y="{n(y + 4)}" text-anchor="middle" font-size="11" font-weight="650" fill="#fff" stroke="{deep}" stroke-width="3" paint-order="stroke">{p} %</text>')
+    for p in (rings if not small else (20, 40)):
+        x, y = polar(172 if small else 184, p * scale)
+        out.append(f'<text x="{n(x)}" y="{n(y + (9 if small else 4))}" text-anchor="middle" font-size="{25 if small else 11}" font-weight="650" fill="#fff" stroke="{deep}" stroke-width="{6 if small else 3}" paint-order="stroke">{p} %</text>')
     kx, ky = CX + (9.91 - LON) * DEG, CY - (2.94 - LAT) * DEG
-    out.append(f'<circle cx="{n(kx)}" cy="{n(ky)}" r="5" fill="#E0321F" stroke="#fff" stroke-width="2.2"/><text x="{n(kx + 11)}" y="{n(ky + 5)}" font-size="15" font-weight="760" fill="#fff">Kribi</text></g>')
+    out.append(f'<circle cx="{n(kx)}" cy="{n(ky)}" r="{9 if small else 5}" fill="#E0321F" stroke="#fff" stroke-width="{4 if small else 2.2}"/><text x="{n(kx if small else kx + 11)}" y="{n(ky + (-20 if small else 5))}" text-anchor="{"middle" if small else "start"}" stroke="#14301F" stroke-width="{6 if small else 3.5}" paint-order="stroke" font-size="{30 if small else 15}" font-weight="760" fill="#fff">Kribi</text></g>')
     # cadre de hublot et rose du compas
     out.append(f'<circle cx="{HX}" cy="{HY}" r="{R}" fill="none" stroke="#11303C" stroke-width="5"/><circle cx="{HX}" cy="{HY}" r="{R + 7}" fill="none" stroke="#C69A3B" stroke-width="5"/>')
     for a in range(0, 360, 10):
         (x1, y1), (x2, y2) = polar(a, R + 5, HX, HY), polar(a, R + 9.5, HX, HY); out.append(f'<path d="M{n(x1)} {n(y1)}L{n(x2)} {n(y2)}" stroke="#4E3A0E" stroke-width="{2 if a % 90 == 0 else 1}"/>')
     for a, name in zip((0, 90, 180, 270), t["dirs"]):
-        x, y = polar(a, R - 14, HX, HY); out.append(f'<text x="{n(x)}" y="{n(y + 5.5)}" text-anchor="middle" font-size="16" font-weight="800" fill="#FFD65A" stroke="{deep}" stroke-width="3.5" paint-order="stroke">{name}</text>')
+        x, y = polar(a, R - (22 if small else 14), HX, HY); out.append(f'<text x="{n(x)}" y="{n(y + (10 if small else 5.5))}" text-anchor="middle" font-size="{30 if small else 16}" font-weight="800" fill="#FFD65A" stroke="{deep}" stroke-width="3.5" paint-order="stroke">{name}</text>')
     edges = [round(v * 3.6) for v in D["vent"]["classes_m_s"]] if wind else D["vagues"]["classes_m"]
     say = lambda v: str(v).replace(".", t["dec"])
     labels = [f'&lt; {say(edges[1])}'] + [f"{say(a)} – {say(b)}" for a, b in zip(edges[1:], edges[2:])] + [f'&gt; {say(edges[-1])}']
+    if small:                                        # une échelle : les limites des classes, entre les couleurs
+        step = 332 / len(colors)
+        out.append(f'<text x="14" y="396" font-size="25" font-weight="700" fill="#11303C">{t["wind" if wind else "wave"].replace("Vitesse du vent", "Vitesse").replace("Hauteur des vagues", "Hauteur").replace("Wind speed", "Speed").replace("Wave height", "Height")}</text>')
+        out += [f'<rect x="{n(14 + i * step)}" y="408" width="{n(step - 2)}" height="18" fill="{c}" stroke="#11303C" stroke-width="1.2"/>' for i, c in enumerate(colors)]
+        out += [f'<text x="{n(13 + (i + 1) * step)}" y="452" text-anchor="middle" font-size="25" font-weight="600" fill="#11303C">{say(v)}</text>' for i, v in enumerate(edges[1:])]
+        return "".join(out) + head + "</svg>"
     step = 332 / len(labels)
     for i, (c, l) in enumerate(zip(colors, labels)):
         x = 14 + i * step
@@ -154,5 +165,7 @@ out = ROOT / "web/climat"; out.mkdir(exist_ok=True)
 for lang in T:
     (out / f"vent-{lang}.svg").write_text(rose("vent", lang), encoding="utf-8")
     (out / f"houle-{lang}.svg").write_text(rose("houle", lang), encoding="utf-8")
+    (out / f"vent-mini-{lang}.svg").write_text(rose("vent", lang, True), encoding="utf-8")
+    (out / f"houle-mini-{lang}.svg").write_text(rose("houle", lang, True), encoding="utf-8")
     (out / f"pluie-{lang}.svg").write_text(ombro(lang, 360), encoding="utf-8")
     (out / f"pluie-large-{lang}.svg").write_text(ombro(lang, 760), encoding="utf-8")
