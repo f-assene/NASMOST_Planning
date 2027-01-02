@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:08:45Z",
+ "generated": "2027-01-02T14:12:39Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -5021,8 +5021,8 @@
   {
    "path": "web/mer.js",
    "type": "blob",
-   "sha": "ff2c38c37ac2db32a9966c1a04d7600d3e561ba1",
-   "size": 20696
+   "sha": "708e16e93e2a3b53b0a88f9c5bc4a00b1e13bd10",
+   "size": 20705
   },
   {
    "path": "web/photo.js",
@@ -5387,13 +5387,13 @@
   {
    "path": "web/style.css",
    "type": "blob",
-   "sha": "332d8661fcb2723558273e1b26bd275e7fa91f49",
-   "size": 42249
+   "sha": "ebca45451e2b6e7dd2275cab798c5c9073c106ac",
+   "size": 41471
   },
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "551855fb15a71de44c47c6fb4f874c8768e8ea67",
+   "sha": "c6398e9350cff81d89df750642880a70e7592d7b",
    "size": 2005
   },
   {
