@@ -22,4 +22,7 @@ accueil       Étudiants de l'ENSTMO au port                   ENSTMO-UEb (photo
 assistance    Bouée de sauvetage                   Nati                  https://www.pexels.com/photo/13240271/
 campus        Campus de l’école                               ENSTMO-UEb (photo fournie par l'école)
 recherche     Sortie de terrain sur la côte                   ENSTMO-UEb (photos fournies par l'école)
-infos         Mesures sur la plage                            ENSTMO-UEb (photos fournies par l'école)
+infos         Travaux pratiques de Génie Mécanique de Marine   ENSTMO-UEb (photo fournie par l'école)
+
+Page d'accueil : tuile-….webp, mêmes photos que les bannières ; tuile-planning, mesures sur la plage, ENSTMO-UEb ; mer-plage, pirogues à Kribi, Omoniyi David (Unsplash) ;
+mer-ciel, ciel de Kribi, ENSTMO-UEb ; mer-eau, Matt Hardy (Unsplash), teintée (tools/build_home_tiles.py).

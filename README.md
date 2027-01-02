@@ -168,6 +168,7 @@ Détails : `opportunites/README.md`.
 - **Page d'accueil** (`#/`) : « Bienvenue », suivi du nom enregistré dans « Mon parcours », et une entrée par rubrique ; le planning est sur `#/planning`.
 - **Mer et météo à Kribi** (accueil du site et de l'application) : `tools/build_forecast.py` prépare `feeds/previsions.json` une fois par jour,
   à 4 h (heure de Kribi) : marées, vagues, vent, pluie, lune, pour le jour et les 5 suivants (Open-Meteo, CC BY 4.0). `web/mer.js` l'affiche.
+  Les photos des onglets de l'accueil (`web/photos/tuile-….webp`) et de la zone mer (`mer-….webp`) viennent de `tools/build_home_tiles.py`.
 - **Vœux 2027** : la carte du Directeur (`web/voeux-2027.webp`) suit l'ouverture du site pendant 2 s, jusqu'au 9 janvier 2027
   (`GREETING` dans `web/app.js`). Elle est aussi dans `announcements/`, lue par le site et l'application Android.
 - **Sécurité** : la politique CSP (`web/index.html` et `web/_headers`) n'autorise que les scripts du

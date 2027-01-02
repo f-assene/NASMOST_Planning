@@ -6,24 +6,32 @@
 "use strict";
 (() => {
 const TEXT = {
-  fr: { title: "Mer et météo à Kribi", today: "Auj.", updated: (d, h) => `Mis à jour ${d} à ${h}`, updatedToday: "aujourd'hui", updatedDay: (d) => `le ${d}`, days: "Choisir le jour",
-    tide: "Marée", wave: "Vagues", wind: "Vent", rain: "Pluie", air: "Air", water: "Eau", moon: "Lune", sun: "Soleil", pm: "PM", bm: "BM", pmLong: "Pleine mer", bmLong: "Basse mer", next: (k, h) => `${k} à ${h}`,
-    from: "de", up: "montante", down: "descendante", risk: (n) => `risque ${n} %`, gust: (n) => `rafales ${n}`, lit: (n) => `éclairée à ${n} %`, hour: "Heure", table: "Voir en tableau",
-    level: "m, niveau moyen", dirs: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
-    moons: ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeuse croissante", "Pleine lune", "Gibbeuse décroissante", "Dernier quartier", "Dernier croissant"],
-    sky: { sun: "Ensoleillé", part: "Éclaircies", cloud: "Nuageux", fog: "Brume", rain: "Pluie", storm: "Orage" },
-    note: "PM : pleine mer, BM : basse mer. Hauteurs par rapport au niveau moyen de la mer. Prévisions de modèles (Open-Meteo), à ne pas utiliser pour naviguer.", none: "Prévisions indisponibles pour le moment." },
-  en: { title: "Sea and weather at Kribi", today: "Today", updated: (d, h) => `Updated ${d} at ${h}`, updatedToday: "today", updatedDay: (d) => `on ${d}`, days: "Choose the day",
-    tide: "Tide", wave: "Waves", wind: "Wind", rain: "Rain", air: "Air", water: "Water", moon: "Moon", sun: "Sun", pm: "HW", bm: "LW", pmLong: "High water", bmLong: "Low water", next: (k, h) => `${k} at ${h}`,
-    from: "from", up: "rising", down: "falling", risk: (n) => `${n}% chance`, gust: (n) => `gusts ${n}`, lit: (n) => `${n}% lit`, hour: "Time", table: "View as a table",
-    level: "m, mean level", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
-    moons: ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"],
-    sky: { sun: "Sunny", part: "Sunny spells", cloud: "Cloudy", fog: "Haze", rain: "Rain", storm: "Thunderstorm" },
-    note: "HW: high water, LW: low water. Heights relative to mean sea level. Model forecasts (Open-Meteo), not for navigation.", none: "Forecast unavailable at the moment." },
+  fr: { title: "La mer à Kribi", today: "Auj.", updated: (d, h) => `Bulletin ${d}, ${h}`, updatedToday: "d'aujourd'hui", updatedDay: (d) => `du ${d}`, days: "Choisir le jour",
+    tide: "Marée", wave: "Vagues", wind: "Vent", rain: "Pluie", air: "Air", pm: "PM", bm: "BM", pmLong: "Pleine mer", bmLong: "Basse mer", hour: "Heure", table: "Voir en tableau", max: (n) => `jusqu'à ${n} m`, dry: "Pas de pluie annoncée", total: (n) => `${n} mm dans la journée`,
+    from: ["du nord", "du nord-est", "de l'est", "du sud-est", "du sud", "du sud-ouest", "de l'ouest", "du nord-ouest"], dirs: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
+    moons: ["Nouvelle lune", "Premier croissant de lune", "Premier quartier de lune", "Lune gibbeuse croissante", "Pleine lune", "Lune gibbeuse décroissante", "Dernier quartier de lune", "Dernier croissant de lune"],
+    sky: { sun: "ciel dégagé", part: "belles éclaircies", cloud: "ciel nuageux", fog: "brume", rain: "averses", storm: "orages" },
+    sea: ["Mer calme", "Mer belle", "Mer peu agitée", "Mer agitée", "Mer forte", "Mer très forte"], breeze: ["Vent calme", "Légère brise", "Petite brise", "Jolie brise", "Bonne brise", "Vent frais", "Grand vent"],
+    moment: (h) => (h < 12 ? "ce matin" : h < 18 ? "cet après-midi" : "ce soir"), day: (d) => d, sun: (a, b) => `Le soleil se lève à ${a} et se couche à ${b}`, lit: (n) => `disque éclairé à ${n}\u00A0%`,
+    goes: (e, t) => (e.pm ? `La mer monte jusqu'à la pleine mer de ${t}.` : `La mer descend jusqu'à la basse mer de ${t}.`), tides: (a) => `Pleine mer à ${a.filter((e) => e.pm).map((e) => e.c).join(" et ")}, basse mer à ${a.filter((e) => !e.pm).map((e) => e.c).join(" et ")}.`,
+    waves: (h, p, f) => `Les vagues font ${h} m et viennent ${f}, une toutes les ${p} secondes.`, winds: (b, v, f, g) => `${b} ${f}, ${v} km/h avec des pointes à ${g}.`, temps: (s, a, w) => `${s.charAt(0).toUpperCase() + s.slice(1)}, ${a} °C dans l'air et ${w} °C dans l'eau.`,
+    shower: (h) => `Averse possible vers ${h}.`, at: (h, o) => `À ${h} : marée à ${o.m} m qui ${o.up ? "monte" : "descend"}, vagues de ${o.w} m, vent ${o.f} à ${o.v} km/h, ${o.t} °C${o.r ? `, pluie ${o.r} mm` : ""}.`,
+    note: "PM : pleine mer ; BM : basse mer ; hauteurs par rapport au niveau moyen. Touchez le graphique pour lire une heure. Prévisions de modèles (Open-Meteo), à ne pas utiliser pour naviguer. Photos : pirogues à Kribi, Omoniyi David ; eau, Matt Hardy (Unsplash).", none: "Le bulletin n'est pas disponible pour le moment." },
+  en: { title: "The sea at Kribi", today: "Today", updated: (d, h) => `${d} bulletin, ${h}`, updatedToday: "Today's", updatedDay: (d) => d, days: "Choose the day",
+    tide: "Tide", wave: "Waves", wind: "Wind", rain: "Rain", air: "Air", pm: "HW", bm: "LW", pmLong: "High water", bmLong: "Low water", hour: "Time", table: "View as a table", max: (n) => `up to ${n} m`, dry: "No rain expected", total: (n) => `${n} mm over the day`,
+    from: ["from the north", "from the north-east", "from the east", "from the south-east", "from the south", "from the south-west", "from the west", "from the north-west"], dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+    moons: ["New moon", "Waxing crescent moon", "First quarter moon", "Waxing gibbous moon", "Full moon", "Waning gibbous moon", "Last quarter moon", "Waning crescent moon"],
+    sky: { sun: "clear sky", part: "sunny spells", cloud: "cloudy sky", fog: "haze", rain: "showers", storm: "thunderstorms" },
+    sea: ["Calm sea", "Smooth sea", "Slight sea", "Moderate sea", "Rough sea", "Very rough sea"], breeze: ["Calm wind", "Light breeze", "Gentle breeze", "Moderate breeze", "Fresh breeze", "Strong breeze", "High wind"],
+    moment: (h) => (h < 12 ? "this morning" : h < 18 ? "this afternoon" : "this evening"), day: (d) => `on ${d}`, sun: (a, b) => `The sun rises at ${a} and sets at ${b}`, lit: (n) => `${n}% lit`,
+    goes: (e, t) => (e.pm ? `The sea is rising until high water at ${t}.` : `The sea is falling until low water at ${t}.`), tides: (a) => `High water at ${a.filter((e) => e.pm).map((e) => e.c).join(" and ")}, low water at ${a.filter((e) => !e.pm).map((e) => e.c).join(" and ")}.`,
+    waves: (h, p, f) => `Waves are ${h} m ${f}, one every ${p} seconds.`, winds: (b, v, f, g) => `${b} ${f}, ${v} km/h with gusts of ${g}.`, temps: (s, a, w) => `${s.charAt(0).toUpperCase() + s.slice(1)}, ${a} °C in the air and ${w} °C in the water.`,
+    shower: (h) => `A shower is possible around ${h}.`, at: (h, o) => `At ${h}: tide at ${o.m} m and ${o.up ? "rising" : "falling"}, waves of ${o.w} m, wind ${o.f} at ${o.v} km/h, ${o.t} °C${o.r ? `, rain ${o.r} mm` : ""}.`,
+    note: "HW: high water; LW: low water; heights relative to mean sea level. Touch the chart to read an hour. Model forecasts (Open-Meteo), not for navigation. Photos: canoes at Kribi, Omoniyi David; water, Matt Hardy (Unsplash).", none: "The bulletin is not available at the moment." },
 };
 const KRIBI = 3600e3; // UTC+1 toute l'année
 const SUN = '<circle cx="12" cy="12" r="4.600"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"/>';
-const cloud = (dy) => `<path transform="translate(0 ${dy})" fill="#E6F2F4" d="M7 18a4.200 4.200 0 0 1-.4-8.400A5.600 5.600 0 0 1 17.300 8.700 4.700 4.700 0 0 1 17.600 18z"/>`;
+const cloud = (dy) => `<path transform="translate(0 ${dy})" fill="#FFFFFF" stroke="#7FA3B5" stroke-width="1" d="M7 18a4.200 4.200 0 0 1-.4-8.400A5.600 5.600 0 0 1 17.300 8.700 4.700 4.700 0 0 1 17.600 18z"/>`;
 const ICON = {
   sun: `<g fill="#FFD23F">${SUN}</g>`, part: `<g fill="#FFD23F" transform="translate(5.500 -2.500) scale(.76)">${SUN}</g>${cloud(2)}`, cloud: cloud(0), fog: `${cloud(-3)}<path d="M5 18.500h14M7 21.500h10" stroke="#9CC3C9" stroke-width="1.800" stroke-linecap="round"/>`,
   rain: `${cloud(-3)}<path d="M8 17.500l-1.300 4M12.500 17.500l-1.300 4M17 17.500l-1.300 4" stroke="#6CB8FF" stroke-width="2" stroke-linecap="round"/>`, storm: `${cloud(-3)}<path d="M13 14.500l-3.500 4.500h3l-1.500 4 4.500-5.500h-3l1.500-3z" fill="#FFD23F"/>`,
@@ -43,70 +51,72 @@ const moonSvg = (d, size = 30) => {
   const path = d.lune === 4 || lit > .99 ? "M12 2a10 10 0 1 0 .01 0z" : lit < .01 ? "" : `M12 2A10 10 0 0 ${side} 12 22A${rx} 10 0 0 ${lit > .5 ? side : 1 - side} 12 2z`;
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#24505A"/><path d="${path}" fill="#FFF3CF"/></svg>`;
 };
-const arrow = (deg, size = 16) => `<svg class="vane" viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true" style="transform:rotate(${deg + 180}deg)"><path d="M8 1l4.500 13L8 11l-4.500 3z"/></svg>`;
+/** État de la mer (échelle de Douglas) et force du vent (Beaufort), en mots de marin. */
+const rank = (v, steps) => { const i = steps.findIndex((s) => v <= s); return i < 0 ? steps.length : i; };
+const seaState = (m) => rank(m, [.1, .5, 1.25, 2.5, 4]), breeze = (k) => rank(k, [5, 11, 19, 28, 38, 49]);
+const WIND = ["#1E8E6A", "#1E8E6A", "#1E8E6A", "#C77700", "#D2521A", "#C22D2D", "#8F1D46"];
 
 let chosen = 0, cursor = null, last = null;
 function show(el, data, lang, locale) {
   const t = TEXT[lang], now = new Date(Date.now() + KRIBI), iso = now.toISOString(), today = iso.slice(0, 10), hourNow = now.getUTCHours() + now.getUTCMinutes() / 60;
   const days = ((data && data.jours) || []).filter((d) => d.jour >= today).slice(0, 6);
-  if (!days.length) { el.innerHTML = `<h3>${t.title}</h3><p class="sea-note">${t.none}</p>`; return; }
+  if (!days.length) { el.innerHTML = `<div class="sea-photo"><h3>${t.title}</h3></div><p class="sea-note">${t.none}</p>`; return; }
   chosen = Math.min(chosen, days.length - 1); last = [el, data, lang, locale];
   const d = days[chosen], isToday = d.jour === today, num = (v, n = 1) => (v == null ? "–" : v.toLocaleString(locale, { minimumFractionDigits: n, maximumFractionDigits: n }).replace("-", "−"));
-  const date = (x, o) => new Date(x + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC", ...o }), clock = (h) => (lang === "fr" ? h.replace(":", "h") : h), dir = (deg) => (deg == null ? "" : t.dirs[Math.round(deg / 45) % 8]);
-  const at = isToday ? Math.min(23, Math.floor(hourNow)) : 12, hour = cursor == null ? null : cursor, made = data.generated;
-  const turn = isToday ? d.pmbm.find((e) => +e.t.slice(0, 2) + e.t.slice(3) / 60 > hourNow) || (days[1] && days[1].pmbm[0]) : d.pmbm[0];
-  const peak = d.vague.slice(0, 24).reduce((a, v, i, l) => (v > (l[a] ?? -1) ? i : a), 0), w = isToday ? at : peak, gale = d.vent.slice(0, 24).reduce((a, v, i, l) => (v > (l[a] ?? -1) ? i : a), 0), v = isToday ? at : gale;
-  const stat = (k, big, small, mark = "", more = "") => `<div class="stat ${more}"><span>${k}</span><b>${mark}${big}</b><small>${small}</small></div>`;
-  el.innerHTML = `<div class="sea-head"><h3>${t.title}</h3><p>${t.updated(made.slice(0, 10) === today ? t.updatedToday : t.updatedDay(date(made.slice(0, 10), { day: "numeric", month: "long" })), clock(made.slice(11, 16)))}</p></div>` +
-    `<div class="sea-days" role="group" aria-label="${t.days}">` + days.map((x, i) => { const k = daySky(x); return `<button data-i="${i}" aria-pressed="${i === chosen}" aria-label="${date(x.jour, { weekday: "long", day: "numeric", month: "long" })}, ${t.sky[k]}, ${x.max}°"><span>${x.jour === today ? t.today : `${date(x.jour, { weekday: "short" }).replace(".", "")} ${+x.jour.slice(8)}`}</span>${icon(k, 30)}<b>${x.max}°</b></button>`; }).join("") + `</div>` +
-    `<div class="sea-stats">` +
-      stat(t.tide, turn ? clock(turn.t) : "–", turn ? `${turn.pm ? t.pmLong : t.bmLong}, ${num(turn.h)}\u00A0m` : "") +
-      stat(t.wave, `${num(d.vague[w])} m`, `${num(d.periode[w], 0)} s, ${t.from} ${dir(d.houle[w])}`) +
-      stat(t.wind, `${num(d.vent[v], 0)} km/h`, `${t.gust(num(d.rafale[v], 0))}, ${t.from} ${dir(d.dir[v])}`, arrow(d.dir[v] || 0)) +
-      stat(t.rain, `${num(d.total)} mm`, t.risk(Math.max(...d.risque.slice(0, 24).map((x) => x || 0)))) +
-      stat(t.air, `${d.min}–${d.max}°`, `${t.water} ${num(d.eau[at], 0)}°`) +
-      stat(t.moon, t.moons[d.lune], t.lit(d.eclairee), moonSvg(d, 26), "long") + `</div>` +
-    `<div class="sea-read" aria-live="off"></div><div class="sea-chart"></div>` +
+  const date = (x, o) => new Date(x + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC", ...o }), clock = (h) => (lang === "fr" ? h.replace(":", "h").replace(/^0/, "").replace(/h00$/, "h") : h), dir = (deg) => (deg == null ? 0 : Math.round(deg / 45) % 8);
+  const most = (l) => l.slice(0, 24).reduce((a, v, i) => (v > (l[a] ?? -1) ? i : a), 0), made = data.generated, h = isToday ? Math.min(23, Math.round(hourNow)) : 12, w = isToday ? h : most(d.vague), v = isToday ? h : most(d.vent);
+  const next = isToday ? d.pmbm.find((e) => +e.t.slice(0, 2) + e.t.slice(3) / 60 > hourNow) || (days[1] && days[1].pmbm[0]) : null, wet = d.pluie.findIndex((x, i) => i >= (isToday ? h : 6) && i < 24 && x >= .5);
+  const state = `${t.sea[seaState(d.vague[w])]} ${isToday ? t.moment(hourNow) : t.day(date(d.jour, { weekday: "long" }))}`;
+  const story = [next ? t.goes(next, clock(next.t)) : t.tides(d.pmbm.map((e) => ({ pm: e.pm, c: clock(e.t) }))), t.waves(num(d.vague[w]), num(d.periode[w], 0), t.from[dir(d.houle[w])]),
+    t.winds(t.breeze[breeze(d.vent[v])], num(d.vent[v], 0), t.from[dir(d.dir[v])], num(d.rafale[v], 0)), t.temps(t.sky[daySky(d)], isToday ? num(d.temp[h], 0) : d.max, num(d.eau[h], 0)), wet >= 0 ? t.shower(clock(String(wet).padStart(2, "0") + ":00")) : ""];
+  el.innerHTML = `<div class="sea-photo"><h3>${t.title}</h3><p>${t.updated(made.slice(0, 10) === today ? t.updatedToday : t.updatedDay(date(made.slice(0, 10), { day: "numeric", month: "long" })), clock(made.slice(11, 16)))}</p></div>` +
+    `<div class="sea-days" role="group" aria-label="${t.days}">` + days.map((x, i) => { const k = daySky(x); return `<button data-i="${i}" aria-pressed="${i === chosen}" aria-label="${date(x.jour, { weekday: "long", day: "numeric", month: "long" })}, ${t.sky[k]}, ${x.max}°"><span>${x.jour === today ? t.today : `${date(x.jour, { weekday: "short" }).replace(".", "")} ${+x.jour.slice(8)}`}</span>${icon(k, 32)}<b>${x.max}°</b></button>`; }).join("") + `</div>` +
+    `<div class="sea-story"><h4>${state}</h4><p>${story.filter(Boolean).join(" ")}</p></div><div class="sea-chart"></div><p class="sea-read" aria-live="off"></p>` +
+    `<p class="sea-sky">${moonSvg(d, 34)}<span>${t.moons[d.lune]}, ${t.lit(d.eclairee)}. ${t.sun(clock(d.lever), clock(d.coucher))}.</span></p>` +
     `<details class="sea-table"><summary>${t.table}</summary><div><table><thead><tr><th>${t.hour}</th><th>${t.tide} (m)</th><th>${t.wave} (m)</th><th>${t.wind} (km/h)</th><th>${t.rain} (mm)</th><th>${t.air} (°C)</th></tr></thead><tbody>` +
-      [0, 3, 6, 9, 12, 15, 18, 21].map((h) => `<tr><th>${clock(String(h).padStart(2, "0") + ":00")}</th><td>${num(d.maree[h], 2)}</td><td>${num(d.vague[h])}</td><td>${num(d.vent[h], 0)} ${dir(d.dir[h])}</td><td>${num(d.pluie[h])}</td><td>${num(d.temp[h], 0)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${t.note}</p>`;
+      [0, 3, 6, 9, 12, 15, 18, 21].map((k) => `<tr><th>${clock(String(k).padStart(2, "0") + ":00")}</th><td>${num(d.maree[k], 2)}</td><td>${num(d.vague[k])}</td><td>${num(d.vent[k], 0)} ${t.dirs[dir(d.dir[k])]}</td><td>${num(d.pluie[k])}</td><td>${num(d.temp[k], 0)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${t.note}</p>`;
   el.querySelectorAll(".sea-days button").forEach((b) => b.onclick = () => { chosen = +b.dataset.i; cursor = null; show(...last); el.querySelector(`[data-i="${chosen}"]`).focus({ preventScroll: true }); });
-  draw(el.querySelector(".sea-chart"), d, { t, num, clock, dir, isToday, hourNow });
-  read(el, d, hour ?? (isToday ? hourNow : 12), { t, num, clock, dir, fixed: hour });
+  const x = { t, num, clock, dir, isToday, hourNow };
+  draw(el.querySelector(".sea-chart"), d, x); read(el, d, cursor ?? (isToday ? hourNow : 12), x);
 }
-/** Valeurs de l'heure montrée, au-dessus du graphique. */
+/** L'heure montrée, en une phrase. */
 function read(el, d, hour, { t, num, clock, dir }) {
-  const h = Math.max(0, Math.min(23, Math.round(hour))), rising = (d.maree[h + 1] ?? d.maree[h]) >= d.maree[h];
-  el.querySelector(".sea-read").innerHTML = `<b>${clock(String(h).padStart(2, "0") + ":00")}</b><span>${t.tide} ${num(d.maree[h], 1)} m, ${rising ? t.up : t.down}</span><span>${t.wave} ${num(d.vague[h])} m</span><span>${t.wind} ${num(d.vent[h], 0)} km/h ${dir(d.dir[h])}</span><span>${t.rain} ${num(d.pluie[h])} mm</span><span>${num(d.temp[h], 0)} °C</span>`;
+  const h = Math.max(0, Math.min(23, Math.round(hour)));
+  el.querySelector(".sea-read").textContent = t.at(clock(String(h).padStart(2, "0") + ":00"), { m: num(d.maree[h]), up: (d.maree[h + 1] ?? d.maree[h]) >= d.maree[h], w: num(d.vague[h]), v: num(d.vent[h], 0), f: t.from[dir(d.dir[h])], t: num(d.temp[h], 0), r: d.pluie[h] ? num(d.pluie[h]) : "" });
 }
+/** La journée comme on la voit de la plage : le ciel aux couleurs de l'heure, la mer qui monte et descend, puis sur le sable les vagues, le vent et la pluie. */
 function draw(box, d, x) {
-  const { t, num, clock, isToday, hourNow } = x, W = Math.max(280, box.clientWidth), L = 10, R = W - 10, X = (h) => L + (R - L) * h / 24, r1 = (n) => Math.round(n * 10) / 10;
-  const rows = { tide: [44, 148], wave: [198, 244], wind: [274, 306], rain: [338, 370] }, H = 396, H24 = [...Array(25).keys()];
-  const sunH = (s) => +s.slice(0, 2) + s.slice(3) / 60;
-  // marée : courbe lisse entre les heures, calée sur les pleines et basses mers
-  const lo = Math.min(...d.maree, ...d.pmbm.map((e) => e.h)), hi = Math.max(...d.maree, ...d.pmbm.map((e) => e.h)), T = (v) => rows.tide[1] - 14 - (v - lo) / (hi - lo || 1) * (rows.tide[1] - rows.tide[0] - 26);
+  const { t, num, clock, isToday, hourNow } = x, W = Math.max(280, box.clientWidth), L = 12, R = W - 12, X = (h) => L + (R - L) * h / 24, r1 = (n) => Math.round(n * 10) / 10, wide = W >= 620;
+  const SEA = 292, H = 520, H24 = [...Array(25).keys()], sunH = (s) => +s.slice(0, 2) + s.slice(3) / 60, up = sunH(d.lever), down = sunH(d.coucher);
+  const lo = Math.min(...d.maree, ...d.pmbm.map((e) => e.h)), hi = Math.max(...d.maree, ...d.pmbm.map((e) => e.h)), T = (v) => 228 - (v - lo) / (hi - lo || 1) * 82;
   const smooth = (pts) => pts.reduce((s, p, i) => { if (!i) return `M${r1(p[0])} ${r1(p[1])}`; const a = pts[i - 2] || pts[i - 1], b = pts[i - 1], c = pts[i + 1] || p; return s + `C${r1(b[0] + (p[0] - a[0]) / 6)} ${r1(b[1] + (p[1] - a[1]) / 6)} ${r1(p[0] - (c[0] - b[0]) / 6)} ${r1(p[1] - (c[1] - b[1]) / 6)} ${r1(p[0])} ${r1(p[1])}`; }, "");
-  const tide = smooth(H24.map((h) => [X(h), T(d.maree[h])])), top = Math.max(1, Math.ceil(Math.max(...d.vague.map((v) => v || 0)) * 2) / 2), V = (v) => rows.wave[1] - (v || 0) / top * (rows.wave[1] - rows.wave[0]);
-  const wave = smooth(H24.map((h) => [X(h), V(d.vague[h])])), wet = Math.max(2, ...d.pluie.map((v) => v || 0)), P = (v) => (v || 0) / wet * (rows.rain[1] - rows.rain[0]), bar = Math.min(14, (R - L) / 24 - 2);
-  const title = (y, k, unit) => `<text class="k" x="${L}" y="${y}">${k}<tspan class="u" dx="5">${unit}</tspan></text>`;
-  const night = [[0, sunH(d.lever)], [sunH(d.coucher), 24]].map(([a, b]) => `<rect class="night" x="${r1(X(a))}" y="0" width="${r1(X(b) - X(a))}" height="${rows.rain[1]}"/>`).join("");
-  const step = W < 520 ? 6 : 3, hours = H24.filter((h) => h % step === 0);
-  const turns = d.pmbm.map((e) => { const cx = X(sunH(e.t)), cy = T(e.h), tx = Math.max(L + 26, Math.min(R - 26, cx)), ty = e.pm ? cy - 20 : cy + 17; return `<circle class="turn" cx="${r1(cx)}" cy="${r1(cy)}" r="3.500"/><text class="v" x="${r1(tx)}" y="${r1(ty)}">${e.pm ? t.pm : t.bm} ${clock(e.t)}</text><text class="s" x="${r1(tx)}" y="${r1(ty + 12)}">${num(e.h)} m</text>`; }).join("");
-  const winds = H24.slice(0, 24).filter((h) => h % (W < 520 ? 3 : 2) === 1).map((h) => `<g transform="translate(${r1(X(h))} ${rows.wind[0] + 6})"><path class="vane" transform="rotate(${(d.dir[h] || 0) + 180})" d="M0-7l4.500 13L0 3.200-4.500 6z"/></g><text class="v" x="${r1(X(h))}" y="${rows.wind[1]}">${num(d.vent[h], 0)}</text>`).join("");
-  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.tide} : ${d.pmbm.map((e) => `${e.pm ? t.pmLong : t.bmLong} ${clock(e.t)}, ${num(e.h)} m`).join(" ; ")}">${night}` +
-    hours.map((h) => `<path class="grid" d="M${r1(X(h))} 20V${rows.rain[1]}"/><text class="h" x="${r1(Math.max(L + 12, Math.min(R - 12, X(h))))}" y="${H - 8}">${lang24(h, clock)}</text>`).join("") +
-    title(12, t.tide, t.level) + `<path class="sea" d="${tide}V${rows.tide[1] + 18}H${L}Z"/><path class="tide" d="${tide}"/>${turns}` +
-    title(188, t.wave, "m") + `<path class="wfill" d="${wave}V${rows.wave[1]}H${L}Z"/><path class="wave" d="${wave}"/><text class="s end" x="${R}" y="${r1(V(Math.max(...d.vague)) - 5)}">max ${num(Math.max(...d.vague))} m</text>` +
-    title(266, t.wind, "km/h") + winds +
-    title(330, t.rain, "mm") + H24.slice(0, 24).map((h) => (d.pluie[h] > 0 ? `<rect class="rain" x="${r1(X(h + .5) - bar / 2)}" y="${r1(rows.rain[1] - Math.max(2, P(d.pluie[h])))}" width="${r1(bar)}" height="${r1(Math.max(2, P(d.pluie[h])))}" rx="2"/>` : "")).join("") + `<path class="base" d="M${L} ${rows.rain[1]}H${R}"/>` + (d.total ? "" : "") +
-    (isToday ? `<path class="now" d="M${r1(X(hourNow))} 20V${rows.rain[1]}"/><circle class="dot" cx="${r1(X(hourNow))}" cy="${r1(T(between(d, hourNow)))}" r="6"/>` : "") + `<path class="cross" d="M0 20V${rows.rain[1]}" visibility="hidden"/></svg>`;
+  const between = (h) => { const i = Math.min(23, Math.floor(h)); return d.maree[i] + (d.maree[i + 1] - d.maree[i]) * (h - i); };
+  const line = smooth([[0, T(d.maree[0])], ...H24.map((h) => [X(h), T(d.maree[h])]), [W, T(d.maree[24])]]).slice(1), crest = "M" + line;
+  // clapot : de petites vagues posées sur la marée, plus hautes quand la houle l'est
+  const chop = (amp, len, phase) => { let s = ""; for (let p = -60; p <= W + 60; p += 4) { const h = Math.max(0, Math.min(24, (p - L) / (R - L) * 24)); s += `${s ? "L" : "M"}${p} ${r1(T(between(h)) + amp * Math.sin(p / len + phase))}`; } return s; };
+  const amp = 1.6 + 2.6 * Math.min(2, Math.max(...d.vague)), stop = (h, c) => `<stop offset="${r1(Math.max(0, Math.min(100, X(h) / W * 100)))}%" stop-color="${c}"/>`;
+  const sky = `<linearGradient id="seaSky">${[[0, "#16264F"], [up - 1.6, "#22386F"], [up - .2, "#6F83B8"], [up + 1.4, "#8CC9EE"], [12, "#4DB6F0"], [down - 1.6, "#86C4EA"], [down + .1, "#7D83B8"], [down + 1.6, "#2B3A73"], [24, "#16264F"]].map(([h, c]) => stop(h, c)).join("")}</linearGradient>`;
+  const glow = [[up, "#FFB45C"], [down, "#FF7A4D"]].map(([h, c], i) => `<radialGradient id="seaGlow${i}"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}" stop-opacity=".62"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join(""), shine = [up, down].map((h, i) => `<ellipse cx="${r1(X(h))}" cy="205" rx="${r1((R - L) * .15)}" ry="125" fill="url(#seaGlow${i})"/>`).join("");
+  const tag = (cx, y, a, b, below) => { const w = (a.length + b.length) * 6.4 + 22, c = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, cx)); return `<g class="tag"><path d="M${r1(cx)} ${below ? y - 14 : y + 24}V${below ? y : y + 10}"/><rect x="${r1(c - w / 2)}" y="${y - (below ? 0 : 12)}" width="${r1(w)}" height="23" rx="4"/><text x="${r1(c)}" y="${y + (below ? 16 : 4)}"><tspan class="b">${a}</tspan> ${b}</text></g>`; };
+  const turns = d.pmbm.map((e) => tag(X(sunH(e.t)), r1(T(e.h)) + (e.pm ? -25 : 15), `${e.pm ? t.pm : t.bm} ${clock(e.t)}`, W < 330 ? num(e.h) : `${num(e.h)} m`, !e.pm)).join("");
+  const weather = (wide ? [3, 6, 9, 12, 15, 18, 21] : [4, 8, 12, 16, 20]).map((h) => { const dark = h < up || h > down, k = skyOf(d.ciel[h]), night = dark && (k === "sun" || k === "part"); return `<g transform="translate(${r1(X(h) - 13)} 14)">${night ? `<circle cx="13" cy="13" r="8" fill="#FFF3CF"/>` : `<g transform="scale(1.080)">${ICON[k]}</g>`}</g><text class="deg" x="${r1(X(h))}" y="58">${num(d.temp[h], 0)}°</text>`; }).join("");
+  // sur le sable
+  const big = Math.max(.6, Math.max(...d.vague.map((v) => v || 0)) * 1.15), V = (v) => 388 - (v || 0) / big * 38, swell = smooth(H24.map((h) => [X(h), V(d.vague[h])])), wet = Math.max(2, ...d.pluie.map((v) => v || 0)), bar = Math.min(15, (R - L) / 24 - 2);
+  const title = (y, k, more) => `<text class="k" x="${L}" y="${y}">${k}<tspan class="u" dx="7">${more}</tspan></text>`;
+  const winds = H24.slice(0, 24).filter((h) => h % (wide ? 2 : 3) === 1).map((h) => { const z = .8 + Math.min(1, d.vent[h] / 40) * .7; return `<g transform="translate(${r1(X(h))} 430)"><path fill="${WIND[breeze(d.vent[h])]}" transform="rotate(${(d.dir[h] || 0) + 180}) scale(${r1(z * 10) / 10})" d="M0-10l6.500 9H2.600V9h-5.200V-1h-3.900z"/></g><text class="v" x="${r1(X(h))}" y="457">${num(d.vent[h], 0)}</text>`; }).join("");
+  const rain = H24.slice(0, 24).map((h) => { const q = d.pluie[h] || 0; if (!q) return ""; const z = Math.max(10, q / wet * 30), c = r1(Math.min(5, bar / 2)); return `<path class="rain" d="M${r1(X(h + .5))} ${r1(504 - z)}l${c} ${r1(z - c)}a${c} ${c} 0 1 1-${r1(2 * c)} 0z"/>`; }).join("");
+  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.tide} : ${d.pmbm.map((e) => `${e.pm ? t.pmLong : t.bmLong} ${clock(e.t)}, ${num(e.h)} m`).join(" ; ")}"><defs>${sky}${glow}<clipPath id="seaSkyBox"><rect width="${W}" height="${SEA}"/></clipPath><clipPath id="seaClip"><path d="${crest}V${SEA}H0Z"/></clipPath><linearGradient id="seaDeep" x2="0" y2="1"><stop offset=".45" stop-color="#03303F" stop-opacity="0"/><stop offset="1" stop-color="#03303F" stop-opacity=".55"/></linearGradient><linearGradient id="seaFoam" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs>` +
+    `<g class="air"><rect width="${W}" height="${SEA}" fill="url(#seaSky)"/><image class="clouds" href="photos/mer-ciel.webp" x="-40" width="${W + 80}" height="${SEA - 50}" preserveAspectRatio="xMidYMid slice"/></g><g clip-path="url(#seaSkyBox)">${shine}</g>${weather}` +
+    `<path class="back" d="${chop(amp * 1.2, 23, 1.4)}V${SEA}H-60Z" transform="translate(0 -4)"/><g clip-path="url(#seaClip)"><image class="water" href="photos/mer-eau.webp" x="-50" y="120" width="${W + 100}" height="${SEA - 120}" preserveAspectRatio="xMidYMid slice"/><rect y="120" width="${W}" height="${SEA - 120}" fill="url(#seaDeep)"/></g><path class="foam two" d="${chop(amp, 15, 3)}"/><path class="foam" d="${chop(amp, 19, 0)}"/>` +
+    `<path class="shore" d="M0 ${SEA}V${SEA - 7}C${W * .2} ${SEA - 16} ${W * .33} ${SEA + 2} ${W * .5} ${SEA - 7}S${W * .82} ${SEA - 15} ${W} ${SEA - 5}V${SEA + 1}Z"/>` + (isToday ? `<path class="now" d="M${r1(X(hourNow))} 66V505"/><circle class="dot" cx="${r1(X(hourNow))}" cy="${r1(T(between(hourNow)))}" r="7"/>` : "") + turns +
+    (wide ? H24.filter((h) => h % 3 === 0) : [0, 6, 12, 18, 24]).map((h) => `<path class="tick" d="M${r1(X(h))} ${SEA + 2}v5M${r1(X(h))} 340V505"/><text class="h" x="${r1(Math.max(20, Math.min(W - 20, X(h))))}" y="${SEA + 20}">${h === 24 ? (clock("10:00").includes("h") ? "24h" : "24:00") : h ? clock(String(h).padStart(2, "0") + ":00") : clock("00:00").includes("h") || clock("10:00").includes("h") ? "0h" : "00:00"}</text>`).join("") +
+    title(339, t.wave, t.max(num(Math.max(...d.vague)))) + `<path class="swell" d="${swell}V392H${L}Z"/><path class="top" d="${swell}"/>` + title(412, t.wind, "km/h") + winds + title(478, t.rain, d.total ? t.total(num(d.total)) : t.dry) + rain + `<path class="base" d="M${L} 505.500H${R}"/>` +
+    `<path class="cross" d="M0 66V505" visibility="hidden"/></svg>`;
   const svg = box.firstChild, cross = svg.querySelector(".cross"), panel = box.parentElement;
   const move = (ev) => { const h = Math.max(0, Math.min(23, Math.round((ev.clientX - svg.getBoundingClientRect().left - L) / (R - L) * 24))); cross.setAttribute("transform", `translate(${r1(X(h))} 0)`); cross.setAttribute("visibility", "visible"); cursor = h; read(panel, d, h, x); };
   svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
   svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "mouse") return; cross.setAttribute("visibility", "hidden"); cursor = null; read(panel, d, isToday ? hourNow : 12, x); });
 }
-const lang24 = (h, clock) => clock(String(h).padStart(2, "0") + ":00").replace(/00$/, (m) => (clock("1:0").includes("h") ? "" : m));
-/** Hauteur de la marée à une heure quelconque : demi-cosinus entre deux renversements, sinon entre deux heures. */
-const between = (d, h) => { const i = Math.min(23, Math.floor(h)); return d.maree[i] + (d.maree[i + 1] - d.maree[i]) * (h - i); };
 let width = innerWidth; addEventListener("resize", () => { if (innerWidth !== width && last && last[0].isConnected) { width = innerWidth; show(...last); } });
 window.NasmostSea = { show };
 })();
