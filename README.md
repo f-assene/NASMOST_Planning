@@ -174,7 +174,7 @@ Détails : `opportunites/README.md`.
 - **Climat des villes** (1.4.1) : `tools/climat_era5.py` prend le vent et la température dans ERA5 (copie publique ARCO d'Earthmover), `tools/climat_villes.py` calcule `web/climat/<ville>.json` (moyennes 2016-2025, ERA5 et CHIRPS 3.0 ; pluie de Limbé : pluviomètre, 1985-2015 ; pluie d'Idenau : pluviomètre, 1982-2002) ; `web/climat.js` dessine les trois figures
   sur un fond Esri (`web/climat/<ville>.webp`) ; `tools/climat_android.py` en tire les images de l'application.
 - **Annonces proposées par les utilisateurs** (1.4.1) : service `functions/api/[[route]].js` sur Cloudflare Pages (gratuit, sans carte), base D1 et fichiers KV déclarés dans
-  `wrangler.toml`, tables dans `functions/schema.sql`. Formulaire : `#/annonces/proposer` ; modération : `#/admin/annonces`, avec le jeton GitHub de l'administrateur.
+  `wrangler.toml`, tables dans `functions/schema.sql`. Formulaire : `#/annonces/proposer` ; modération : `#/admin/annonces`, avec le jeton GitHub de l'administrateur, qui y crée aussi les **clés** de l'application NASMOST Admin (une par personne ; seule leur empreinte est enregistrée, dans la table `cles`).
   Limites : 3 fichiers de 25 Mo par annonce, 48 h en ligne (prolongeables), effacement 7 jours après la fin.
 - **Vœux 2027** : la carte du Directeur (`web/voeux-2027.webp`) suit l'ouverture du site pendant 2 s, jusqu'au 9 janvier 2027
   (`GREETING` dans `web/app.js`). Elle est aussi dans `announcements/`, lue par le site et l'application Android.
