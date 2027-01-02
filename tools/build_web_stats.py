@@ -5,6 +5,9 @@ Les visites sont comptées par GoatCounter (sans cookies ni données personnelle
 ses chiffres agrégés avec la clé d'API (secret GitHub GOATCOUNTER_TOKEN, jamais publiée) et écrit
 un résumé public : visites par jour, par pays, pages, navigateurs, systèmes, tailles d'écran.
 
+GoatCounter répond parfois par une erreur passagère (404, connexion coupée) : chaque lecture est essayée
+plusieurs fois, puis les derniers chiffres déjà en ligne sont gardés (la page affiche leur date).
+
 Usage : GOATCOUNTER_CODE=... GOATCOUNTER_TOKEN=... python tools/build_web_stats.py <dossier_de_sortie>
 """
 
@@ -12,25 +15,56 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 LAUNCH = dt.date(2026, 10, 20)
+SITES = ("https://nasmost-planning.pages.dev", "https://f-assene.github.io/NASMOST_Planning")
+WAITS = (5, 15, 30)  # secondes entre les essais
+
+
+class Unavailable(Exception):
+    """GoatCounter ne répond pas, même après plusieurs essais."""
 
 
 def api(code, token, path, **params):
     url = f"https://{code}.goatcounter.com/api/v0/{path}?" + urllib.parse.urlencode(params)
     request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                                                    "User-Agent": "NASMOSTPlanning-web/1.0"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return json.loads(response.read())
-    except urllib.error.HTTPError as error:
-        # Message de GoatCounter (jamais la clé) : aide à corriger le code du site ou les droits de la clé.
-        detail = error.read().decode("utf-8", "replace")[:300].replace("\n", " ")
-        raise SystemExit(f"GoatCounter {path} : HTTP {error.code} — {detail}")
+    for wait in (*WAITS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            # Message de GoatCounter (jamais la clé) : aide à corriger le code du site ou les droits de la clé.
+            detail = error.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+            problem = f"GoatCounter {path} : HTTP {error.code} — {detail}"
+            if error.code in (401, 403):  # clé refusée : inutile d'insister
+                raise Unavailable(problem)
+        except (OSError, ValueError) as error:  # connexion coupée, délai dépassé, réponse illisible
+            problem = f"GoatCounter {path} : {error}"
+        if wait is None:
+            raise Unavailable(problem)
+        print(problem, f"(nouvel essai dans {wait} s)")
+        time.sleep(wait)
+
+
+def online():
+    """Dernières statistiques publiées, les plus récentes des deux adresses ; None s'il n'y en a pas."""
+    found = []
+    for site in SITES:
+        try:
+            request = urllib.request.Request(f"{site}/feeds/stats.json?v={int(time.time())}", headers={"User-Agent": "NASMOSTPlanning-web/1.0"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                data = json.loads(response.read())
+            if data.get("generated") and data.get("last30") and data.get("all"):
+                found.append(data)
+        except (OSError, ValueError, AttributeError):
+            continue
+    return max(found, key=lambda d: d["generated"], default=None)
 
 
 def rows(data):
@@ -65,15 +99,26 @@ def main(out_dir):
         print("GOATCOUNTER_CODE / GOATCOUNTER_TOKEN absents : pas de statistiques.")
         return 0
     today = dt.datetime.now(dt.timezone.utc).date()
-    stats = {
-        "generated": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "last30": period(code, token, today - dt.timedelta(days=29), today),
-        "all": period(code, token, min(LAUNCH, today), today),
-    }
+    try:
+        stats = collect(code, token, today)
+    except Unavailable as problem:
+        print(f"::warning::{problem}")
+        stats = online()
+        if stats is None:
+            raise SystemExit("Aucune statistique déjà en ligne à garder.")
+        print(f"Statistiques du {stats['generated']} gardées.")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "stats.json").write_text(json.dumps(stats, ensure_ascii=False), encoding="utf-8")
     print(f"statistiques : {stats['all']['total']} visite(s) depuis le lancement, {len(stats['all']['locations'])} pays")
     return 0
+
+
+def collect(code, token, today):
+    return {
+        "generated": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "last30": period(code, token, today - dt.timedelta(days=29), today),
+        "all": period(code, token, min(LAUNCH, today), today),
+    }
 
 
 if __name__ == "__main__":
