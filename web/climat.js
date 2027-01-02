@@ -55,7 +55,7 @@ function rose(kind, d, lang, mini, part = "tout") {
     });
     // le nom des anneaux, là où les pétales et la ville laissent de la place
     const [vx, vy] = d.carte.ville, kx = CX + vx, ky = CY + vy, lab = mini ? rings.filter((_, i) => i % 2 === 1 || rings.length < 3).slice(0, 2) : rings, name = d.noms[lang === "en" ? 1 : 0];
-    const cost = (a) => lab.reduce((c, p) => { const [x, y] = at(a, p * scale); const out = Math.hypot(x - HX, y - HY) > R - (mini ? 30 : 20) ? 1 : 0; const near = Math.min(1, 34 / Math.hypot(x - kx, y - ky)) ** 2; return c + out * 2 + near * 2 + sum(total.map((v, i) => { const g = Math.abs(((i * step - a + 540) % 360) - 180); return g < (mini ? 32 : 20) && v * scale > p * scale - 14 ? 1 : 0; })); }, 0);
+    const cost = (a) => lab.reduce((c, p) => { const [x, y] = at(a, p * scale); const out = Math.hypot(x - HX, y - HY) > R - (mini ? 30 : 20) ? 1 : 0; const near = Math.min(1, 34 / Math.hypot(x - kx, y - ky)) ** 2; const card = [0, 90, 180, 270].some((g) => { const [lx, ly] = at(g, R - (mini ? 22 : 14), HX, HY); return Math.hypot(x - lx, (y - ly) * 1.4) < (mini ? 56 : 30); }) ? 1.5 : 0; return c + out * 2 + near * 2 + card + sum(total.map((v, i) => { const g = Math.abs(((i * step - a + 540) % 360) - 180); return g < (mini ? 32 : 20) && v * scale > p * scale - 14 ? 1 : 0; })); }, 0);
     const best = [...Array(36).keys()].map((i) => i * 10 + 4).sort((a, b) => cost(a) - cost(b))[0], f = mini ? 25 : 11;
     lab.forEach((p) => { const [x, y] = at(best, p * scale); if (Math.hypot(x - HX, y - HY) < R - 14) o += `<text x="${n(x)}" y="${n(y + f * .36)}" text-anchor="middle" font-size="${f}" font-weight="650" fill="#fff" stroke="${deep}" stroke-width="${mini ? 6 : 3}" paint-order="stroke">${p} %</text>`; });
     // la ville : son nom du côté de la terre, sans sortir du hublot
@@ -69,7 +69,7 @@ function rose(kind, d, lang, mini, part = "tout") {
   }
   const letter = (i) => { const [x, y] = at(i * 90, R - (mini ? 22 : 14), HX, HY); return `<text x="${n(x)}" y="${n(y + (mini ? 10 : 5.5))}" text-anchor="middle" font-size="${mini ? 30 : 16}" font-weight="800" fill="#FFD65A" stroke="${deep}" stroke-width="3.5" paint-order="stroke">${t.dirs[i]}</text>`; };
   if (base) o += letter(0) + letter(1) + letter(2); if (words) o += letter(3);
-  const say = (v) => String(v).replace(".", lang === "fr" && !mini ? "," : "."), edges = k.classes, w = 332 / colors.length;
+  const say = (v) => String(v).replace(".", lang === "fr" && (!mini || part === "tout") ? "," : "."), edges = k.classes, w = 332 / colors.length;
   const icon = wind ? "M0 9h20a5 5 0 1 0-5-5M0 16h29a5.5 5.5 0 1 1-5.5 5.5M0 23h13a4 4 0 1 1-4 4" : "M0 14q5-8 10 0t10 0 10 0M0 23q5-8 10 0t10 0 10 0";
   if (base) {
     o += `<path transform="translate(14 ${mini ? -50 : -58})${mini ? " scale(1.25)" : ""}" d="${icon}" fill="none" stroke="${wind ? "#E8641F" : "#0E7FA8"}" stroke-width="3.5" stroke-linecap="round"/>`;
