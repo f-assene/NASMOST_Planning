@@ -8,3 +8,4 @@ web/feeds/
 
 # Fichiers temporaires de Word (document ouvert)
 ~$*
+.wrangler/

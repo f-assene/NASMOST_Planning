@@ -13,6 +13,8 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "functions/**"
+      - "wrangler.toml"
       - "tools/build_web_feeds.py"
       - "tools/build_forecast.py"
       - "tools/annonce_version_web.txt"

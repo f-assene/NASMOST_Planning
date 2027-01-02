@@ -28,7 +28,7 @@ const TOKEN_TTL = 60 * 60 * 1000; // le jeton est oublié au bout d'une heure
 // du compte partagent le même stockage et pourraient le lire.
 const ADMIN_HOST = "nasmost-planning.pages.dev";
 const ADMIN_URL = `https://${ADMIN_HOST}/#/admin/programmes`;
-const tokenAllowed = () => [ADMIN_HOST, "localhost", "127.0.0.1"].includes(location.hostname);
+const tokenAllowed = () => [ADMIN_HOST, "essai-1-4-1." + ADMIN_HOST, "localhost", "127.0.0.1"].includes(location.hostname);
 const raw = (path) => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/` + path.split("/").map(encodeURIComponent).join("/");
 const plainUp = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 
@@ -56,6 +56,12 @@ const ADMIN_TEXTS = {
 const EDITOR_TEXTS = {
   fr: {
     tabStats: "Statistiques", tabEdit: "Programmes",
+    tabMessages: "Annonces proposées", msgIntro: "Les annonces proposées par les utilisateurs. Rien n'est public avant votre accord.",
+    msgWaiting: "À examiner", msgLive: "Approuvées", msgOver: "Terminées ou rejetées", msgNone: "Aucune annonce ici.", msgNeedToken: "Collez votre jeton GitHub ci-dessus pour voir les annonces.", msgRefresh: "Actualiser",
+    msgBadToken: "Jeton refusé : il doit appartenir au compte f-assene, avec accès à NASMOST_Planning.", msgError: "Le service des annonces ne répond pas. Réessayez.",
+    msgFrom: (n, c) => `Proposée par ${n}, ${c}`, msgAt: (d) => `le ${d}`, msgFor: "Pour", msgEveryone: "tout le monde", msgWish: (d) => `Publication souhaitée : ${d}`, msgAsap: "Publication dès l'approbation", msgPlanned: (d) => `Sera publiée le ${d}`, msgUntil: (d) => `En ligne jusqu'au ${d}`, msgEnded: (d) => `Terminée le ${d}`, msgEdited: "Modifiée", msgReason: "Motif",
+    msgApprove: "Approuver tel quel", msgEdit: "Modifier", msgReject: "Rejeter", msgExtend: "Prolonger", msgRemove: "Retirer", msgDelete: "Effacer", msgSaveApprove: "Enregistrer et approuver", msgSave: "Enregistrer", msgCancel: "Annuler", msgShowImage: "Voir l'image",
+    msgTitle: "Titre", msgText: "Message", msgDept: "Public", msgDate: "Date de publication", msgUntilLabel: "En ligne jusqu'au", msgReasonAsk: "Motif du rejet (facultatif, montré à l'auteur) :", msgRemoveAsk: "Retirer cette annonce du site et de l'application ? Motif (facultatif, montré à l'auteur) :", msgDeleteAsk: "Effacer définitivement cette annonce ?", msgDone: "Enregistré.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 jours"),
     editTitle: "Modifier un programme publié",
     editIntro: "Choisissez une classe et une semaine, modifiez les séances, puis enregistrez. La mise à jour apparaît dans l'application et sur le site en une à deux minutes.",
     tokenTitle: "Accès (réservé à l'administrateur)",
@@ -76,6 +82,12 @@ const EDITOR_TEXTS = {
   },
   en: {
     tabStats: "Statistics", tabEdit: "Timetables",
+    tabMessages: "Submitted announcements", msgIntro: "Announcements submitted by users. Nothing is public before you agree.",
+    msgWaiting: "To review", msgLive: "Approved", msgOver: "Ended or rejected", msgNone: "No announcements here.", msgNeedToken: "Paste your GitHub token above to see the announcements.", msgRefresh: "Refresh",
+    msgBadToken: "Token refused: it must belong to the f-assene account, with access to NASMOST_Planning.", msgError: "The announcement service is not responding. Try again.",
+    msgFrom: (n, c) => `Submitted by ${n}, ${c}`, msgAt: (d) => `on ${d}`, msgFor: "For", msgEveryone: "everyone", msgWish: (d) => `Requested publication: ${d}`, msgAsap: "Publication once approved", msgPlanned: (d) => `Will be published on ${d}`, msgUntil: (d) => `Online until ${d}`, msgEnded: (d) => `Ended on ${d}`, msgEdited: "Edited", msgReason: "Reason",
+    msgApprove: "Approve as is", msgEdit: "Edit", msgReject: "Reject", msgExtend: "Extend", msgRemove: "Take down", msgDelete: "Delete", msgSaveApprove: "Save and approve", msgSave: "Save", msgCancel: "Cancel", msgShowImage: "Show the image",
+    msgTitle: "Title", msgText: "Message", msgDept: "Audience", msgDate: "Publication date", msgUntilLabel: "Online until", msgReasonAsk: "Reason for rejecting (optional, shown to the author):", msgRemoveAsk: "Take this announcement down from the site and the app? Reason (optional, shown to the author):", msgDeleteAsk: "Permanently delete this announcement?", msgDone: "Saved.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 days"),
     editTitle: "Edit a published timetable",
     editIntro: "Pick a class and a week, edit the sessions, then save. The update appears in the app and on the site within one to two minutes.",
     tokenTitle: "Access (administrator only)",
@@ -108,16 +120,18 @@ function adminTabs(active, lang, esc) {
   return `<div class="chips admin-tabs">` +
     `<button class="chip ${active === "stats" ? "selected" : ""}" data-admin-tab="stats">${esc(t.tabStats)}</button>` +
     `<button class="chip ${active === "programmes" ? "selected" : ""}" data-admin-tab="programmes">${esc(t.tabEdit)}</button>` +
+    `<button class="chip ${active === "annonces" ? "selected" : ""}" data-admin-tab="annonces">${esc(t.tabMessages)}</button>` +
     `</div>`;
 }
 function wireAdminTabs(main) {
   main.querySelectorAll("[data-admin-tab]").forEach((b) =>
-    b.onclick = () => window.go(b.dataset.adminTab === "programmes" ? "#/admin/programmes" : "#/admin"));
+    b.onclick = () => window.go(b.dataset.adminTab === "stats" ? "#/admin" : "#/admin/" + b.dataset.adminTab));
 }
 
 window.renderAdmin = async function renderAdmin(main, lang, view) {
   const esc = window.nasmostEscape;
   if (view === "programmes") return renderPrograms(main, lang, esc);
+  if (view === "annonces") return renderModeration(main, lang, esc);
 
   const t = ADMIN_TEXTS[lang] || ADMIN_TEXTS.fr;
   const periodKey = view === "all" ? "all" : "last30";
@@ -369,6 +383,109 @@ function weekMonday(files, cal) {
   return mon;
 }
 
+/** Carte du jeton GitHub, commune aux programmes et aux annonces proposées. */
+function tokenCard(t, esc) {
+  return `<div class="card"><h3>${esc(t.tokenTitle)}</h3>` + (!tokenAllowed()
+      ? `<div class="text">${esc(t.tokenElsewhere)}</div><div style="margin-top:10px"><a class="outline-button" href="${ADMIN_URL}">${esc(t.tokenOpen)}</a></div></div>`
+      : `<div class="small">${esc(t.tokenHelp)}</div>` +
+    `<div class="token-row"><input id="ghToken" type="password" autocomplete="off" placeholder="${esc(t.tokenPlaceholder)}">` +
+    `<button class="chip" id="tokSave">${esc(t.tokenSave)}</button><button class="chip" id="tokForget">${esc(t.tokenForget)}</button></div>` +
+    `<div class="small" id="tokStatus"></div></div>`);
+}
+function wireToken(t, onChange = () => {}) {
+  if (!tokenAllowed()) return;
+  const $ = (id) => document.getElementById(id);
+  const status = () => {
+    const token = getToken();
+    $("tokStatus").textContent = token ? t.tokenSet + (token.startsWith("ghp_") ? " " + t.tokenClassic : "") : t.tokenNone;
+  };
+  status();
+  $("tokSave").onclick = () => { const v = $("ghToken").value.trim(); if (v) { setToken(v); $("ghToken").value = ""; } status(); onChange(); };
+  $("tokForget").onclick = () => { setToken(""); $("ghToken").value = ""; status(); onChange(); };
+}
+
+// ---------------------------------------------------------------- annonces proposées
+async function renderModeration(main, lang, esc) {
+  const t = EDITOR_TEXTS[lang] || EDITOR_TEXTS.fr, N = NasmostMessages, $ = (id) => document.getElementById(id);
+  main.innerHTML = adminTabs("annonces", lang, esc) + `<style>${EDITOR_CSS}</style><div class="card"><h2>${esc(t.tabMessages)}</h2><div class="text">${esc(t.msgIntro)}</div></div>` + tokenCard(t, esc) + `<div id="moderation"></div>`;
+  wireAdminTabs(main);
+  const area = $("moderation"), headers = () => ({ Authorization: "Bearer " + getToken() });
+  const api = async (path, body) => {
+    const r = await fetch(N.BASE + "admin/annonces" + path, { cache: "no-store", method: body ? "POST" : "GET", headers: body ? { ...headers(), "Content-Type": "application/json" } : headers(), body: body && JSON.stringify(body) });
+    if (!r.ok) throw Object.assign(new Error(), { status: r.status });
+    return r.json();
+  };
+  const problem = (e) => (e.status === 401 || e.status === 403 ? t.msgBadToken : t.msgError);
+  const depts = (sel) => `<option value="">${esc(t.msgEveryone)}</option>` + DEPARTMENTS.map((d) => `<option ${d.code === sel ? "selected" : ""}>${d.code}</option>`).join("");
+  const local = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+
+  const load = async () => {
+    if (!tokenAllowed()) return;
+    if (!getToken()) { area.innerHTML = `<div class="empty">${esc(t.msgNeedToken)}</div>`; return; }
+    let data; area.innerHTML = `<div class="empty">…</div>`;
+    try { data = await api(""); } catch (e) { area.innerHTML = `<div class="empty">${esc(problem(e))}</div>`; return; }
+    const now = data.maintenant, over = (a) => a.statut === "rejete" || (a.statut === "approuve" && a.expirer <= now);
+    const groups = [[t.msgWaiting, data.annonces.filter((a) => a.statut === "attente")], [t.msgLive, data.annonces.filter((a) => a.statut === "approuve" && !over(a))], [t.msgOver, data.annonces.filter(over)]];
+    const contact = (c) => (/^\S+@\S+\.\S+$/.test(c) ? `<a href="mailto:${esc(c)}">${esc(c)}</a>` : `<a href="tel:${esc(c.replace(/[^+\d]/g, ""))}">${esc(c)}</a>`);
+    const button = (act, label, solid) => `<button class="outline-button ${solid ? "solid" : ""}" data-act="${act}">${esc(label)}</button>`;
+    const card = (a) => {
+      const done = over(a), live = a.statut === "approuve" && !done;
+      const dates = a.statut === "attente" ? (a.publier > a.cree + 6e4 ? t.msgWish(N.moment(a.publier)) : t.msgAsap) : live ? (a.publier > now ? t.msgPlanned(N.moment(a.publier)) + ". " : "") + t.msgUntil(N.moment(a.expirer)) : a.statut === "approuve" ? t.msgEnded(N.moment(a.expirer)) : a.motif ? `${t.msgReason} : ${a.motif}` : "";
+      const actions = a.statut === "attente" ? button("approve", t.msgApprove, true) + button("edit", t.msgEdit) + button("reject", t.msgReject)
+        : a.statut === "approuve" ? [24, 48, 168].map((h) => `<button class="outline-button" data-act="extend" data-hours="${h}" aria-label="${esc(`${t.msgExtend} ${t.msgHours(h)}`)}">${esc(t.msgHours(h))}</button>`).join("") + button("edit", t.msgEdit) + button("remove", t.msgRemove) : button("delete", t.msgDelete);
+      return `<div class="card moderate s-${a.statut === "attente" ? "attente" : live ? "ligne" : a.statut === "rejete" ? "rejete" : "fin"}" data-id="${esc(a.id)}"><div class="heading">${esc(a.titre)}</div><div class="text">${esc(a.texte)}</div>` +
+        `<div class="files">` + a.fichiers.filter((f) => f.genre !== "video").map((f) => `<div class="video-slot"><button class="outline-button" data-file="${esc(f.id)}" data-type="${esc(f.type)}" data-name="${esc(f.nom)}" data-inline="${N.INLINE.test(f.type) ? 1 : ""}">${esc(N.INLINE.test(f.type) ? t.msgShowImage : f.nom)} (${esc(N.size(f.taille))})</button></div>`).join("") + N.attachments(a.fichiers.filter((f) => f.genre === "video")) + `</div>` +
+        `<div class="facts">${esc(t.msgFrom(a.nom, a.classe))}, ${esc(t.msgAt(N.moment(a.cree)))}<br>${contact(a.contact)}<br>${esc(t.msgFor)} : ${esc(a.departement || t.msgEveryone)}<br>${esc(dates)}${a.modifie ? `. ${esc(t.msgEdited)}` : ""}</div>` +
+        `<div class="actions">${actions}</div></div>`;
+    };
+    area.innerHTML = groups.map(([title, list], i) => `<div class="card"><h2>${esc(title)}${i === 0 && list.length ? `<span class="count">${list.length}</span>` : ""}</h2>${i === 0 ? `<button class="link-button" id="msgRefresh">${esc(t.msgRefresh)}</button>` : ""}</div>` + (list.length ? list.map(card).join("") : `<div class="empty" style="padding:14px 0">${esc(t.msgNone)}</div>`)).join("");
+    $("msgRefresh").onclick = load;
+    N.bindVideos(area, headers());
+    area.querySelectorAll("[data-file]").forEach((b) => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await fetch(N.url(b.dataset.file), { headers: headers(), cache: "no-store" }); if (!r.ok) throw Object.assign(new Error(), { status: r.status });
+        const src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: b.dataset.type }));
+        if (b.dataset.inline) { const i = document.createElement("img"); i.className = "attachment"; i.alt = b.dataset.name; i.src = src; b.replaceWith(i); return; }
+        const link = document.createElement("a"); link.href = src; link.download = b.dataset.name; link.click(); setTimeout(() => URL.revokeObjectURL(src), 6e4);
+      } catch (e) { toast(problem(e)); }
+      b.disabled = false;
+    });
+    area.querySelectorAll("[data-act]").forEach((b) => b.onclick = async () => {
+      const box = b.closest("[data-id]"), a = data.annonces.find((x) => x.id === box.dataset.id), act = b.dataset.act;
+      if (act === "edit") return edit(box, a);
+      let body;
+      if (act === "approve") body = { action: "approuver" };
+      if (act === "extend") body = { action: "prolonger", heures: Number(b.dataset.hours) };
+      if (act === "reject" || act === "remove") { const why = prompt(act === "reject" ? t.msgReasonAsk : t.msgRemoveAsk, ""); if (why === null) return; body = { action: act === "reject" ? "rejeter" : "retirer", motif: why.slice(0, 300) }; }
+      if (act === "delete") { if (!confirm(t.msgDeleteAsk)) return; body = { action: "supprimer" }; }
+      b.disabled = true;
+      try { await api("/" + a.id, body); toast(t.msgDone); await load(); } catch (e) { b.disabled = false; toast(problem(e)); }
+    });
+  };
+  function edit(box, a) {
+    const waiting = a.statut === "attente", fixed = !waiting && a.publier <= Date.now();
+    box.querySelector(".actions").innerHTML = `<div class="propose" style="width:100%"><label class="field"><span>${esc(t.msgTitle)}</span><input class="eT" maxlength="120" value="${esc(a.titre)}"></label><label class="field"><span>${esc(t.msgText)}</span><textarea class="eX" rows="6" maxlength="4000">${esc(a.texte)}</textarea></label>` +
+      `<label class="field"><span>${esc(t.msgDept)}</span><select class="eD">${depts(a.departement)}</select></label>` + (fixed ? "" : `<label class="field"><span>${esc(t.msgDate)}</span><input type="datetime-local" class="eP" value="${local(Math.max(a.publier, Date.now()))}"></label>`) +
+      (waiting ? "" : `<label class="field"><span>${esc(t.msgUntilLabel)}</span><input type="datetime-local" class="eU" value="${local(a.expirer)}"></label>`) +
+      `<div class="propose-actions"><button class="outline-button solid eS">${esc(waiting ? t.msgSaveApprove : t.msgSave)}</button><button class="outline-button eC">${esc(t.msgCancel)}</button></div></div>`;
+    const q = (c) => box.querySelector(c);
+    q(".eC").onclick = load;
+    q(".eS").onclick = async () => {
+      const at = (c) => (q(c) && q(c).value ? new Date(q(c).value).getTime() : 0), body = { action: waiting ? "approuver" : "modifier", titre: q(".eT").value, texte: q(".eX").value, departement: q(".eD").value };
+      if (at(".eP")) body.publier = at(".eP");
+      if (!body.titre.trim()) return q(".eT").focus();
+      q(".eS").disabled = true;
+      try {
+        await api("/" + a.id, body);
+        if (at(".eU") && Math.abs(at(".eU") - a.expirer) > 6e4) await api("/" + a.id, { action: "prolonger", expirer: at(".eU") });
+        toast(t.msgDone); await load();
+      } catch (e) { q(".eS").disabled = false; toast(problem(e)); }
+    };
+  }
+  wireToken(t, load); load();
+}
+
 async function renderPrograms(main, lang, esc) {
   const t = EDITOR_TEXTS[lang] || EDITOR_TEXTS.fr;
   const fmtDate = (d) => d.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -377,26 +494,13 @@ async function renderPrograms(main, lang, esc) {
   main.innerHTML = adminTabs("programmes", lang, esc) +
     `<style>${EDITOR_CSS}</style>` +
     `<div class="card"><h2>${esc(t.editTitle)}</h2><div class="text">${esc(t.editIntro)}</div></div>` +
-    `<div class="card"><h3>${esc(t.tokenTitle)}</h3>` + (!tokenAllowed()
-      ? `<div class="text">${esc(t.tokenElsewhere)}</div><div style="margin-top:10px"><a class="outline-button" href="${ADMIN_URL}">${esc(t.tokenOpen)}</a></div></div>`
-      : `<div class="small">${esc(t.tokenHelp)}</div>` +
-    `<div class="token-row"><input id="ghToken" type="password" autocomplete="off" placeholder="${esc(t.tokenPlaceholder)}">` +
-    `<button class="chip" id="tokSave">${esc(t.tokenSave)}</button><button class="chip" id="tokForget">${esc(t.tokenForget)}</button></div>` +
-    `<div class="small" id="tokStatus"></div></div>`) +
+    tokenCard(t, esc) +
     `<div class="card"><h3>${esc(t.pick)}</h3><select id="ttPick" class="chip" style="max-width:100%"><option value="">${esc(t.pickNone)}</option></select></div>` +
     `<div id="editArea"></div>`;
   wireAdminTabs(main);
 
   const $ = (id) => document.getElementById(id);
-  const tokStatus = () => {
-    const token = getToken();
-    $("tokStatus").textContent = token ? t.tokenSet + (token.startsWith("ghp_") ? " " + t.tokenClassic : "") : t.tokenNone;
-  };
-  if (tokenAllowed()) {
-    tokStatus();
-    $("tokSave").onclick = () => { const v = $("ghToken").value.trim(); if (v) { setToken(v); $("ghToken").value = ""; } tokStatus(); };
-    $("tokForget").onclick = () => { setToken(""); $("ghToken").value = ""; tokStatus(); };
-  }
+  wireToken(t);
 
   let files = [];
   try { files = await listTimetables(); } catch { $("editArea").innerHTML = `<div class="card"><div class="text">${esc(t.loadErr)}</div></div>`; return; }

@@ -6,9 +6,9 @@
  *    cache si le réseau manque.
  * Changer VERSION à chaque modification de l'interface pour que les téléphones la rechargent.
  */
-const VERSION = "nasmost-web-1.4i";
+const VERSION = "nasmost-web-1.4.1";
 const SHELL = [
-  "./", "index.html", "style.css", "photo.js", "mer.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
+  "./", "index.html", "style.css", "photo.js", "mer.js", "messages.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "welcome.webp", "logo-enstmo.webp", "logo-ueb.webp", "cote.webp",
 ];
 
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.hostname.endsWith("goatcounter.com")) return; // statistiques : jamais en cache
+  if (url.hostname.endsWith("goatcounter.com") || url.pathname.startsWith("/api/")) return; // statistiques, annonces proposées : jamais en cache
   if (url.origin === self.location.origin || url.hostname === "raw.githubusercontent.com") {
     return event.respondWith(networkFirst(request));
   }

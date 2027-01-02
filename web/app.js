@@ -10,7 +10,7 @@
 
 const REPO = "f-assene/NASMOST_Planning";
 const BRANCH = "main";
-const VERSION = "1.4";
+const VERSION = "1.4.1";
 const APK_URL = `https://github.com/${REPO}/releases/latest/download/NASMOSTPlanning.apk`;
 // Statistiques de fréquentation (GoatCounter : sans cookies ni données personnelles), comptées
 // uniquement sur le site publié. Le tableau de bord est la page #/admin.
@@ -95,6 +95,7 @@ const TEXTS = {
     version: "Version", versionText: `Version web ${VERSION}`, apk: "Télécharger l'app Android (avec alarmes)", admin: "Administration · statistiques",
     roles: ["Contributeur et coordinateur du développement de SEA-FORWARD", "Formateur en Python et en modélisation aux écoles d'été GGOSSS (Gulf of Guinea Ocean Sciences Summer School)", "Formateur du cours 3 du MOOC « Fundamentals of Ocean Forecasting » (FutureLearn)"],
     changelog: [
+      "Version 1.4.1 — 8 janvier 2027\n• Annonces : chacun peut proposer une annonce, avec un texte, des images, des vidéos, un PDF, un document Word ou Excel\n• Choix de la date de publication et du public : tout le monde ou un département\n• Chaque annonce est approuvée, modifiée ou rejetée par l'administrateur, puis reste en ligne 48 heures, durée qu'il peut prolonger\n• Suivi de ses annonces : en attente, approuvée ou rejetée",
       "Version 1.4 — janvier 2027\n• Nouvelle page d'accueil : port de Kribi, une photo pour chaque rubrique, et une bannière assortie\n• La mer à Kribi sur la page d'accueil : un bulletin en quelques phrases et la journée en images, marées (pleines et basses mers), vagues, vent, pluie et lune, du jour et des 5 jours suivants, mises à jour chaque matin à 4 h\n• Une vraie photo par département : navire océanographique, aquaculture, terminal, cale sèche… ; l'eau y suit la houle prévue à Kribi\n• La semaine d'un coup d'œil sur la photo, une couleur par moment : touchez une séance pour y aller\n• Intitulé de chaque matière dans la couleur de sa barre\n• Filière GSE : Gestion de la Sécurité Environnementale\n• Département SSIP : Sûreté et Sécurité des Installations Portuaires et des Plateformes\n• Séance en cours : temps restant en direct\n• Glissez le doigt pour changer de semaine\n• Nouvelle ouverture, sur l'affiche de l'école\n• Administration : jeton GitHub mieux protégé",
       "Version 1.3.2 — novembre 2026\n• Seul le PDF officiel scanné et signé de l'emploi du temps est proposé",
       "Version 1.3.1 — octobre 2026\n• Loupe de recherche : une séance de cours par intitulé, code, enseignant, salle, classe ou jour, dans toutes les classes ; toucher un résultat ouvre l'emploi du temps de la classe sur le bon jour\n• Emplois du temps mieux lus : plus d'espace parasite après é, è, ë ; cours d'une case découpée en plusieurs lignes lus en entier",
@@ -156,6 +157,7 @@ const TEXTS = {
     version: "Version", versionText: `Web version ${VERSION}`, apk: "Download the Android app (with alarms)", admin: "Administration · statistics",
     roles: ["Contributor to and coordinator of the development of SEA-FORWARD", "Instructor in Python and numerical modelling at the GGOSSS summer schools (Gulf of Guinea Ocean Sciences Summer School)", "Instructor for Course 3 of the MOOC “Fundamentals of Ocean Forecasting” (FutureLearn)"],
     changelog: [
+      "Version 1.4.1 — 8 January 2027\n• Announcements: anyone can submit an announcement, with text, images, videos, a PDF, a Word or an Excel document\n• Choice of publication date and audience: everyone or one department\n• Each announcement is approved, edited or rejected by the administrator, then stays online for 48 hours, which the administrator can extend\n• Follow your announcements: waiting, approved or rejected",
       "Version 1.4 — January 2027\n• New home page: port of Kribi, a photo for each section, with a matching banner\n• The sea at Kribi on the home page: a short written bulletin and the day in pictures, tides (high and low water), waves, wind, rain and moon, for today and the next 5 days, updated every morning at 4:00\n• A real photo for each department: research vessel, fish farm, terminal, dry dock…; its water follows the swell forecast off Kribi\n• The week at a glance on the photo, one colour for each moment: tap a session to go there\n• Each course title in the colour of its bar\n• GSE programme: Environmental Safety Management\n• SSIP department: Security and Safety of Port Facilities and Platforms\n• Session in progress: time left, live\n• Swipe to change week\n• New opening, on the school's poster\n• Administration: better protected GitHub token",
       "Version 1.3.2 — November 2026\n• Only the scanned and signed official timetable PDF is offered",
       "Version 1.3.1 — October 2026\n• Search (magnifying glass): find a class session by title, code, lecturer, room, class or day, across every class; tapping a result opens the class timetable on the right day\n• Timetables read more accurately: no more stray space after é, è, ë; sessions in a cell split over several lines read in full",
@@ -820,7 +822,7 @@ function itemCard(item) {
   return `<div class="card">` + (item.image ? `<img class="attachment" src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">` : "") +
     (date ? `<div class="date">${esc(date.charAt(0).toUpperCase() + date.slice(1))}</div>` : "") +
     `<div class="heading">${esc(item.title)}</div>` + (item.body ? `<div class="text">${linkify(item.body)}</div>` : "") +
-    (item.targets.length ? `<span class="badge-line">${esc(t.forDepts(item.targets.join(" · ")))}</span>` : "") +
+    (item.message ? NasmostMessages.extra(item.message) : "") + (item.targets.length ? `<span class="badge-line">${esc(t.forDepts(item.targets.join(" · ")))}</span>` : "") +
     (item.document ? `<div style="margin-top:10px"><a class="outline-button" href="${esc(item.document.url)}" target="_blank" rel="noopener">${esc(t.open[item.document.type] || t.open.pdf)}</a></div>` : "") +
     `</div>`;
 }
@@ -834,11 +836,14 @@ async function renderSpace(dir, title, label, archives) {
   const t = T();
   setTopbar({ title, back: true });
   const main = $("main"); main.innerHTML = `<div class="empty">…</div>`;
-  const all = await spaceItems(dir), dept = store.get("filterDept", "");
+  const open = dir === "announcements", [own, proposed] = await Promise.all([spaceItems(dir), open ? NasmostMessages.published() : []]);
+  const all = open ? [...own, ...proposed].sort((a, b) => (b.date || 0) - (a.date || 0) || a.title.localeCompare(b.title)) : own, dept = store.get("filterDept", "");
+  if (state.page !== (open ? "annonces" : state.page)) return; // l'utilisateur a changé d'écran entre-temps
   let list = archives ? all.filter((i) => isExpired(i) && isFor(i, dept)) : all.filter((i) => !isExpired(i) && isFor(i, dept));
   if (label !== undefined && !archives) list = list.filter((i) => i.label === label);
-  main.innerHTML = departmentFilter() + (list.length ? list.map(itemCard).join("") : `<div class="empty">${esc(dir === "announcements" ? t.announcementsEmpty : t.spaceEmpty)}</div>`);
+  main.innerHTML = (open ? NasmostMessages.top() : "") + departmentFilter() + (list.length ? list.map(itemCard).join("") : `<div class="empty">${esc(dir === "announcements" ? t.announcementsEmpty : t.spaceEmpty)}</div>`);
   bindDepartmentFilter(); markSeen(dir); setTopbar({ title, back: true });
+  if (open) { NasmostMessages.bindVideos(main); NasmostMessages.showMine($("myMessages")); }
 }
 async function renderOpportunities() {
   const t = T();
@@ -1091,6 +1096,7 @@ async function render() {
   state.page = page; if (page !== "planning") applyBarColor();
   if (page === "") return renderHome();
   if (page === "planning") return renderPlanning();
+  if (page === "annonces" && a === "proposer") return NasmostMessages.form();
   if (page === "annonces") return renderSpace("announcements", t.announcements);
   if (page === "accueil") return renderSpace("accueil", t.menuWelcome);
   if (page === "assistance") return renderSpace("assistance", t.spaceHelp);

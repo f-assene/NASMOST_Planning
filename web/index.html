@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Seuls les scripts du site sont autorisés ; à garder identique à web/_headers (Cloudflare Pages) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://www.google.com https://*.gstatic.com https://nasmost-planning.goatcounter.com; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://nasmost-planning.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nasmost-planning.pages.dev https://raw.githubusercontent.com https://www.google.com https://*.gstatic.com https://nasmost-planning.goatcounter.com; font-src 'self'; media-src blob:; connect-src 'self' https://nasmost-planning.pages.dev https://raw.githubusercontent.com https://api.github.com https://nasmost-planning.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NASMOST Planning</title>
   <meta name="description" content="Emplois du temps, annonces et opportunités des étudiants de l'ENSTMO (Université d'Ebolowa, Kribi).">
@@ -57,6 +57,7 @@
 
   <script src="photo.js"></script>
   <script src="mer.js"></script>
+  <script src="messages.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

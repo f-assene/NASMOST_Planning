@@ -1,6 +1,6 @@
 # En-têtes de sécurité (Cloudflare Pages). Politique CSP : à garder identique à web/index.html.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://www.google.com https://*.gstatic.com https://nasmost-planning.goatcounter.com; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://nasmost-planning.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://nasmost-planning.pages.dev https://raw.githubusercontent.com https://www.google.com https://*.gstatic.com https://nasmost-planning.goatcounter.com; font-src 'self'; media-src blob:; connect-src 'self' https://nasmost-planning.pages.dev https://raw.githubusercontent.com https://api.github.com https://nasmost-planning.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

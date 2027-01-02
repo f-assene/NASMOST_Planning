@@ -1,0 +1,22 @@
+# Aperçu de la 1.4.1 (branche essai-1.4.1 seulement, à ne pas reprendre dans main).
+name: Aperçu 1.4.1
+on:
+  push:
+    branches: [essai-1.4.1]
+permissions:
+  contents: read
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flux et prévisions déjà en ligne
+        run: |
+          mkdir -p web/feeds
+          for f in previsions mer stats; do curl -sf "https://nasmost-planning.pages.dev/feeds/$f.json" -o "web/feeds/$f.json" || rm -f "web/feeds/$f.json"; done
+          grep -o 'feeds/[a-z_-]*\.json' web/app.js | sort -u | while read -r f; do [ -f "web/$f" ] || curl -sf "https://nasmost-planning.pages.dev/$f" -o "web/$f" || true; done
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web --project-name=nasmost-planning --branch=essai-1.4.1 --commit-dirty=true
