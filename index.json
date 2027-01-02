@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:34:45Z",
+ "generated": "2027-01-02T14:36:28Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3370,7 +3370,7 @@
   {
    "path": "RAPPORT_CONVERSION.md",
    "type": "blob",
-   "sha": "c51d7c5ee1a004523b86adb95e8c4b27d7bf7fcb",
+   "sha": "7c92daa813e36643080cdbe74ca666c61cd1fa48",
    "size": 6128
   },
   {
@@ -4058,6 +4058,19 @@
    ]
   },
   {
+   "path": "STMO/EDT_STMO_1_04_01_10_01_2027.pdf",
+   "type": "blob",
+   "sha": "3b6c2ed1d8e441ac9ebc3901cbd8db5fbb69c8ab",
+   "size": 169999,
+   "week": [
+    "2027-01-04",
+    "2027-01-10"
+   ],
+   "departments": [
+    "STMO"
+   ]
+  },
+  {
    "path": "STMO/EDT_STMO_1_07_12_13_12_2026.pdf",
    "type": "blob",
    "sha": "23964abf5a359b8ff630eeceeb3d4aa2b95ac345",
@@ -4130,6 +4143,19 @@
    "week": [
     "2026-11-02",
     "2026-11-08"
+   ],
+   "departments": [
+    "STMO"
+   ]
+  },
+  {
+   "path": "STMO/EDT_STMO_2_04_01_10_01_2027.pdf",
+   "type": "blob",
+   "sha": "6c79ff2a233711d465cf1e35f0ae20947f910f38",
+   "size": 170625,
+   "week": [
+    "2027-01-04",
+    "2027-01-10"
    ],
    "departments": [
     "STMO"
@@ -4285,6 +4311,12 @@
    "size": 6332
   },
   {
+   "path": "STMO/STMO_N1_04_01_10_01_2027.ics",
+   "type": "blob",
+   "sha": "59a3251bc2643cb2fea34e94f8b557ce7681999c",
+   "size": 8694
+  },
+  {
    "path": "STMO/STMO_N1_07_12_14_12_2026.ics",
    "type": "blob",
    "sha": "d492606ac8e7a3b79ba2ffcc8cfd94e04502a3cd",
@@ -4325,6 +4357,12 @@
    "type": "blob",
    "sha": "7c813ca28675ecac24e0b4d6d8405de132ed0848",
    "size": 7351
+  },
+  {
+   "path": "STMO/STMO_N2_04_01_10_01_2027.ics",
+   "type": "blob",
+   "sha": "9113ead7567528693bd1265ee66b239dbdaf9a86",
+   "size": 6790
   },
   {
    "path": "STMO/STMO_N2_07_12_14_12_2026.ics",
@@ -4847,8 +4885,8 @@
   {
    "path": "timetables.json",
    "type": "blob",
-   "sha": "8a10a8706f6530e56c3cb8846808a8483a09f492",
-   "size": 52034
+   "sha": "6e0d370e0297abc6fae2913b947adbf6dc19ff5c",
+   "size": 52454
   },
   {
    "path": "tools/annonce_version_web.txt",
