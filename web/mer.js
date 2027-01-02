@@ -1,7 +1,7 @@
 /*
  * Mer et météo à Kribi ou dans une autre ville côtière, sous les rubriques de la page d'accueil : aujourd'hui et
  * les cinq jours suivants, heure par heure. Les données viennent de feeds/previsions.json (Kribi) et feeds/mer/<ville>.json,
- * préparés chaque jour à 4 h (tools/build_forecast.py). En dessous : le climat de Kribi (tools/build_climat.py).
+ * préparés chaque jour à 4 h (tools/build_forecast.py). En dessous : le climat de cette ville (climat.js).
  * Toucher ou parcourir le graphique donne les valeurs d'une heure ; le même contenu existe en tableau.
  */
 "use strict";
@@ -163,27 +163,21 @@ function draw(box, d, x) {
   svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "mouse") return; cross.setAttribute("visibility", "hidden"); cursor = null; read(panel, d, isToday ? hourNow : 12, x); });
 }
 let width = innerWidth; addEventListener("resize", () => { if (innerWidth !== width && last && last[0].isConnected) { width = innerWidth; show(...last); } });
-/** Le climat de Kribi : trois figures en SVG, dans le texte de la page pour garder sa police. */
+/** Le climat de la ville choisie : figures de climat.js, textes et valeurs de climat/<ville>.json (tools/climat_villes.py). */
 const CLIMATE = {
-  fr: { title: "Le climat de Kribi", years: "Moyennes de dix ans, de 2016 à 2025",
-    wind: "<b>Le vent</b> souffle de la mer vers la terre : 83\u00A0% du temps, il vient du secteur sud-ouest. Il fait 15\u00A0km/h en moyenne et 20\u00A0km/h en août, son mois le plus fort.",
-    swell: "<b>La houle</b> arrive presque toujours du sud-ouest, de l'Atlantique Sud. Les vagues font 0,9\u00A0m en moyenne, 1,1\u00A0m en juillet et en août, et dépassent 1,5\u00A0m moins de 2\u00A0% du temps.",
-    rain: "<b>La pluie</b> apporte 2\u00A0250\u00A0mm par an, en deux saisons : mars à juin, puis août à novembre, avec un maximum en septembre. Décembre et janvier sont secs, et février est juste à la limite. L'air reste entre 25 et 27\u00A0°C toute l'année.",
-    table: "Voir les chiffres", cols: ["Mois", "Pluie (mm)", "Température (°C)", "Vent (km/h)", "Vagues (m)"], source: "Vent, vagues et température : réanalyse ERA5 au large de Kribi (Copernicus, via Open-Meteo). Les vagues comptent la mer du vent et la houle, qui domine ici. Pluie : CHIRPS 2.0. Terre : Esri World Imagery (Esri, Vantor, Earthstar Geographics et la communauté SIG). Trait de côte : Natural Earth." },
-  en: { title: "The climate of Kribi", years: "Ten-year averages, 2016 to 2025",
-    wind: "<b>The wind</b> blows from sea to land: 83% of the time it comes from the south-west sector. It averages 15\u00A0km/h, and 20\u00A0km/h in August, its strongest month.",
-    swell: "<b>The swell</b> almost always arrives from the south-west, from the South Atlantic. Waves average 0.9\u00A0m, 1.1\u00A0m in July and August, and exceed 1.5\u00A0m less than 2% of the time.",
-    rain: "<b>Rain</b> brings 2,250\u00A0mm a year in two seasons: March to June, then August to November, with a peak in September. December and January are dry, and February is right on the limit. The air stays between 25 and 27\u00A0°C all year.",
-    table: "View the figures", cols: ["Month", "Rain (mm)", "Temperature (°C)", "Wind (km/h)", "Waves (m)"], source: "Wind, waves and temperature: ERA5 reanalysis off Kribi (Copernicus, via Open-Meteo). Waves include wind sea and swell, which dominates here. Rain: CHIRPS 2.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth." },
+  fr: { table: "Voir les chiffres", cols: ["Mois", "Pluie (mm)", "Température (°C)", "Vent (km/h)", "Vagues (m)"] },
+  en: { table: "View the figures", cols: ["Month", "Rain (mm)", "Temperature (°C)", "Wind (km/h)", "Waves (m)"] },
 };
-const MONTHS = { rain: [29.1, 55, 158.8, 216.1, 264, 194.7, 136.2, 222.7, 393.4, 325.6, 212, 41.7], air: [26.79, 27.34, 27.16, 27, 26.71, 25.87, 25.11, 24.92, 25.27, 25.7, 26.11, 26.6],
-  wind: [4.11, 4.31, 3.93, 3.46, 3.41, 4.35, 5.19, 5.56, 4.58, 3.67, 3.53, 3.81], wave: [.74, .76, .77, .83, .88, 1.04, 1.12, 1.14, .99, .84, .76, .72] };
-function climate(el, lang, locale, load) {
-  const t = CLIMATE[lang], n = (v, d) => v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
-  const figure = (k, text) => `<figure class="${k}"><div data-svg="${k}"></div><div data-svg="${k}-${k === "pluie" ? "large" : "mini"}"></div><figcaption>${text}</figcaption></figure>`;
-  el.innerHTML = `<h3>${t.title}</h3><p class="years">${t.years}</p><div class="figures">${figure("vent", t.wind)}${figure("houle", t.swell)}${figure("pluie", t.rain)}</div>` +
-    `<details class="sea-table"><summary>${t.table}</summary><div><table><thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>` + MONTHS.rain.map((r, i) => `<tr><th>${new Date(Date.UTC(2025, i, 15)).toLocaleDateString(locale, { month: "long", timeZone: "UTC" })}</th><td>${n(r, 0)}</td><td>${n(MONTHS.air[i], 1)}</td><td>${n(MONTHS.wind[i] * 3.6, 0)}</td><td>${n(MONTHS.wave[i], 2)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${t.source}</p>`;
-  el.querySelectorAll("[data-svg]").forEach(async (box) => { try { box.innerHTML = await load(`climat/${box.dataset.svg}-${lang}.svg`); } catch { /* le commentaire reste lisible */ } });
+const climates = {};
+async function climate(el, lang, locale, load) {
+  const id = city; let d = climates[id];
+  if (!d) { try { d = climates[id] = JSON.parse(await load(`climat/${id}.json`)); } catch { if (id === city) el.hidden = true; return; } }
+  if (id !== city || !el.isConnected) return; // une autre ville a été choisie entre-temps
+  const t = CLIMATE[lang], x = d[lang], C = NasmostClimat, n = (v, k) => v.toLocaleString(locale, { minimumFractionDigits: k, maximumFractionDigits: k });
+  el.hidden = false;
+  el.innerHTML = `<h3>${x.titre}</h3><p class="years">${x.annees}</p><div class="figures"><figure><div class="wide">${C.rose("vent", d, lang)}</div><div class="slim">${C.rose("vent", d, lang, true)}</div><figcaption>${x.vent}</figcaption></figure>` +
+    `<figure><div class="wide">${C.rose("houle", d, lang)}</div><div class="slim">${C.rose("houle", d, lang, true)}</div><figcaption>${x.houle}</figcaption></figure><figure class="pluie"><div class="wide">${C.rain(d, lang, 760)}</div><div class="slim">${C.rain(d, lang)}</div><figcaption>${x.pluie}</figcaption></figure></div>` +
+    `<details class="sea-table"><summary>${t.table}</summary><div><table><thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>` + d.pluie.map((r, i) => `<tr><th>${new Date(Date.UTC(2025, i, 15)).toLocaleDateString(locale, { month: "long", timeZone: "UTC" })}</th><td>${n(r, 0)}</td><td>${n(d.temperature[i], 1)}</td><td>${n(d.vent.mois[i], 0)}</td><td>${n(d.vagues.mois[i], 2)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${x.source}</p>`;
 }
 window.NasmostSea = { show: (...a) => { waiting = false; show(...a); }, file, climate, city: () => city, changed: (f) => { onCity = f; } };
 })();

@@ -8,7 +8,7 @@
  */
 const VERSION = "nasmost-web-1.4.1";
 const SHELL = [
-  "./", "index.html", "style.css", "photo.js", "mer.js", "messages.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
+  "./", "index.html", "style.css", "photo.js", "climat.js", "mer.js", "messages.js", "app.js", "admin.js", "vendor/archivo-latin.woff2", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "welcome.webp", "logo-enstmo.webp", "logo-ueb.webp", "cote.webp",
 ];
 

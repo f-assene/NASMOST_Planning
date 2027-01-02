@@ -171,7 +171,8 @@ Détails : `opportunites/README.md`.
   Les photos des onglets de l'accueil (`web/photos/tuile-….webp`) et de la zone mer (`mer-….webp`) viennent de `tools/build_home_tiles.py`.
 - **Villes côtières** (1.4.1) : le même programme prépare `feeds/mer/<ville>.json` pour 26 autres villes, de Dakar au Cap. Pour en ajouter une :
   `CITIES` dans `tools/build_forecast.py`, `COUNTRIES` dans `web/mer.js` et `sea/SeaCity.kt` dans l'application ; drapeaux dans `web/drapeaux` (flag-icons, MIT).
-- **Climat de Kribi** (1.4.1) : `tools/build_climat.py` dessine les figures de `web/climat` à partir de `tools/climat_kribi.json`, moyennes 2016-2025 (ERA5, CHIRPS, fond Esri).
+- **Climat des villes** (1.4.1) : `tools/climat_villes.py` calcule `web/climat/<ville>.json` (moyennes 2016-2025, ERA5 et CHIRPS 3.0) ; `web/climat.js` dessine les trois figures
+  sur un fond Esri (`web/climat/<ville>.webp`) ; `tools/climat_android.py` en tire les images de l'application.
 - **Annonces proposées par les utilisateurs** (1.4.1) : service `functions/api/[[route]].js` sur Cloudflare Pages (gratuit, sans carte), base D1 et fichiers KV déclarés dans
   `wrangler.toml`, tables dans `functions/schema.sql`. Formulaire : `#/annonces/proposer` ; modération : `#/admin/annonces`, avec le jeton GitHub de l'administrateur.
   Limites : 3 fichiers de 25 Mo par annonce, 48 h en ligne (prolongeables), effacement 7 jours après la fin.
