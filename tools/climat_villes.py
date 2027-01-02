@@ -1,5 +1,5 @@
 """
-Calcule le climat (moyennes 2016-2025) des villes côtières et écrit web/climat/<ville>.json : tables des roses, pluie et
+Calcule le climat des villes côtières (moyennes 2016-2025 ; pluie de Limbé : pluviomètre, 1985-2015 ; pluie d'Idenau : pluviomètre, 1982-2002) et écrit web/climat/<ville>.json : tables des roses, pluie et
 température mensuelles, textes français et anglais. Les figures sont dessinées par web/climat.js.
 
 Usage : python tools/climat_villes.py <dossier des données brutes>
@@ -138,6 +138,7 @@ def city(slug):
                   "altPluie": f"Rain and temperature in {name[1]}: {en(total)} mm a year, peak in {MONTH[ir]}. {den}. Temperature from {en(temp[cold])} to {en(temp[hot])} °C."}}
     if gauge:
         _, a0, a1, sfr, sen = gauge
+        out["periodePluie"] = f"{a0}-{a1}"
         out["fr"]["annees"] += f" ; pluie : pluviomètre, de {a0} à {a1}"
         out["en"]["annees"] += f"; rain: rain gauge, {a0} to {a1}"
         out["fr"]["source"] = out["fr"]["source"].replace("Pluie : CHIRPS 3.0.", f"Pluie : {sfr}.")

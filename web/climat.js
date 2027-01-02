@@ -1,6 +1,7 @@
 /*
  * Le climat des 27 villes côtières : rose des vents, rose de la houle, pluie et température, dessinées en SVG à partir
- * de climat/<ville>.json (moyennes 2016-2025, préparées par tools/climat_villes.py) et d'une image satellite Esri
+ * de climat/<ville>.json (moyennes 2016-2025, préparées par tools/climat_villes.py ;
+ * pluie de Limbé : pluviomètre, 1985-2015 ; pluie d'Idenau : pluviomètre, 1982-2002) et d'une image satellite Esri
  * (climat/<ville>.webp), découpée au trait de côte. Les images de l'application Android sont tirées de ce même fichier
  * (tools/climat_android.py). Le rayon d'un pétale est proportionnel au temps ; une goutte vaut la valeur écrite dessous.
  */
