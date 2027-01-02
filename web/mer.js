@@ -84,7 +84,7 @@ function read(el, d, hour, { t, num, clock, dir }) {
   const h = Math.max(0, Math.min(23, Math.round(hour)));
   el.querySelector(".sea-read").textContent = t.at(clock(String(h).padStart(2, "0") + ":00"), { m: num(d.maree[h]), up: (d.maree[h + 1] ?? d.maree[h]) >= d.maree[h], w: num(d.vague[h]), v: num(d.vent[h], 0), f: t.from[dir(d.dir[h])], t: num(d.temp[h], 0), r: d.pluie[h] ? num(d.pluie[h]) : "" });
 }
-/** La journée comme on la voit de la plage : le ciel aux couleurs de l'heure, la mer qui monte et descend, puis sur le sable les vagues, le vent et la pluie. */
+/** La journée comme on la voit de la plage : le ciel aux couleurs de l'heure, la mer qui monte et descend, puis dessous les vagues, le vent et la pluie. */
 function draw(box, d, x) {
   const { t, num, clock, isToday, hourNow } = x, W = Math.max(280, box.clientWidth), L = 12, R = W - 12, X = (h) => L + (R - L) * h / 24, r1 = (n) => Math.round(n * 10) / 10, wide = W >= 620;
   const SEA = 292, H = 520, H24 = [...Array(25).keys()], sunH = (s) => +s.slice(0, 2) + s.slice(3) / 60, up = sunH(d.lever), down = sunH(d.coucher);
@@ -100,7 +100,7 @@ function draw(box, d, x) {
   const tag = (cx, y, a, b, below) => { const w = (a.length + b.length) * 6.4 + 22, c = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, cx)); return `<g class="tag"><path d="M${r1(cx)} ${below ? y - 14 : y + 24}V${below ? y : y + 10}"/><rect x="${r1(c - w / 2)}" y="${y - (below ? 0 : 12)}" width="${r1(w)}" height="23" rx="4"/><text x="${r1(c)}" y="${y + (below ? 16 : 4)}"><tspan class="b">${a}</tspan> ${b}</text></g>`; };
   const turns = d.pmbm.map((e) => tag(X(sunH(e.t)), r1(T(e.h)) + (e.pm ? -25 : 15), `${e.pm ? t.pm : t.bm} ${clock(e.t)}`, W < 330 ? num(e.h) : `${num(e.h)} m`, !e.pm)).join("");
   const weather = (wide ? [3, 6, 9, 12, 15, 18, 21] : [4, 8, 12, 16, 20]).map((h) => { const dark = h < up || h > down, k = skyOf(d.ciel[h]), night = dark && (k === "sun" || k === "part"); return `<g transform="translate(${r1(X(h) - 13)} 14)">${night ? `<circle cx="13" cy="13" r="8" fill="#FFF3CF"/>` : `<g transform="scale(1.080)">${ICON[k]}</g>`}</g><text class="deg" x="${r1(X(h))}" y="58">${num(d.temp[h], 0)}°</text>`; }).join("");
-  // sur le sable
+  // sous la mer, mêmes heures
   const big = Math.max(.6, Math.max(...d.vague.map((v) => v || 0)) * 1.15), V = (v) => 388 - (v || 0) / big * 38, swell = smooth(H24.map((h) => [X(h), V(d.vague[h])])), wet = Math.max(2, ...d.pluie.map((v) => v || 0)), bar = Math.min(15, (R - L) / 24 - 2);
   const title = (y, k, more) => `<text class="k" x="${L}" y="${y}">${k}<tspan class="u" dx="7">${more}</tspan></text>`;
   const winds = H24.slice(0, 24).filter((h) => h % (wide ? 2 : 3) === 1).map((h) => { const z = .8 + Math.min(1, d.vent[h] / 40) * .7; return `<g transform="translate(${r1(X(h))} 430)"><path fill="${WIND[breeze(d.vent[h])]}" transform="rotate(${(d.dir[h] || 0) + 180}) scale(${r1(z * 10) / 10})" d="M0-10l6.500 9H2.600V9h-5.200V-1h-3.900z"/></g><text class="v" x="${r1(X(h))}" y="457">${num(d.vent[h], 0)}</text>`; }).join("");
