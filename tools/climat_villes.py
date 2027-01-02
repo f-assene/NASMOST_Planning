@@ -5,7 +5,7 @@ température mensuelles, textes français et anglais. Les figures sont dessinée
 Usage : python tools/climat_villes.py <dossier des données brutes>
 Données brutes, une par ville : chirps3_<ville>.json (CHIRPS 3.0 final, cumuls mensuels, carré de 0,15° contenant
 la ville ; Limbé et Idenau : pluviomètres, voir PLUVIO ; pour Conakry, presqu'île trop étroite, carré de 0,2° juste à l'est : 13,70 à 13,50°O, 9,53 à 9,73°N),
-vent_<ville>.json et temp_<ville>.json (Open-Meteo, ERA5), vagues_<ville>.json (Open-Meteo, ERA5-Ocean, vagues totales).
+vent_<ville>.json et temp_<ville>.json (tools/climat_era5.py : ERA5, copie publique ARCO), vagues_<ville>.json (Open-Meteo, ERA5-Ocean, vagues totales).
 Cartes : tools/climat_cartes.json (Natural Earth 1:10 m, en pixels autour du point de mer) et web/climat/<ville>.webp
 (Esri World Imagery, même emprise). Rien n'est inventé : une ville dont une donnée manque est laissée de côté.
 """
@@ -82,7 +82,9 @@ def spans(months, names, join, to):
             while (k + 1) % 12 in months:
                 k = (k + 1) % 12
             runs.append((m, k))
-    words = [names[a] if a == b else f"{names[a]}{join if (b - a) % 12 == 1 else to}{names[b]}" for a, b in runs]
+    words = []
+    for a, b in runs:                                                          # deux mois voisins sont cités un par un
+        words += [names[a]] if a == b else [names[a], names[b]] if (b - a) % 12 == 1 else [f"{names[a]}{to}{names[b]}"]
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + join + words[-1]
 
 
@@ -114,6 +116,9 @@ def city(slug):
     den = ("No month is dry" if not dry else "Every month is dry" if len(dry) == 12 else f"The only dry month is {MONTH[dry[0]]}" if len(dry) == 1 else f"Dry months: {spans(dry, MONTH, ' and ', ' to ')}")
     often = lambda p: ("presque toujours ", "almost always ") if p >= 90 else ("surtout ", "mostly ") if p >= 60 else ("le plus souvent ", "most often ")
     u = "\u00a0"
+    pfr = lambda p: "plus de 99" if p >= 99.5 else fr(p)                       # jamais « 100 % » quand ce n'est pas tout à fait vrai
+    pen = lambda p: "over 99" if p >= 99.5 else en(p)
+    plat = fr(mw) == fr(max(wm) * 3.6)                                         # vent presque égal toute l'année
     de = "du Cap" if slug == "le-cap" else ("d'" if name[0][0] in "AI" else "de ") + name[0]
     km = lambda la, lo: round(math.hypot((la - CARTES[slug]["lat"]) * 111.2, (lo - CARTES[slug]["lon"]) * 111.2 * math.cos(math.radians(la))))
     dw, da = km(w["latitude"], w["longitude"]), km(a["latitude"], a["longitude"])
@@ -123,18 +128,18 @@ def city(slug):
            "vagues": {"classes": list(ae), "table": rose(wave, ae, 36), "mois": [round(v, 2) for v in am]}, "pluie": rain, "temperature": temp,
            "carte": {k: CARTES[slug][k] for k in ("demi", "ville", "cote")},
            "fr": {"titre": f"Le climat {de}", "annees": "Moyennes de dix ans, de 2016 à 2025",
-                  "vent": f"<b>Le vent</b> vient {of[0]}{DIR[wk]} : {fr(ws)}{u}% du temps. Il fait {fr(mw)}{u}km/h en moyenne et {fr(max(wm) * 3.6)}{u}km/h en {MOIS[iw]}, son mois le plus fort.",
-                  "houle": f"<b>La houle</b> arrive {oe[0]}{DIR[ak]} : {fr(as_)}{u}% du temps. Les vagues font {fr(ma, 1)}{u}m en moyenne et {fr(max(am), 1)}{u}m en {MOIS[ia]}, le mois le plus agité. Elles dépassent {fr(ae[-1], 1) if ae[-1] % 1 else fr(ae[-1])}{u}m {ofr}{u}% du temps.",
+                  "vent": f"<b>Le vent</b> vient {of[0]}{DIR[wk]} : {pfr(ws)}{u}% du temps. Il fait {fr(mw)}{u}km/h en moyenne" + (", presque autant chaque mois." if plat else f" et {fr(max(wm) * 3.6)}{u}km/h en {MOIS[iw]}, son mois le plus fort."),
+                  "houle": f"<b>La houle</b> arrive {oe[0]}{DIR[ak]} : {pfr(as_)}{u}% du temps. Les vagues font {fr(ma, 1)}{u}m en moyenne et {fr(max(am), 1)}{u}m en {MOIS[ia]}, le mois le plus agité. Elles dépassent {fr(ae[-1], 1) if ae[-1] % 1 else fr(ae[-1])}{u}m {ofr}{u}% du temps.",
                   "pluie": f"<b>La pluie</b> apporte {fr(total)}{u}mm par an, avec un maximum en {MOIS[ir]} ({fr(rain[ir])}{u}mm). {dfr}. L'air va de {fr(temp[cold])}{u}°C en {MOIS[cold]} à {fr(temp[hot])}{u}°C en {MOIS[hot]}.",
-                  "source": f"Vent, vagues et température : réanalyse ERA5 (Copernicus, via Open-Meteo). La température est celle de la terre, près de la ville. Le vent est pris en mer à {dw}{u}km de la ville, les vagues à {da}{u}km ; elles comptent la mer du vent et la houle. Pluie : CHIRPS 3.0. Terre : Esri World Imagery (Esri, Vantor, Earthstar Geographics et la communauté SIG). Trait de côte : Natural Earth.",
-                  "altVent": f"Rose des vents au large {de} : le vent vient {of[0]}{DIR[wk]}, {fr(ws)} % du temps.", "altHoule": f"Rose de la houle au large {de} : les vagues viennent {oe[0]}{DIR[ak]}, {fr(as_)} % du temps.",
+                  "source": f"Vent, vagues et température : réanalyse ERA5 (Copernicus ; vagues via Open-Meteo, vent et température via Earthmover). La température est celle {'de la terre, près de la ville' if t['terre'] >= .5 else 'de la maille de la ville, en partie marine'}, ramenée au niveau de la côte. Le vent est pris en mer à {dw}{u}km de la ville, les vagues à {da}{u}km ; elles comptent la mer du vent et la houle. Pluie : CHIRPS 3.0. Terre : Esri World Imagery (Esri, Vantor, Earthstar Geographics et la communauté SIG). Trait de côte : Natural Earth.",
+                  "altVent": f"Rose des vents au large {de} : le vent vient {of[0]}{DIR[wk]}, {pfr(ws)} % du temps.", "altHoule": f"Rose de la houle au large {de} : les vagues viennent {oe[0]}{DIR[ak]}, {pfr(as_)} % du temps.",
                   "altPluie": f"Pluie et température à {name[0]} : {fr(total)} mm par an, maximum en {MOIS[ir]}. {dfr}. Température de {fr(temp[cold])} à {fr(temp[hot])} °C."},
            "en": {"titre": f"The climate of {name[1]}", "annees": "Ten-year averages, 2016 to 2025",
-                  "vent": f"<b>The wind</b> comes {of[1]}from the {WAY[wk]}: {en(ws)}% of the time. It averages {en(mw)}{u}km/h, and {en(max(wm) * 3.6)}{u}km/h in {MONTH[iw]}, its strongest month.",
-                  "houle": f"<b>The swell</b> arrives {oe[1]}from the {WAY[ak]}: {en(as_)}% of the time. Waves average {en(ma, 1)}{u}m, and {en(max(am), 1)}{u}m in {MONTH[ia]}, the roughest month. They exceed {ae[-1]:g}{u}m {oen}% of the time.",
+                  "vent": f"<b>The wind</b> comes {of[1]}from the {WAY[wk]}: {pen(ws)}% of the time. It averages {en(mw)}{u}km/h" + (", nearly the same every month." if plat else f", and {en(max(wm) * 3.6)}{u}km/h in {MONTH[iw]}, its strongest month."),
+                  "houle": f"<b>The swell</b> arrives {oe[1]}from the {WAY[ak]}: {pen(as_)}% of the time. Waves average {en(ma, 1)}{u}m, and {en(max(am), 1)}{u}m in {MONTH[ia]}, the roughest month. They exceed {ae[-1]:g}{u}m {oen}% of the time.",
                   "pluie": f"<b>Rain</b> brings {en(total)}{u}mm a year, with a peak in {MONTH[ir]} ({en(rain[ir])}{u}mm). {den}. The air goes from {en(temp[cold])}{u}°C in {MONTH[cold]} to {en(temp[hot])}{u}°C in {MONTH[hot]}.",
-                  "source": f"Wind, waves and temperature: ERA5 reanalysis (Copernicus, via Open-Meteo). Temperature is that of the land near the city. Wind is taken at sea {dw}{u}km from the city, waves {da}{u}km; they include wind sea and swell. Rain: CHIRPS 3.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth.",
-                  "altVent": f"Wind rose off {name[1]}: the wind comes {of[1]}from the {WAY[wk]}, {en(ws)}% of the time.", "altHoule": f"Swell rose off {name[1]}: waves come {oe[1]}from the {WAY[ak]}, {en(as_)}% of the time.",
+                  "source": f"Wind, waves and temperature: ERA5 reanalysis (Copernicus; waves via Open-Meteo, wind and temperature via Earthmover). Temperature is that of {'the land near the city' if t['terre'] >= .5 else 'the grid cell of the city, partly sea'}, brought to coast level. Wind is taken at sea {dw}{u}km from the city, waves {da}{u}km; they include wind sea and swell. Rain: CHIRPS 3.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth.",
+                  "altVent": f"Wind rose off {name[1]}: the wind comes {of[1]}from the {WAY[wk]}, {pen(ws)}% of the time.", "altHoule": f"Swell rose off {name[1]}: waves come {oe[1]}from the {WAY[ak]}, {pen(as_)}% of the time.",
                   "altPluie": f"Rain and temperature in {name[1]}: {en(total)} mm a year, peak in {MONTH[ir]}. {den}. Temperature from {en(temp[cold])} to {en(temp[hot])} °C."}}
     if gauge:
         _, a0, a1, sfr, sen = gauge
@@ -144,6 +149,9 @@ def city(slug):
         out["fr"]["source"] = out["fr"]["source"].replace("Pluie : CHIRPS 3.0.", f"Pluie : {sfr}.")
         out["en"]["source"] = out["en"]["source"].replace("Rain: CHIRPS 3.0.", f"Rain: {sen}.")
         assert "CHIRPS" not in out["fr"]["source"] + out["en"]["source"]
+    if slug == "limbe":
+        out["fr"]["vent"] += " Entre le mont Cameroun et l'île de Bioko, ce résultat est approximatif : le modèle a des mailles de 25\u00a0km."
+        out["en"]["vent"] += " Between Mount Cameroon and Bioko island, this is approximate: the model has 25\u00a0km cells."
     for lang, note in zip(("fr", "en"), PLUIE.get(slug, ())):
         out[lang]["pluie"] += " " + note
     for r in (out["vent"], out["vagues"]):
