@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:04:22Z",
+ "generated": "2027-01-02T14:08:45Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -5387,13 +5387,13 @@
   {
    "path": "web/style.css",
    "type": "blob",
-   "sha": "0e3134eac3d63fbe9d6ee89439502d7a1ec06bb7",
-   "size": 41941
+   "sha": "332d8661fcb2723558273e1b26bd275e7fa91f49",
+   "size": 42249
   },
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "5b920857ded80fb7d50b21e4381e427f98fe67ec",
+   "sha": "551855fb15a71de44c47c6fb4f874c8768e8ea67",
    "size": 2005
   },
   {
