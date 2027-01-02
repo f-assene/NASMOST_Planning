@@ -15,10 +15,16 @@
  *   GET    /api/fichiers/<id>            pièce jointe d'une annonce en ligne (ou auteur, administrateur)
  *   GET    /api/admin/annonces           toutes les annonces (administrateur)
  *   POST   /api/admin/annonces/<id>      approuver, modifier, rejeter, prolonger, retirer
+ *   GET    /api/admin/attente            annonces à examiner, en bref (notifications de l'application admin)
+ *   GET    /api/admin/cles               clés des administrateurs (propriétaire seulement)
+ *   POST   /api/admin/cles               nouvelle clé : rendue une seule fois ; DELETE /api/admin/cles/<id> : la retirer
+ *
+ * Deux accès : « Authorization: Bearer <jeton GitHub du propriétaire> » (page d'administration) ou
+ * « Authorization: Cle <clé> » (application admin). Une clé examine les annonces, sans pouvoir gérer les clés.
  */
 const ADMIN = "f-assene", REPO = "f-assene/NASMOST_Planning", MIRROR = "https://f-assene.github.io";
 const HOUR = 3600e3, DAY = 24 * HOUR, LIFE = 48 * HOUR, KEEP = 7 * DAY;
-const MAX_FILE = 25 * 1024 * 1024, MAX_FILES = 3, MAX_TOTAL = 800 * 1024 * 1024, MAX_PER_DAY = 20, MAX_WAITING = 100, MAX_AHEAD = 60 * DAY;
+const MAX_FILE = 25 * 1024 * 1024, MAX_FILES = 3, MAX_TOTAL = 800 * 1024 * 1024, MAX_PER_DAY = 20, MAX_WAITING = 100, MAX_AHEAD = 60 * DAY, MAX_KEYS = 20;
 const DEPARTMENTS = ["STMO", "SGMP", "GCO", "PEM", "GEM", "GMM", "GMP", "NMSI", "GOHM", "ANCR", "SSIP"];
 
 class Refus extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
@@ -68,14 +74,47 @@ function kind(bytes, name) {
   return null;
 }
 
-/** Administrateur : jeton GitHub du compte f-assene, vérifié auprès de GitHub et jamais enregistré. */
-async function requireAdmin(request, env) {
+/** Propriétaire : jeton GitHub du compte f-assene, vérifié auprès de GitHub et jamais enregistré. */
+async function requireOwner(request, env) {
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer /, "");
   if (!/^[A-Za-z0-9_]{20,255}$/.test(token)) throw new Refus(401, "jeton");
   const ask = (path) => fetch((env.GITHUB_API || "https://api.github.com") + path, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "nasmost-planning" } });
   const [user, repo] = await Promise.all([ask("/user"), ask(`/repos/${REPO}`)]);
   if (!user.ok || !repo.ok) throw new Refus(401, "jeton");
   if ((await user.json()).login !== ADMIN || !((await repo.json()).permissions || {}).push) throw new Refus(403, "reserve");
+  return { nom: ADMIN, proprietaire: true };
+}
+/** Clé d'administrateur : 24 signes sans I, L, O ni U (120 bits), écrite par groupes de quatre. Seule son empreinte est gardée. */
+const KEY_SIGNS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const newKey = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => KEY_SIGNS[b & 31]).join("");
+const plainKey = (text) => text.toUpperCase().replace(/[\s-]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+/** Administrateur : le propriétaire, ou une clé qu'il a créée. */
+async function requireAdmin(request, env, now) {
+  const header = request.headers.get("Authorization") || "";
+  if (!header.startsWith("Cle ")) return requireOwner(request, env);
+  const key = plainKey(header.slice(4, 80));
+  if (!/^[0-9A-HJKMNP-TV-Z]{24}$/.test(key)) throw new Refus(401, "cle");
+  const found = await env.DB.prepare("SELECT id, nom, vue FROM cles WHERE empreinte = ?").bind(await sha(key)).first();
+  if (!found) throw new Refus(401, "cle");
+  if (now - found.vue > HOUR) await env.DB.prepare("UPDATE cles SET vue = ? WHERE id = ?").bind(now, found.id).run();
+  return { nom: found.nom, proprietaire: false };
+}
+async function keys(request, env, method, id, now) {
+  if (method === "GET" && !id) return json({ cles: (await env.DB.prepare("SELECT id, nom, cree, vue FROM cles ORDER BY cree").all()).results });
+  if (method === "POST" && !id) {
+    let b; try { b = await request.json(); } catch { throw new Refus(400, "demande"); }
+    const nom = field(b && b.nom, "nom", 60);
+    if ((await env.DB.prepare("SELECT COUNT(*) AS n FROM cles").first()).n >= MAX_KEYS) throw new Refus(409, "nombre");
+    const key = newKey(), made = random(8);
+    await env.DB.prepare("INSERT INTO cles (id, nom, empreinte, cree, vue) VALUES (?,?,?,?,0)").bind(made, nom, await sha(key), now).run();
+    return json({ id: made, nom, cle: key.match(/.{4}/g).join("-") }, 201);
+  }
+  if (method === "DELETE" && id) {
+    const done = await env.DB.prepare("DELETE FROM cles WHERE id = ?").bind(id).run();
+    if (!done.meta.changes) throw new Refus(404, "introuvable");
+    return json({ ok: true });
+  }
+  throw new Refus(404, "introuvable");
 }
 async function owned(env, id, request) {
   const message = await env.DB.prepare("SELECT * FROM messages WHERE id = ?").bind(id).first(), key = request.headers.get("X-Cle") || "";
@@ -151,7 +190,7 @@ async function download(request, env, id, now) {
   const file = await env.DB.prepare("SELECT f.*, m.statut, m.publier, m.expirer FROM fichiers f JOIN messages m ON m.id = f.message WHERE f.id = ? AND f.complet = 1").bind(id).first();
   if (!file) throw new Refus(404, "introuvable");
   const open = online(file, now);
-  if (!open) { if (request.headers.get("Authorization")) await requireAdmin(request, env); else await owned(env, file.message, request); }
+  if (!open) { if (request.headers.get("Authorization")) await requireAdmin(request, env, now); else await owned(env, file.message, request); }
   const body = await env.FICHIERS.get(id, "stream");
   if (!body) throw new Refus(404, "introuvable");
   return new Response(body, { headers: {
@@ -160,21 +199,23 @@ async function download(request, env, id, now) {
     "Cache-Control": open ? "public, max-age=600" : "private, no-store",
   } });
 }
-async function moderate(request, env, id, now) {
+async function moderate(request, env, id, now, who) {
   const m = await env.DB.prepare("SELECT * FROM messages WHERE id = ?").bind(id).first();
   if (!m || m.statut === "envoi") throw new Refus(404, "introuvable");
   let b; try { b = await request.json(); } catch { throw new Refus(400, "demande"); }
+  // « vu » : état affiché à l'administrateur. Un autre l'a peut-être déjà traitée entre-temps.
+  if (b.vu && b.vu !== m.statut) throw new Refus(409, "deja");
   if (b.action === "supprimer") { await erase(env, id, true); return json({ ok: true }); }
   if (b.action === "rejeter" || b.action === "retirer") {
     await erase(env, id, false);
-    await env.DB.prepare("UPDATE messages SET statut = 'rejete', motif = ?, maj = ? WHERE id = ?").bind(field(b.motif, "motif", 300, { required: false }), now, id).run();
+    await env.DB.prepare("UPDATE messages SET statut = 'rejete', motif = ?, maj = ?, par = ? WHERE id = ?").bind(field(b.motif, "motif", 300, { required: false }), now, who.nom, id).run();
     return json({ ok: true });
   }
   if (m.statut === "rejete") throw new Refus(409, "deja");
   if (b.action === "prolonger") {
     const until = b.expirer ? moment(b.expirer, "date") : Math.max(now, m.expirer) + Math.min(720, Math.max(1, Number(b.heures) || 48)) * HOUR;
     if (until <= now || until <= m.publier || until > now + 365 * DAY) throw new Refus(400, "date");
-    await env.DB.prepare("UPDATE messages SET expirer = ?, maj = ? WHERE id = ?").bind(until, now, id).run();
+    await env.DB.prepare("UPDATE messages SET expirer = ?, maj = ?, par = ? WHERE id = ?").bind(until, now, who.nom, id).run();
     return json({ ok: true, expirer: until });
   }
   if (b.action === "approuver" || b.action === "modifier") {
@@ -186,8 +227,8 @@ async function moderate(request, env, id, now) {
     const publish = live && m.publier <= now ? m.publier : Math.max(wanted, now);
     const expire = live && publish === m.publier ? m.expirer : publish + LIFE;
     const changed = m.modifie || titre !== m.titre || texte !== m.texte || dept !== m.departement ? 1 : 0;
-    await env.DB.prepare("UPDATE messages SET titre = ?, texte = ?, departement = ?, publier = ?, expirer = ?, modifie = ?, statut = ?, maj = ? WHERE id = ?")
-      .bind(titre, texte, dept, publish, expire, changed, b.action === "approuver" ? "approuve" : m.statut, now, id).run();
+    await env.DB.prepare("UPDATE messages SET titre = ?, texte = ?, departement = ?, publier = ?, expirer = ?, modifie = ?, statut = ?, maj = ?, par = ? WHERE id = ?")
+      .bind(titre, texte, dept, publish, expire, changed, b.action === "approuver" ? "approuve" : m.statut, now, who.nom, id).run();
     return json({ ok: true, publier: publish, expirer: expire });
   }
   throw new Refus(400, "demande");
@@ -219,15 +260,21 @@ async function route(request, env, parts, now, later) {
     if (method === "PUT") return upload(request, env, id);
     if (method === "GET") return download(request, env, id, now);
   }
+  if (what === "admin" && id === "cles") { await requireOwner(request, env); return keys(request, env, method, action, now); }
+  if (what === "admin" && id === "attente" && method === "GET" && !action) {
+    const who = await requireAdmin(request, env, now);
+    const { results } = await env.DB.prepare("SELECT id, titre, nom, classe, maj FROM messages WHERE statut = 'attente' ORDER BY maj DESC LIMIT 100").all();
+    return json({ admin: who.nom, annonces: results });
+  }
   if (what === "admin" && id === "annonces") {
-    await requireAdmin(request, env);
+    const who = await requireAdmin(request, env, now);
     if (method === "GET" && !action) {
       await purge(env, now);
       const { results } = await env.DB.prepare("SELECT * FROM messages WHERE statut != 'envoi' ORDER BY cree DESC LIMIT 200").all();
       const files = await filesOf(env, results.map((m) => m.id));
-      return json({ maintenant: now, annonces: results.map((m) => ({ ...shown(m, files.get(m.id)), statut: m.statut, motif: m.motif, classe: m.classe, contact: m.contact, cree: m.cree })) });
+      return json({ maintenant: now, admin: who.nom, annonces: results.map((m) => ({ ...shown(m, files.get(m.id)), statut: m.statut, motif: m.motif, classe: m.classe, contact: m.contact, cree: m.cree, par: m.par })) });
     }
-    if (method === "POST" && action) return moderate(request, env, action, now);
+    if (method === "POST" && action) return moderate(request, env, action, now, who);
   }
   throw new Refus(404, "introuvable");
 }

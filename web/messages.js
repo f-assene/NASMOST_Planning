@@ -12,7 +12,7 @@ const NasmostMessages = (function () {
     fr: {
       propose: "Proposer une annonce", title: "Titre", text: "Message", files: "Pièces jointes", filesHelp: "3 fichiers au plus, 25 Mo chacun : image (tout format), vidéo, PDF, Word (.docx), Excel (.xlsx).", add: "Ajouter un fichier",
       who: "Qui est concerné ?", everyone: "Tout le monde", oneDept: "Un département", department: "Département", when: "Quand publier ?", asap: "Dès l'approbation", later: "À une date précise", date: "Date et heure de publication",
-      name: "Votre nom", nameHelp: "Affiché avec l'annonce", klass: "Votre classe", klassHint: "Exemple : NMSI 3", contact: "Téléphone ou e-mail", contactHelp: "Visible de l'administrateur seulement",
+      name: "Votre nom", nameHelp: "Affiché avec l'annonce", klass: "Votre classe", klassHint: "Exemple : NMSI 3", contact: "Téléphone ou e-mail", contactHelp: "Visible des administrateurs seulement",
       notice: "Ce message peut être approuvé tel quel, modifié ou rejeté par l'administrateur.", life: "Une fois publiée, l'annonce reste en ligne 48 heures. L'administrateur peut prolonger cette durée.",
       privacy: "Vos coordonnées servent seulement à vous répondre. Elles sont effacées 7 jours après la fin de l'annonce.", send: "Envoyer à l'administrateur", cancel: "Annuler", remove: "Retirer",
       sending: (p) => `Envoi en cours : ${p} %`, preparing: "Préparation de l'envoi…", sent: "Annonce envoyée. Elle sera visible après approbation.",
@@ -26,7 +26,7 @@ const NasmostMessages = (function () {
     en: {
       propose: "Submit an announcement", title: "Title", text: "Message", files: "Attachments", filesHelp: "Up to 3 files, 25 MB each: image (any format), video, PDF, Word (.docx), Excel (.xlsx).", add: "Add a file",
       who: "Who is it for?", everyone: "Everyone", oneDept: "One department", department: "Department", when: "When should it be published?", asap: "As soon as it is approved", later: "On a set date", date: "Publication date and time",
-      name: "Your name", nameHelp: "Shown with the announcement", klass: "Your class", klassHint: "Example: NMSI 3", contact: "Phone or e-mail", contactHelp: "Visible to the administrator only",
+      name: "Your name", nameHelp: "Shown with the announcement", klass: "Your class", klassHint: "Example: NMSI 3", contact: "Phone or e-mail", contactHelp: "Visible to the administrators only",
       notice: "This message may be approved as is, edited or rejected by the administrator.", life: "Once published, the announcement stays online for 48 hours. The administrator can extend this time.",
       privacy: "Your contact details are only used to reply to you. They are deleted 7 days after the announcement ends.", send: "Send to the administrator", cancel: "Cancel", remove: "Remove",
       sending: (p) => `Sending: ${p}%`, preparing: "Preparing to send…", sent: "Announcement sent. It will be visible once approved.",

@@ -61,7 +61,10 @@ const EDITOR_TEXTS = {
     msgBadToken: "Jeton refusé : il doit appartenir au compte f-assene, avec accès à NASMOST_Planning.", msgError: "Le service des annonces ne répond pas. Réessayez.",
     msgFrom: (n, c) => `Proposée par ${n}, ${c}`, msgAt: (d) => `le ${d}`, msgFor: "Pour", msgEveryone: "tout le monde", msgWish: (d) => `Publication souhaitée : ${d}`, msgAsap: "Publication dès l'approbation", msgPlanned: (d) => `Sera publiée le ${d}`, msgUntil: (d) => `En ligne jusqu'au ${d}`, msgEnded: (d) => `Terminée le ${d}`, msgEdited: "Modifiée", msgReason: "Motif",
     msgApprove: "Approuver tel quel", msgEdit: "Modifier", msgReject: "Rejeter", msgExtend: "Prolonger", msgRemove: "Retirer", msgDelete: "Effacer", msgSaveApprove: "Enregistrer et approuver", msgSave: "Enregistrer", msgCancel: "Annuler", msgShowImage: "Voir l'image",
-    msgTitle: "Titre", msgText: "Message", msgDept: "Public", msgDate: "Date de publication", msgUntilLabel: "En ligne jusqu'au", msgReasonAsk: "Motif du rejet (facultatif, montré à l'auteur) :", msgRemoveAsk: "Retirer cette annonce du site et de l'application ? Motif (facultatif, montré à l'auteur) :", msgDeleteAsk: "Effacer définitivement cette annonce ?", msgDone: "Enregistré.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 jours"),
+    msgTitle: "Titre", msgText: "Message", msgDept: "Public", msgDate: "Date de publication", msgUntilLabel: "En ligne jusqu'au", msgReasonAsk: "Motif du rejet (facultatif, montré à l'auteur) :", msgRemoveAsk: "Retirer cette annonce du site et de l'application ? Motif (facultatif, montré à l'auteur) :", msgDeleteAsk: "Effacer définitivement cette annonce ?", msgDone: "Enregistré.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 jours"), msgBy: (n) => `Traitée par ${n}`,
+    keyTitle: "Clés des administrateurs", keyIntro: "Chaque clé ouvre l'application NASMOST Admin, qui signale les annonces à examiner. Créez une clé par personne. Une clé permet d'examiner les annonces et de lire les coordonnées des auteurs, rien d'autre.",
+    keyName: "Nom de la personne", keyCreate: "Créer une clé", keyOnce: (n) => `Clé de ${n}. Copiez-la maintenant : elle ne sera plus jamais affichée.`, keyCopy: "Copier la clé", keyCopied: "Clé copiée.", keyDone: "J'ai copié la clé",
+    keyNone: "Aucune clé pour le moment.", keyMade: (d) => `Créée le ${d}`, keyUsed: (d) => `utilisée le ${d}`, keyUnused: "jamais utilisée", keyRemove: "Retirer", keyRemoveAsk: (n) => `Retirer la clé de ${n} ? Son application n'aura plus accès aux annonces.`, keyMany: "Nombre maximal de clés atteint : retirez-en une.",
     editTitle: "Modifier un programme publié",
     editIntro: "Choisissez une classe et une semaine, modifiez les séances, puis enregistrez. La mise à jour apparaît dans l'application et sur le site en une à deux minutes.",
     tokenTitle: "Accès (réservé à l'administrateur)",
@@ -87,7 +90,10 @@ const EDITOR_TEXTS = {
     msgBadToken: "Token refused: it must belong to the f-assene account, with access to NASMOST_Planning.", msgError: "The announcement service is not responding. Try again.",
     msgFrom: (n, c) => `Submitted by ${n}, ${c}`, msgAt: (d) => `on ${d}`, msgFor: "For", msgEveryone: "everyone", msgWish: (d) => `Requested publication: ${d}`, msgAsap: "Publication once approved", msgPlanned: (d) => `Will be published on ${d}`, msgUntil: (d) => `Online until ${d}`, msgEnded: (d) => `Ended on ${d}`, msgEdited: "Edited", msgReason: "Reason",
     msgApprove: "Approve as is", msgEdit: "Edit", msgReject: "Reject", msgExtend: "Extend", msgRemove: "Take down", msgDelete: "Delete", msgSaveApprove: "Save and approve", msgSave: "Save", msgCancel: "Cancel", msgShowImage: "Show the image",
-    msgTitle: "Title", msgText: "Message", msgDept: "Audience", msgDate: "Publication date", msgUntilLabel: "Online until", msgReasonAsk: "Reason for rejecting (optional, shown to the author):", msgRemoveAsk: "Take this announcement down from the site and the app? Reason (optional, shown to the author):", msgDeleteAsk: "Permanently delete this announcement?", msgDone: "Saved.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 days"),
+    msgTitle: "Title", msgText: "Message", msgDept: "Audience", msgDate: "Publication date", msgUntilLabel: "Online until", msgReasonAsk: "Reason for rejecting (optional, shown to the author):", msgRemoveAsk: "Take this announcement down from the site and the app? Reason (optional, shown to the author):", msgDeleteAsk: "Permanently delete this announcement?", msgDone: "Saved.", msgHours: (h) => (h < 168 ? `+ ${h} h` : "+ 7 days"), msgBy: (n) => `Handled by ${n}`,
+    keyTitle: "Administrator keys", keyIntro: "Each key opens the NASMOST Admin app, which flags announcements to review. Create one key per person. A key allows reviewing announcements and reading the authors' contact details, nothing else.",
+    keyName: "Person's name", keyCreate: "Create a key", keyOnce: (n) => `Key for ${n}. Copy it now: it will never be shown again.`, keyCopy: "Copy the key", keyCopied: "Key copied.", keyDone: "I have copied the key",
+    keyNone: "No keys yet.", keyMade: (d) => `Created on ${d}`, keyUsed: (d) => `used on ${d}`, keyUnused: "never used", keyRemove: "Remove", keyRemoveAsk: (n) => `Remove the key for ${n}? Their app will lose access to the announcements.`, keyMany: "Maximum number of keys reached: remove one.",
     editTitle: "Edit a published timetable",
     editIntro: "Pick a class and a week, edit the sessions, then save. The update appears in the app and on the site within one to two minutes.",
     tokenTitle: "Access (administrator only)",
@@ -407,11 +413,11 @@ function wireToken(t, onChange = () => {}) {
 // ---------------------------------------------------------------- annonces proposées
 async function renderModeration(main, lang, esc) {
   const t = EDITOR_TEXTS[lang] || EDITOR_TEXTS.fr, N = NasmostMessages, $ = (id) => document.getElementById(id);
-  main.innerHTML = adminTabs("annonces", lang, esc) + `<style>${EDITOR_CSS}</style><div class="card"><h2>${esc(t.tabMessages)}</h2><div class="text">${esc(t.msgIntro)}</div></div>` + tokenCard(t, esc) + `<div id="moderation"></div>`;
+  main.innerHTML = adminTabs("annonces", lang, esc) + `<style>${EDITOR_CSS}</style><div class="card"><h2>${esc(t.tabMessages)}</h2><div class="text">${esc(t.msgIntro)}</div></div>` + tokenCard(t, esc) + `<div id="moderation"></div><div id="adminKeys"></div>`;
   wireAdminTabs(main);
   const area = $("moderation"), headers = () => ({ Authorization: "Bearer " + getToken() });
-  const api = async (path, body) => {
-    const r = await fetch(N.BASE + "admin/annonces" + path, { cache: "no-store", method: body ? "POST" : "GET", headers: body ? { ...headers(), "Content-Type": "application/json" } : headers(), body: body && JSON.stringify(body) });
+  const api = async (path, body, { what = "annonces", method = body ? "POST" : "GET" } = {}) => {
+    const r = await fetch(N.BASE + "admin/" + what + path, { cache: "no-store", method, headers: body ? { ...headers(), "Content-Type": "application/json" } : headers(), body: body && JSON.stringify(body) });
     if (!r.ok) throw Object.assign(new Error(), { status: r.status });
     return r.json();
   };
@@ -435,7 +441,7 @@ async function renderModeration(main, lang, esc) {
         : a.statut === "approuve" ? [24, 48, 168].map((h) => `<button class="outline-button" data-act="extend" data-hours="${h}" aria-label="${esc(`${t.msgExtend} ${t.msgHours(h)}`)}">${esc(t.msgHours(h))}</button>`).join("") + button("edit", t.msgEdit) + button("remove", t.msgRemove) : button("delete", t.msgDelete);
       return `<div class="card moderate s-${a.statut === "attente" ? "attente" : live ? "ligne" : a.statut === "rejete" ? "rejete" : "fin"}" data-id="${esc(a.id)}"><div class="heading">${esc(a.titre)}</div><div class="text">${esc(a.texte)}</div>` +
         `<div class="files">` + a.fichiers.filter((f) => f.genre !== "video").map((f) => `<div class="video-slot"><button class="outline-button" data-file="${esc(f.id)}" data-type="${esc(f.type)}" data-name="${esc(f.nom)}" data-inline="${N.INLINE.test(f.type) ? 1 : ""}">${esc(N.INLINE.test(f.type) ? t.msgShowImage : f.nom)} (${esc(N.size(f.taille))})</button></div>`).join("") + N.attachments(a.fichiers.filter((f) => f.genre === "video")) + `</div>` +
-        `<div class="facts">${esc(t.msgFrom(a.nom, a.classe))}, ${esc(t.msgAt(N.moment(a.cree)))}<br>${contact(a.contact)}<br>${esc(t.msgFor)} : ${esc(a.departement || t.msgEveryone)}<br>${esc(dates)}${a.modifie ? `. ${esc(t.msgEdited)}` : ""}</div>` +
+        `<div class="facts">${esc(t.msgFrom(a.nom, a.classe))}, ${esc(t.msgAt(N.moment(a.cree)))}<br>${contact(a.contact)}<br>${esc(t.msgFor)} : ${esc(a.departement || t.msgEveryone)}<br>${esc(dates)}${a.modifie ? `. ${esc(t.msgEdited)}` : ""}${a.par ? `<br>${esc(t.msgBy(a.par))}` : ""}</div>` +
         `<div class="actions">${actions}</div></div>`;
     };
     area.innerHTML = groups.map(([title, list], i) => `<div class="card"><h2>${esc(title)}${i === 0 && list.length ? `<span class="count">${list.length}</span>` : ""}</h2>${i === 0 ? `<button class="link-button" id="msgRefresh">${esc(t.msgRefresh)}</button>` : ""}</div>` + (list.length ? list.map(card).join("") : `<div class="empty" style="padding:14px 0">${esc(t.msgNone)}</div>`)).join("");
@@ -483,7 +489,32 @@ async function renderModeration(main, lang, esc) {
       } catch (e) { q(".eS").disabled = false; toast(problem(e)); }
     };
   }
-  wireToken(t, load); load();
+  /** Clés de l'application admin : créées et retirées ici, par le propriétaire du jeton. */
+  const loadKeys = async (fresh) => {
+    const box = $("adminKeys");
+    if (!tokenAllowed() || !getToken()) { box.innerHTML = ""; return; }
+    let list; try { list = (await api("", null, { what: "cles" })).cles; } catch { box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="card propose"><h2>${esc(t.keyTitle)}</h2><div class="text">${esc(t.keyIntro)}</div>` +
+      (fresh ? `<div class="key-once" role="status"><div>${esc(t.keyOnce(fresh.nom))}</div><code>${esc(fresh.cle)}</code><div class="propose-actions"><button class="outline-button solid" id="keyCopy">${esc(t.keyCopy)}</button><button class="outline-button" id="keyDone">${esc(t.keyDone)}</button></div></div>`
+        : `<form id="keyForm"><label class="field"><span>${esc(t.keyName)}</span><input id="keyName" maxlength="60" autocomplete="off" required></label><button class="outline-button solid">${esc(t.keyCreate)}</button></form>`) +
+      (list.length ? `<ul class="key-list">` + list.map((k) => `<li><div><b>${esc(k.nom)}</b><br>${esc(t.keyMade(N.moment(k.cree)))}, ${esc(k.vue ? t.keyUsed(N.moment(k.vue)) : t.keyUnused)}</div><button class="outline-button" data-key="${esc(k.id)}" aria-label="${esc(`${t.keyRemove} ${k.nom}`)}">${esc(t.keyRemove)}</button></li>`).join("") + `</ul>` : `<div class="empty" style="padding:14px 0">${esc(t.keyNone)}</div>`) + `</div>`;
+    if (fresh) {
+      $("keyCopy").onclick = async () => { try { await navigator.clipboard.writeText(fresh.cle); toast(t.keyCopied); } catch { getSelection().selectAllChildren(box.querySelector("code")); } };
+      $("keyDone").onclick = () => loadKeys();
+      $("keyCopy").focus();
+    } else $("keyForm").onsubmit = async (ev) => {
+      ev.preventDefault(); const nom = $("keyName").value.trim(); if (!nom) return;
+      const b = ev.target.querySelector("button"); b.disabled = true;
+      try { await loadKeys(await api("", { nom }, { what: "cles" })); } catch (e) { b.disabled = false; toast(e.status === 409 ? t.keyMany : problem(e)); }
+    };
+    box.querySelectorAll("[data-key]").forEach((b) => b.onclick = async () => {
+      const k = list.find((x) => x.id === b.dataset.key); if (!confirm(t.keyRemoveAsk(k.nom))) return;
+      b.disabled = true;
+      try { await api("/" + k.id, null, { what: "cles", method: "DELETE" }); toast(t.msgDone); await loadKeys(); } catch (e) { b.disabled = false; toast(problem(e)); }
+    });
+  };
+  const both = () => { load(); loadKeys(); };
+  wireToken(t, both); both();
 }
 
 async function renderPrograms(main, lang, esc) {

@@ -11,8 +11,8 @@ Fernand ASSENE pour les étudiants de l'ENSTMO (Université d'Ebolowa, Kribi).
 
 - **Proposer une annonce** (facultatif) : vous envoyez un titre, un texte, des fichiers si vous le
   souhaitez, votre **nom**, votre **classe** et un **téléphone ou e-mail**. Ces informations sont
-  enregistrées chez Cloudflare, l'hébergeur du site, et lues par l'administrateur de NASMOST Planning,
-  qui approuve, modifie ou rejette l'annonce. Une fois approuvée, l'annonce est publique avec votre
+  enregistrées chez Cloudflare, l'hébergeur du site, et lues par les administrateurs de NASMOST Planning
+  (le concepteur et les personnes à qui il a remis une clé), qui approuvent, modifient ou rejettent l'annonce. Une fois approuvée, l'annonce est publique avec votre
   **nom** et ses fichiers ; votre classe et votre contact ne sont jamais affichés : ils servent
   seulement à vous répondre. Une annonce approuvée reste en ligne 48 heures, sauf prolongation. Tout est
   effacé 7 jours après sa fin ou son rejet ; les fichiers d'une annonce rejetée le sont aussitôt.
@@ -58,8 +58,8 @@ Fernand ASSENE for students of NASMOST (University of Ebolowa, Kribi).
 
 - **Submitting an announcement** (optional): you send a title, a text, files if you wish, your
   **name**, your **class** and a **phone number or e-mail**. This information is stored with
-  Cloudflare, which hosts the site, and read by the administrator of NASMOST Planning, who approves,
-  edits or rejects the announcement. Once approved, the announcement is public with your **name** and
+  Cloudflare, which hosts the site, and read by the administrators of NASMOST Planning (its designer
+  and the people he has given a key to), who approve, edit or reject the announcement. Once approved, the announcement is public with your **name** and
   its files; your class and contact details are never shown: they are only used to reply to you. An
   approved announcement stays online for 48 hours unless extended. Everything is deleted 7 days after
   it ends or is rejected; the files of a rejected announcement are deleted at once. You can withdraw
