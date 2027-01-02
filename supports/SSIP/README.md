@@ -1,4 +1,4 @@
-# Supports de cours — SSIP (Sûreté des Installations Portuaires et Plateformes)
+# Supports de cours — SSIP (Sûreté et Sécurité des Installations Portuaires et des Plateformes)
 
 Un dossier par cours, nommé d'après le **code de l'EC** ou l'**intitulé du cours** tel qu'il figure
 dans l'emploi du temps (casse, accents, espaces et ponctuation ignorés) :

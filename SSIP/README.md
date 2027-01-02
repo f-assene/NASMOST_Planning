@@ -1,4 +1,4 @@
-# SSIP — Sûreté des Installations Portuaires et Plateformes
+# SSIP — Sûreté et Sécurité des Installations Portuaires et des Plateformes
 
 Emplois du temps du département **SSIP**, niveaux N3, N4, N5. Ils s'affichent dans
 l'onglet **SSIP** de l'application NASMOST Planning.
