@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T13:15:56Z",
+ "generated": "2027-01-02T13:49:15Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -4925,8 +4925,8 @@
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "228710432985076292da4db3072dff322c9047bf",
-   "size": 104379
+   "sha": "8d1a32a01c6050e5f9a9bc7bd3b1a30ce232b12f",
+   "size": 104548
   },
   {
    "path": "web/apple-touch-icon.png",
@@ -5309,7 +5309,7 @@
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "93d8d19e6cb1f50384dbe3ca1ada2aeb89e96fc8",
+   "sha": "18afd52a2de9e08abe75b3711f45478207be6203",
    "size": 2005
   },
   {
