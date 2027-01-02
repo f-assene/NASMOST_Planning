@@ -2,7 +2,8 @@
  * NASMOST Planning (web) — page d'administration.
  * Deux onglets : « Statistiques » (fréquentation GoatCounter) et « Programmes »
  * (édition des emplois du temps déjà publiés, écrits directement dans le dépôt GitHub
- * via un jeton personnel qui reste UNIQUEMENT dans le navigateur de l'administrateur).
+ * via un jeton personnel gardé UNIQUEMENT dans l'onglet de l'administrateur, 1 heure au plus,
+ * et seulement sur ADMIN_HOST).
  * Chargée seulement sur #/admin.
  */
 "use strict";
@@ -22,6 +23,12 @@ const BRANCH = "main";
 const TIMEZONE = "Africa/Douala";
 const DEFAULT_LOCATION = "Campus Ebouyè";
 const TOKEN_KEY = "nasmost.ghtoken";
+const TOKEN_TTL = 60 * 60 * 1000; // le jeton est oublié au bout d'une heure
+// Le jeton n'est accepté que sur cette adresse : sur f-assene.github.io, tous les sites GitHub Pages
+// du compte partagent le même stockage et pourraient le lire.
+const ADMIN_HOST = "nasmost-planning.pages.dev";
+const ADMIN_URL = `https://${ADMIN_HOST}/#/admin/programmes`;
+const tokenAllowed = () => [ADMIN_HOST, "localhost", "127.0.0.1"].includes(location.hostname);
 const raw = (path) => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/` + path.split("/").map(encodeURIComponent).join("/");
 const plainUp = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 
@@ -52,10 +59,12 @@ const EDITOR_TEXTS = {
     editTitle: "Modifier un programme publié",
     editIntro: "Choisissez une classe et une semaine, modifiez les séances, puis enregistrez. La mise à jour apparaît dans l'application et sur le site en une à deux minutes.",
     tokenTitle: "Accès (réservé à l'administrateur)",
-    tokenHelp: "Pour enregistrer, un jeton GitHub personnel (droit « Contents : Read and write » sur le dépôt NASMOST_Planning) est nécessaire. Il reste UNIQUEMENT dans ce navigateur et n'est jamais publié. À ne pas utiliser sur un ordinateur partagé.",
+    tokenHelp: "Pour enregistrer, un jeton GitHub personnel (droit « Contents : Read and write » sur le dépôt NASMOST_Planning) est nécessaire. Il reste UNIQUEMENT dans cet onglet, est oublié à sa fermeture ou après une heure, et n'est jamais publié. À ne pas utiliser sur un ordinateur partagé.",
     tokenPlaceholder: "Collez votre jeton GitHub ici",
-    tokenSave: "Mémoriser le jeton", tokenForget: "Oublier le jeton",
-    tokenSet: "✓ Jeton mémorisé dans ce navigateur.", tokenNone: "Aucun jeton : l'édition est en lecture seule.",
+    tokenSave: "Utiliser le jeton", tokenForget: "Oublier le jeton",
+    tokenSet: "✓ Jeton actif dans cet onglet (une heure au plus).", tokenNone: "Aucun jeton : l'édition est en lecture seule.",
+    tokenClassic: "Attention : ce jeton « classique » peut donner accès à tous vos dépôts. Préférez un jeton « fine-grained » limité à NASMOST_Planning.",
+    tokenElsewhere: "Par sécurité, l'enregistrement se fait uniquement sur l'adresse principale du site. Ne collez pas votre jeton ici.", tokenOpen: "Ouvrir l'administration sur l'adresse principale",
     pick: "Classe et semaine", pickNone: "— choisir —", loadErr: "Programme illisible.",
     cols: { day: "Jour", start: "Début", end: "Fin", title: "Intitulé", code: "Code", room: "Salle", teacher: "Enseignant", hours: "Volumes (CM/TD/TP/TPE)", type: "Type", del: "" },
     types: { course: "Cours", study: "Études", holiday: "Férié" },
@@ -70,10 +79,12 @@ const EDITOR_TEXTS = {
     editTitle: "Edit a published timetable",
     editIntro: "Pick a class and a week, edit the sessions, then save. The update appears in the app and on the site within one to two minutes.",
     tokenTitle: "Access (administrator only)",
-    tokenHelp: "To save, a personal GitHub token (permission “Contents: Read and write” on the NASMOST_Planning repository) is required. It stays ONLY in this browser and is never published. Do not use on a shared computer.",
+    tokenHelp: "To save, a personal GitHub token (permission “Contents: Read and write” on the NASMOST_Planning repository) is required. It stays ONLY in this tab, is forgotten when the tab closes or after one hour, and is never published. Do not use on a shared computer.",
     tokenPlaceholder: "Paste your GitHub token here",
-    tokenSave: "Remember token", tokenForget: "Forget token",
-    tokenSet: "✓ Token stored in this browser.", tokenNone: "No token: editing is read-only.",
+    tokenSave: "Use token", tokenForget: "Forget token",
+    tokenSet: "✓ Token active in this tab (one hour at most).", tokenNone: "No token: editing is read-only.",
+    tokenClassic: "Warning: this “classic” token may give access to all your repositories. Prefer a fine-grained token limited to NASMOST_Planning.",
+    tokenElsewhere: "For security, saving is only possible on the site's main address. Do not paste your token here.", tokenOpen: "Open administration on the main address",
     pick: "Class and week", pickNone: "— choose —", loadErr: "Timetable unreadable.",
     cols: { day: "Day", start: "Start", end: "End", title: "Title", code: "Code", room: "Room", teacher: "Lecturer", hours: "Hours (CM/TD/TP/TPE)", type: "Type", del: "" },
     types: { course: "Class", study: "Study", holiday: "Holiday" },
@@ -171,9 +182,9 @@ window.renderAdmin = async function renderAdmin(main, lang, view) {
 
   const mapEl = document.getElementById("worldMap");
   try {
-    await loadScript("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js");
-    await loadScript("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js");
-    if (!window.worldAtlas) window.worldAtlas = await (await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json")).json();
+    await loadScript("vendor/d3-7.9.0.min.js");
+    await loadScript("vendor/topojson-client-3.1.0.min.js");
+    if (!window.worldAtlas) window.worldAtlas = await (await fetch("vendor/world-atlas-2.0.2-countries-110m.json")).json();
     const byNumeric = Object.fromEntries(countries.map((c) => [ISO_NUMERIC[c.code], c]));
     const land = topojson.feature(window.worldAtlas, window.worldAtlas.objects.countries).features.filter((f) => f.id !== "010");
     const w = 640, h = 330, projection = d3.geoNaturalEarth1().fitSize([w, h], { type: "FeatureCollection", features: land });
@@ -211,8 +222,22 @@ const EDITOR_CSS = `
 .token-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .token-row input{flex:1;min-width:220px;padding:8px;border:1px solid var(--line,#ccc);border-radius:8px;font:inherit}`;
 
-function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } }
-function setToken(v) { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch { /* navigation privée */ } }
+// Jeton : stockage de l'onglet (sessionStorage), avec heure d'expiration.
+function getToken() {
+  if (!tokenAllowed()) return "";
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null");
+    if (saved && saved.value && Date.now() < saved.until) return saved.value;
+    sessionStorage.removeItem(TOKEN_KEY);
+  } catch { /* navigation privée */ }
+  return "";
+}
+function setToken(v) {
+  try {
+    if (v && tokenAllowed()) sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ value: v, until: Date.now() + TOKEN_TTL }));
+    else sessionStorage.removeItem(TOKEN_KEY);
+  } catch { /* navigation privée */ }
+}
 
 const two = (n) => String(n).padStart(2, "0");
 const pad2 = two;
@@ -352,19 +377,26 @@ async function renderPrograms(main, lang, esc) {
   main.innerHTML = adminTabs("programmes", lang, esc) +
     `<style>${EDITOR_CSS}</style>` +
     `<div class="card"><h2>${esc(t.editTitle)}</h2><div class="text">${esc(t.editIntro)}</div></div>` +
-    `<div class="card"><h3>${esc(t.tokenTitle)}</h3><div class="small">${esc(t.tokenHelp)}</div>` +
+    `<div class="card"><h3>${esc(t.tokenTitle)}</h3>` + (!tokenAllowed()
+      ? `<div class="text">${esc(t.tokenElsewhere)}</div><div style="margin-top:10px"><a class="outline-button" href="${ADMIN_URL}">${esc(t.tokenOpen)}</a></div></div>`
+      : `<div class="small">${esc(t.tokenHelp)}</div>` +
     `<div class="token-row"><input id="ghToken" type="password" autocomplete="off" placeholder="${esc(t.tokenPlaceholder)}">` +
     `<button class="chip" id="tokSave">${esc(t.tokenSave)}</button><button class="chip" id="tokForget">${esc(t.tokenForget)}</button></div>` +
-    `<div class="small" id="tokStatus"></div></div>` +
+    `<div class="small" id="tokStatus"></div></div>`) +
     `<div class="card"><h3>${esc(t.pick)}</h3><select id="ttPick" class="chip" style="max-width:100%"><option value="">${esc(t.pickNone)}</option></select></div>` +
     `<div id="editArea"></div>`;
   wireAdminTabs(main);
 
   const $ = (id) => document.getElementById(id);
-  const tokStatus = () => { $("tokStatus").textContent = getToken() ? t.tokenSet : t.tokenNone; };
-  tokStatus();
-  $("tokSave").onclick = () => { const v = $("ghToken").value.trim(); if (v) { setToken(v); $("ghToken").value = ""; } tokStatus(); };
-  $("tokForget").onclick = () => { setToken(""); $("ghToken").value = ""; tokStatus(); };
+  const tokStatus = () => {
+    const token = getToken();
+    $("tokStatus").textContent = token ? t.tokenSet + (token.startsWith("ghp_") ? " " + t.tokenClassic : "") : t.tokenNone;
+  };
+  if (tokenAllowed()) {
+    tokStatus();
+    $("tokSave").onclick = () => { const v = $("ghToken").value.trim(); if (v) { setToken(v); $("ghToken").value = ""; } tokStatus(); };
+    $("tokForget").onclick = () => { setToken(""); $("ghToken").value = ""; tokStatus(); };
+  }
 
   let files = [];
   try { files = await listTimetables(); } catch { $("editArea").innerHTML = `<div class="card"><div class="text">${esc(t.loadErr)}</div></div>`; return; }
@@ -445,7 +477,7 @@ async function renderPrograms(main, lang, esc) {
   async function onSave() {
     const msg = $("editMsg"); msg.className = "edit-msg";
     const token = getToken();
-    if (!token) { msg.className = "edit-msg err"; msg.textContent = t.needToken; return; }
+    if (!token) { msg.className = "edit-msg err"; msg.textContent = tokenAllowed() ? t.needToken : t.tokenElsewhere; if (tokenAllowed()) tokStatus(); return; }
     readTable();
     if (!window.confirm(t.confirmSave)) return;
     const btn = $("saveBtn"); btn.disabled = true; const old = btn.textContent; btn.textContent = t.saving;

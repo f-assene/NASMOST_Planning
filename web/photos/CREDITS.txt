@@ -1,0 +1,25 @@
+Photos d'en-tête. Licences Unsplash (https://unsplash.com/license) et Pexels (https://www.pexels.com/license/) : usage gratuit, modification permise.
+STMO  Navire océanographique Tansuo-1, Sanya, Chine    Greece-China News      https://www.pexels.com/photo/12956218/
+SGMP  Porte-conteneurs et remorqueur, Ningbo, Chine    jefe king              https://www.pexels.com/photo/19954172/
+GCO   Digue et feu d'entrée, Abidjan                   Silvere Meya           https://www.pexels.com/photo/7381958/
+PEM   Aquaculture en cages, Tete, Mozambique           SINAL Multimédia       https://www.pexels.com/photo/28738435/
+GEM   Parc éolien en mer                               Jesse De Meulenaere    https://unsplash.com/photos/-IaTiYqRTL8
+GMM   Moteur de navire                                 iSawRed                https://unsplash.com/photos/nuMOBM0qtv4
+GMP   New Priok Container Terminal, Jakarta            Tom Fisk               https://www.pexels.com/photo/3840447/
+NMSI  Passerelle de cargo, officier de quart           Simon R. Minshall      https://www.pexels.com/photo/28498830/
+GOHM  Bouée météorologique 42019                       NOAA (domaine public)  https://unsplash.com/photos/zWUTXNNwU3A
+ANCR  Navire en cale sèche, Sri Lanka                  Sahanlakmal Jayarathna https://www.pexels.com/photo/30290196/
+SSIP  Complexe de plateformes avec héliport            Aron Razif             https://www.pexels.com/photo/9336590/
+Ouverture (web/cote.webp, teintée en bleu) : côte tropicale vue du ciel, Alex Levis, https://www.pexels.com/photo/34109832/
+Accueil (ACCUEIL) : vue aérienne du port de Kribi, photo fournie par l'école, teintée, avec carte et routes ajoutées (tools/build_home_photo.py)
+
+Bannières des rubriques (page-….webp)
+annonces      Phare                                Maximilian Orlowsky   https://www.pexels.com/photo/32846085/
+opportunites  Terminal, stage en milieu portuaire             ENSTMO-UEb (photos fournies par l'école)
+actualites    Douala, Cameroun                     Xavier Messina        https://www.pexels.com/photo/12251157/
+parcours      Stage au port de Kribi                          ENSTMO-UEb (photos fournies par l'école)
+accueil       Étudiants de l'ENSTMO au port                   ENSTMO-UEb (photos fournies par l'école)
+assistance    Bouée de sauvetage                   Nati                  https://www.pexels.com/photo/13240271/
+campus        Campus de l’école                               ENSTMO-UEb (photo fournie par l'école)
+recherche     Sortie de terrain sur la côte                   ENSTMO-UEb (photos fournies par l'école)
+infos         Mesures sur la plage                            ENSTMO-UEb (photos fournies par l'école)

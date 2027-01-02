@@ -159,6 +159,17 @@ Détails : `opportunites/README.md`.
   bas de *Infos*) — visites par pays sur une carte du monde, visites par jour, pages, navigateurs,
   systèmes, tailles d'écran. Elle n'est pas protégée par un mot de passe : un site statique ne le
   permet pas ; elle ne montre que des totaux.
+- **Modifier un programme** : uniquement sur https://nasmost-planning.pages.dev/#/admin/programmes, avec
+  un jeton GitHub « fine-grained » limité à ce dépôt (Contents : Read and write) et à durée courte. Il
+  reste dans l'onglet et est oublié à sa fermeture ou après une heure.
+- **Version 1.4** : `web/photo.js` anime l'eau des photos d'en-tête (`web/photos`, crédits dans `CREDITS.txt`) avec
+  la houle de Kribi lue dans `feeds/mer.json` (Open-Meteo, CC BY 4.0), préparé par l'action du site. Pour changer
+  une photo : déposer `CODE.jpg` dans un dossier et lancer `tools/build_photos.py`.
+- **Page d'accueil** (`#/`) : « Bienvenue », suivi du nom enregistré dans « Mon parcours », et une entrée par rubrique ; le planning est sur `#/planning`.
+- **Vœux 2027** : la carte du Directeur (`web/voeux-2027.webp`) suit l'ouverture du site pendant 2 s, jusqu'au 9 janvier 2027
+  (`GREETING` dans `web/app.js`). Elle est aussi dans `announcements/`, lue par le site et l'application Android.
+- **Sécurité** : la politique CSP (`web/index.html` et `web/_headers`) n'autorise que les scripts du
+  site. Les bibliothèques sont dans `web/vendor/` ; ne pas ajouter de script externe ni de `onclick="…"`.
 - Les visites sont comptées par **GoatCounter** (gratuit, sans cookies ni données personnelles).
   À faire une fois par l'administrateur :
   1. Créer le compte sur https://www.goatcounter.com/signup avec le code **`nasmost-planning`**

@@ -116,6 +116,16 @@ def build_opportunities(repo):
     return result
 
 
+def build_sea():
+    """Houle prévue au large de Kribi (modèle, Open-Meteo, CC BY 4.0) : anime la mer des scènes.
+    Lue ici plutôt que dans le navigateur, pour qu'aucune adresse d'étudiant ne soit transmise."""
+    url = ("https://marine-api.open-meteo.com/v1/marine?latitude=2.94&longitude=9.85"
+           "&hourly=wave_height,wave_period,wave_direction&timezone=UTC&forecast_days=3")
+    hourly = json.loads(fetch(url))["hourly"]
+    rows = zip(hourly["time"], hourly["wave_height"], hourly["wave_period"], hourly["wave_direction"])
+    return [{"t": t + "Z", "h": h, "p": p, "d": d} for t, h, p, d in rows if h and p]
+
+
 def main(repo, out):
     out.mkdir(parents=True, exist_ok=True)
     generated = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -123,6 +133,11 @@ def main(repo, out):
     (out / "news.json").write_text(json.dumps({"generated": generated, "items": news}, ensure_ascii=False), encoding="utf-8")
     opportunities = build_opportunities(repo)
     (out / "opportunites.json").write_text(json.dumps({"generated": generated, "labels": opportunities}, ensure_ascii=False), encoding="utf-8")
+    try:
+        sea = {"generated": generated, "source": "Open-Meteo", "heures": build_sea()}
+        (out / "mer.json").write_text(json.dumps(sea), encoding="utf-8")
+    except Exception as error:
+        print(f"::warning::houle à Kribi : {error}")
     print(f"{len(news)} actualité(s), " + ", ".join(f"{k} : {len(v)}" for k, v in opportunities.items()))
     return 0
 

@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <!-- Seuls les scripts du site sont autorisés ; à garder identique à web/_headers (Cloudflare Pages) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://www.google.com https://*.gstatic.com https://nasmost-planning.goatcounter.com; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com https://nasmost-planning.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NASMOST Planning</title>
   <meta name="description" content="Emplois du temps, annonces et opportunités des étudiants de l'ENSTMO (Université d'Ebolowa, Kribi).">
@@ -14,14 +16,22 @@
   <meta name="apple-mobile-web-app-title" content="NASMOST">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="vendor/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Écran d'accueil (quelques instants à l'ouverture), comme dans l'application mobile -->
+  <!-- Ouverture (une fois par visite) : les photos de l'affiche de l'école, puis le titre rejoint la barre du haut -->
   <div id="welcome" class="welcome" hidden>
-    <img class="welcome-poster" src="welcome.webp" alt="">
-    <div class="welcome-card"><img src="icon-512.png" alt=""></div>
-    <div class="welcome-title"><strong>NASMOST Planning</strong> <span id="welcomeVersion"></span></div>
+    <div class="w-coast"></div>
+    <div class="w-poster">
+      <div class="w-head">
+        <img src="logo-enstmo.webp" alt="">
+        <p><b>École Nationale Supérieure des Sciences et Techniques Maritimes et Océaniques</b><span>Université d'Ébolowa, Kribi</span></p>
+        <img src="logo-ueb.webp" alt="">
+      </div>
+      <div class="w-photos"><img src="welcome.webp" alt="Étudiants et équipements de l'école"><i style="left:0%;top:0.1%;width:55.6%;height:36.6%;--i:0"></i><i style="left:55.7%;top:0.1%;width:44.3%;height:36.6%;--i:1"></i><i style="left:0%;top:36.9%;width:63.1%;height:29.5%;--i:2"></i><i style="left:63.2%;top:36.9%;width:36.8%;height:35.8%;--i:3"></i><i style="left:0%;top:66.3%;width:63.0%;height:33.7%;--i:4"></i><i style="left:63.1%;top:72.6%;width:36.9%;height:27.4%;--i:5"></i></div>
+    </div>
+    <div class="w-text"><span class="w-line"><strong id="welcomeTitle">NASMOST Planning</strong></span><span class="w-line"><span>Emplois du temps et annonces<small>Version <b id="welcomeVersion"></b></small></span></span></div>
   </div>
 
   <header id="topbar" class="topbar">
@@ -36,6 +46,7 @@
     <nav id="tabs" class="tabs" hidden></nav>
   </header>
 
+  <div id="banner" class="banner" hidden><p id="bannerTitle" aria-hidden="true"></p></div>
   <main id="main" class="main"></main>
 
   <div id="menu" class="menu" hidden></div>
@@ -44,6 +55,7 @@
   <!-- Invitation à installer le site comme une application (mobile, une fois) -->
   <div id="installBanner" class="install-banner" hidden></div>
 
+  <script src="photo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
