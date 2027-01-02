@@ -3,7 +3,8 @@ Calcule le climat (moyennes 2016-2025) des villes côtières et écrit web/clima
 température mensuelles, textes français et anglais. Les figures sont dessinées par web/climat.js.
 
 Usage : python tools/climat_villes.py <dossier des données brutes>
-Données brutes, une par ville : chirps3_<ville>.json (CHIRPS 3.0 final, cumuls mensuels, carré de 0,15° sur la ville),
+Données brutes, une par ville : chirps3_<ville>.json (CHIRPS 3.0 final, cumuls mensuels, carré de 0,15° contenant
+la ville ; pour Conakry, presqu'île trop étroite, carré de 0,2° juste à l'est : 13,70 à 13,50°O, 9,53 à 9,73°N),
 vent_<ville>.json et temp_<ville>.json (Open-Meteo, ERA5), vagues_<ville>.json (Open-Meteo, ERA5-Ocean, vagues totales).
 Cartes : tools/climat_cartes.json (Natural Earth 1:10 m, en pixels autour du point de mer) et web/climat/<ville>.webp
 (Esri World Imagery, même emprise). Rien n'est inventé : une ville dont une donnée manque est laissée de côté.
@@ -32,6 +33,7 @@ VAGUES = [(.8, (0, .25, .5, .75, 1)), (1.5, (0, .75, 1, 1.25, 1.5)), (2.3, (0, 1
 PLUIE = {"idenau": ("Au pied du mont Cameroun, cette estimation par satellite est beaucoup trop faible : les pluviomètres d'Idenau donnent environ 8 400 mm par an.",
                     "At the foot of Mount Cameroon this satellite estimate is far too low: rain gauges at Idenau give about 8,400 mm a year."),
          "limbe": ("Au pied du mont Cameroun, cette estimation par satellite est sans doute trop faible.", "At the foot of Mount Cameroon this satellite estimate is probably too low."),
+         "conakry": ("La pluie est mesurée juste à l'est de la ville, car la presqu'île est trop étroite pour le satellite.", "Rain is taken just east of the city, as the peninsula is too narrow for the satellite grid."),
          "luderitz": ("Dans ce désert où il ne pleut presque pas, cette estimation par satellite est peu sûre.", "In this desert where it hardly rains, this satellite estimate is uncertain.")}
 
 
@@ -115,14 +117,14 @@ def city(slug):
                   "vent": f"<b>Le vent</b> vient {of[0]}{DIR[wk]} : {fr(ws)}{u}% du temps. Il fait {fr(mw)}{u}km/h en moyenne et {fr(max(wm) * 3.6)}{u}km/h en {MOIS[iw]}, son mois le plus fort.",
                   "houle": f"<b>La houle</b> arrive {oe[0]}{DIR[ak]} : {fr(as_)}{u}% du temps. Les vagues font {fr(ma, 1)}{u}m en moyenne et {fr(max(am), 1)}{u}m en {MOIS[ia]}, le mois le plus agité. Elles dépassent {fr(ae[-1], 1) if ae[-1] % 1 else fr(ae[-1])}{u}m {ofr}{u}% du temps.",
                   "pluie": f"<b>La pluie</b> apporte {fr(total)}{u}mm par an, avec un maximum en {MOIS[ir]} ({fr(rain[ir])}{u}mm). {dfr}. L'air va de {fr(temp[cold])}{u}°C en {MOIS[cold]} à {fr(temp[hot])}{u}°C en {MOIS[hot]}.",
-                  "source": f"Vent, vagues et température : réanalyse ERA5 (Copernicus, via Open-Meteo). Le vent est pris en mer à {dw}{u}km de la ville, les vagues à {da}{u}km ; elles comptent la mer du vent et la houle. Pluie : CHIRPS 3.0. Terre : Esri World Imagery (Esri, Vantor, Earthstar Geographics et la communauté SIG). Trait de côte : Natural Earth.",
+                  "source": f"Vent, vagues et température : réanalyse ERA5 (Copernicus, via Open-Meteo). La température est celle de la terre, près de la ville. Le vent est pris en mer à {dw}{u}km de la ville, les vagues à {da}{u}km ; elles comptent la mer du vent et la houle. Pluie : CHIRPS 3.0. Terre : Esri World Imagery (Esri, Vantor, Earthstar Geographics et la communauté SIG). Trait de côte : Natural Earth.",
                   "altVent": f"Rose des vents au large {de} : le vent vient {of[0]}{DIR[wk]}, {fr(ws)} % du temps.", "altHoule": f"Rose de la houle au large {de} : les vagues viennent {oe[0]}{DIR[ak]}, {fr(as_)} % du temps.",
                   "altPluie": f"Pluie et température à {name[0]} : {fr(total)} mm par an, maximum en {MOIS[ir]}. {dfr}. Température de {fr(temp[cold])} à {fr(temp[hot])} °C."},
            "en": {"titre": f"The climate of {name[1]}", "annees": "Ten-year averages, 2016 to 2025",
                   "vent": f"<b>The wind</b> comes {of[1]}from the {WAY[wk]}: {en(ws)}% of the time. It averages {en(mw)}{u}km/h, and {en(max(wm) * 3.6)}{u}km/h in {MONTH[iw]}, its strongest month.",
                   "houle": f"<b>The swell</b> arrives {oe[1]}from the {WAY[ak]}: {en(as_)}% of the time. Waves average {en(ma, 1)}{u}m, and {en(max(am), 1)}{u}m in {MONTH[ia]}, the roughest month. They exceed {ae[-1]:g}{u}m {oen}% of the time.",
                   "pluie": f"<b>Rain</b> brings {en(total)}{u}mm a year, with a peak in {MONTH[ir]} ({en(rain[ir])}{u}mm). {den}. The air goes from {en(temp[cold])}{u}°C in {MONTH[cold]} to {en(temp[hot])}{u}°C in {MONTH[hot]}.",
-                  "source": f"Wind, waves and temperature: ERA5 reanalysis (Copernicus, via Open-Meteo). Wind is taken at sea {dw}{u}km from the city, waves {da}{u}km; they include wind sea and swell. Rain: CHIRPS 3.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth.",
+                  "source": f"Wind, waves and temperature: ERA5 reanalysis (Copernicus, via Open-Meteo). Temperature is that of the land near the city. Wind is taken at sea {dw}{u}km from the city, waves {da}{u}km; they include wind sea and swell. Rain: CHIRPS 3.0. Land: Esri World Imagery (Esri, Vantor, Earthstar Geographics and the GIS User Community). Coastline: Natural Earth.",
                   "altVent": f"Wind rose off {name[1]}: the wind comes {of[1]}from the {WAY[wk]}, {en(ws)}% of the time.", "altHoule": f"Swell rose off {name[1]}: waves come {oe[1]}from the {WAY[ak]}, {en(as_)}% of the time.",
                   "altPluie": f"Rain and temperature in {name[1]}: {en(total)} mm a year, peak in {MONTH[ir]}. {den}. Temperature from {en(temp[cold])} to {en(temp[hot])} °C."}}
     for lang, note in zip(("fr", "en"), PLUIE.get(slug, ())):
