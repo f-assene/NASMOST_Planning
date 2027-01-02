@@ -13,8 +13,10 @@ jobs:
       - name: Flux et prévisions déjà en ligne
         run: |
           mkdir -p web/feeds
-          for f in previsions mer stats; do curl -sf "https://nasmost-planning.pages.dev/feeds/$f.json" -o "web/feeds/$f.json" || rm -f "web/feeds/$f.json"; done
+          for f in mer stats; do curl -sf "https://nasmost-planning.pages.dev/feeds/$f.json" -o "web/feeds/$f.json" || rm -f "web/feeds/$f.json"; done
           grep -o 'feeds/[a-z_-]*\.json' web/app.js | sort -u | while read -r f; do [ -f "web/$f" ] || curl -sf "https://nasmost-planning.pages.dev/$f" -o "web/$f" || true; done
+      - name: Mer et météo des villes
+        run: python3 tools/build_forecast.py web/feeds
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

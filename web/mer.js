@@ -1,12 +1,13 @@
 /*
- * Mer et météo à Kribi, sous les rubriques de la page d'accueil : aujourd'hui et les cinq jours suivants,
- * heure par heure. Les données viennent de feeds/previsions.json, préparé chaque jour à 4 h (tools/build_forecast.py).
+ * Mer et météo à Kribi ou dans une autre ville côtière, sous les rubriques de la page d'accueil : aujourd'hui et
+ * les cinq jours suivants, heure par heure. Les données viennent de feeds/previsions.json (Kribi) et feeds/mer/<ville>.json,
+ * préparés chaque jour à 4 h (tools/build_forecast.py). En dessous : le climat de Kribi (tools/build_climat.py).
  * Toucher ou parcourir le graphique donne les valeurs d'une heure ; le même contenu existe en tableau.
  */
 "use strict";
 (() => {
 const TEXT = {
-  fr: { title: "La mer à Kribi", today: "Auj.", updated: (d, h) => `Bulletin ${d}, ${h}`, updatedToday: "d'aujourd'hui", updatedDay: (d) => `du ${d}`, days: "Choisir le jour",
+  fr: { title: (c) => (c === "Le Cap" ? ["La mer au", "Cap"] : ["La mer à", c]), pick: "Choisir une ville", change: "Changer de ville", close: "Fermer", wait: "Chargement du bulletin…", far: (n) => `Marée, vagues et eau : point de mer à ${n} km de la ville.`, today: "Auj.", updated: (d, h) => `Bulletin ${d}, ${h}`, updatedToday: "d'aujourd'hui", updatedDay: (d) => `du ${d}`, days: "Choisir le jour",
     tide: "Marée", wave: "Vagues", wind: "Vent", rain: "Pluie", air: "Air", pm: "PM", bm: "BM", pmLong: "Pleine mer", bmLong: "Basse mer", hour: "Heure", table: "Voir en tableau", max: (n) => `jusqu'à ${n} m`, dry: "Pas de pluie annoncée", total: (n) => `${n} mm dans la journée`,
     from: ["du nord", "du nord-est", "de l'est", "du sud-est", "du sud", "du sud-ouest", "de l'ouest", "du nord-ouest"], dirs: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     moons: ["Nouvelle lune", "Premier croissant de lune", "Premier quartier de lune", "Lune gibbeuse croissante", "Pleine lune", "Lune gibbeuse décroissante", "Dernier quartier de lune", "Dernier croissant de lune"],
@@ -17,7 +18,7 @@ const TEXT = {
     waves: (h, p, f) => `Les vagues font ${h} m et viennent ${f}, une toutes les ${p} secondes.`, winds: (b, v, f, g) => `${b} ${f}, ${v} km/h avec des pointes à ${g}.`, temps: (s, a, w) => `${s.charAt(0).toUpperCase() + s.slice(1)}, ${a} °C dans l'air et ${w} °C dans l'eau.`,
     shower: (h) => `Averse possible vers ${h}.`, at: (h, o) => `À ${h} : marée à ${o.m} m qui ${o.up ? "monte" : "descend"}, vagues de ${o.w} m, vent ${o.f} à ${o.v} km/h, ${o.t} °C${o.r ? `, pluie ${o.r} mm` : ""}.`,
     note: "PM : pleine mer ; BM : basse mer ; hauteurs par rapport au niveau moyen. Touchez le graphique pour lire une heure. Prévisions de modèles (Open-Meteo), à ne pas utiliser pour naviguer. Photos : pirogues à Kribi, Omoniyi David ; eau, Matt Hardy (Unsplash).", none: "Le bulletin n'est pas disponible pour le moment." },
-  en: { title: "The sea at Kribi", today: "Today", updated: (d, h) => `${d} bulletin, ${h}`, updatedToday: "Today's", updatedDay: (d) => d, days: "Choose the day",
+  en: { title: (c) => ["The sea at", c], pick: "Choose a city", change: "Change city", close: "Close", wait: "Loading the bulletin…", far: (n) => `Tide, waves and water: sea point ${n} km from the city.`, today: "Today", updated: (d, h) => `${d} bulletin, ${h}`, updatedToday: "Today's", updatedDay: (d) => d, days: "Choose the day",
     tide: "Tide", wave: "Waves", wind: "Wind", rain: "Rain", air: "Air", pm: "HW", bm: "LW", pmLong: "High water", bmLong: "Low water", hour: "Time", table: "View as a table", max: (n) => `up to ${n} m`, dry: "No rain expected", total: (n) => `${n} mm over the day`,
     from: ["from the north", "from the north-east", "from the east", "from the south-east", "from the south", "from the south-west", "from the west", "from the north-west"], dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
     moons: ["New moon", "Waxing crescent moon", "First quarter moon", "Waxing gibbous moon", "Full moon", "Waning gibbous moon", "Last quarter moon", "Waning crescent moon"],
@@ -29,7 +30,30 @@ const TEXT = {
     shower: (h) => `A shower is possible around ${h}.`, at: (h, o) => `At ${h}: tide at ${o.m} m and ${o.up ? "rising" : "falling"}, waves of ${o.w} m, wind ${o.f} at ${o.v} km/h, ${o.t} °C${o.r ? `, rain ${o.r} mm` : ""}.`,
     note: "HW: high water; LW: low water; heights relative to mean sea level. Touch the chart to read an hour. Model forecasts (Open-Meteo), not for navigation. Photos: canoes at Kribi, Omoniyi David; water, Matt Hardy (Unsplash).", none: "The bulletin is not available at the moment." },
 };
-const KRIBI = 3600e3; // UTC+1 toute l'année
+/** Pays (drapeau dans drapeaux/), puis leurs villes : le Cameroun d'abord, les autres par ordre alphabétique. */
+const COUNTRIES = [
+  ["cm", "Cameroun", "Cameroon", [["kribi", "Kribi"], ["douala", "Douala"], ["limbe", "Limbé", "Limbe"], ["idenau", "Idenau"], ["campo", "Campo"]]],
+  ["za", "Afrique du Sud", "South Africa", [["le-cap", "Le Cap", "Cape Town"]]],
+  ["ao", "Angola", "Angola", [["luanda", "Luanda"], ["soyo", "Soyo"], ["benguela", "Benguela"]]],
+  ["cg", "Congo", "Congo", [["pointe-noire", "Pointe-Noire"]]],
+  ["ci", "Côte d'Ivoire", "Côte d'Ivoire", [["abidjan", "Abidjan"], ["san-pedro", "San Pedro"]]],
+  ["ga", "Gabon", "Gabon", [["libreville", "Libreville"]]],
+  ["gh", "Ghana", "Ghana", [["accra", "Accra"], ["takoradi", "Takoradi"]]],
+  ["gn", "Guinée", "Guinea", [["conakry", "Conakry"]]],
+  ["gw", "Guinée-Bissau", "Guinea-Bissau", [["bissau", "Bissau"]]],
+  ["gq", "Guinée équatoriale", "Equatorial Guinea", [["bata", "Bata"], ["malabo", "Malabo"]]],
+  ["lr", "Liberia", "Liberia", [["monrovia", "Monrovia"]]],
+  ["na", "Namibie", "Namibia", [["luderitz", "Lüderitz"]]],
+  ["ng", "Nigeria", "Nigeria", [["lagos", "Lagos"], ["port-harcourt", "Port Harcourt"]]],
+  ["st", "São Tomé-et-Príncipe", "São Tomé and Príncipe", [["sao-tome", "São Tomé"]]],
+  ["sn", "Sénégal", "Senegal", [["dakar", "Dakar"]]],
+  ["sl", "Sierra Leone", "Sierra Leone", [["freetown", "Freetown"]]],
+  ["tg", "Togo", "Togo", [["lome", "Lomé"]]],
+];
+const CITY = Object.fromEntries(COUNTRIES.flatMap((c) => c[3].map((v) => [v[0], { fr: v[1], en: v[2] || v[1] }])));
+let city = "kribi"; try { const kept = localStorage.getItem("seaCity"); if (CITY[kept]) city = kept; } catch { /* stockage refusé */ }
+/** Fichier des prévisions de la ville choisie. */
+const file = () => (city === "kribi" ? "feeds/previsions.json" : `feeds/mer/${city}.json`);
 const SUN = '<circle cx="12" cy="12" r="4.600"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"/>';
 const cloud = (dy) => `<path transform="translate(0 ${dy})" fill="#FFFFFF" stroke="#7FA3B5" stroke-width="1" d="M7 18a4.200 4.200 0 0 1-.4-8.400A5.600 5.600 0 0 1 17.300 8.700 4.700 4.700 0 0 1 17.600 18z"/>`;
 const ICON = {
@@ -56,12 +80,32 @@ const rank = (v, steps) => { const i = steps.findIndex((s) => v <= s); return i 
 const seaState = (m) => rank(m, [.1, .5, 1.25, 2.5, 4]), breeze = (k) => rank(k, [5, 11, 19, 28, 38, 49]);
 const WIND = ["#1E8E6A", "#1E8E6A", "#1E8E6A", "#C77700", "#D2521A", "#C22D2D", "#8F1D46"];
 
-let chosen = 0, cursor = null, last = null;
+let chosen = 0, cursor = null, last = null, waiting = false, onCity = null;
+/** Choix de la ville : une fenêtre, les villes rangées par pays. */
+function pick() {
+  const [el, , lang] = last, t = TEXT[lang], box = document.createElement("dialog"); box.className = "sea-cities"; box.setAttribute("aria-label", t.pick);
+  const list = [COUNTRIES[0], ...COUNTRIES.slice(1).sort((a, b) => a[lang === "en" ? 2 : 1].localeCompare(b[lang === "en" ? 2 : 1], lang))];
+  box.innerHTML = `<header><h2>${t.pick}</h2><button class="x">${t.close}</button></header><div class="in">` + list.map((c) => `<section><h3><img src="drapeaux/${c[0]}.webp" width="32" height="24" alt="">${c[lang === "en" ? 2 : 1]}</h3><div>` +
+    c[3].map(([id]) => `<button data-city="${id}" aria-pressed="${id === city}">${CITY[id][lang]}</button>`).join("") + `</div></section>`).join("") + `</div>`;
+  box.addEventListener("close", () => { box.remove(); const b = el.querySelector(".sea-city"); if (b) b.focus({ preventScroll: true }); });
+  box.addEventListener("click", (ev) => {
+    if (ev.target === box || ev.target.closest(".x")) { box.close(); return; }
+    const b = ev.target.closest("[data-city]"); if (!b) return;
+    if (b.dataset.city !== city) {
+      city = b.dataset.city; try { localStorage.setItem("seaCity", city); } catch { /* le choix vaut pour cette visite */ }
+      chosen = 0; cursor = null; waiting = true; show(el, null, lang, last[3]); if (onCity) onCity();
+    }
+    box.close();
+  });
+  document.body.append(box); box.showModal(); const now = box.querySelector("[aria-pressed=true]"); if (now) now.focus();
+}
 function show(el, data, lang, locale) {
-  const t = TEXT[lang], now = new Date(Date.now() + KRIBI), iso = now.toISOString(), today = iso.slice(0, 10), hourNow = now.getUTCHours() + now.getUTCMinutes() / 60;
+  const t = TEXT[lang], now = new Date(Date.now() + ((data && data.decalage) ?? 1) * 3600e3), iso = now.toISOString(), today = iso.slice(0, 10), hourNow = now.getUTCHours() + now.getUTCMinutes() / 60;
   const days = ((data && data.jours) || []).filter((d) => d.jour >= today).slice(0, 6);
-  if (!days.length) { el.innerHTML = `<div class="sea-photo"><h3>${t.title}</h3></div><p class="sea-note">${t.none}</p>`; return; }
-  chosen = Math.min(chosen, days.length - 1); last = [el, data, lang, locale];
+  const name = t.title(CITY[city][lang]), head = `<h3>${name[0]} <button class="sea-city" aria-haspopup="dialog" title="${t.change}"><span>${name[1]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>`;
+  el.classList.toggle("other", city !== "kribi"); last = [el, data, lang, locale];
+  if (!days.length) { el.innerHTML = `<div class="sea-photo">${head}</div><p class="sea-wait">${waiting ? t.wait : t.none}</p>`; el.querySelector(".sea-city").onclick = pick; return; }
+  chosen = Math.min(chosen, days.length - 1);
   const d = days[chosen], isToday = d.jour === today, num = (v, n = 1) => (v == null ? "–" : v.toLocaleString(locale, { minimumFractionDigits: n, maximumFractionDigits: n }).replace("-", "−"));
   const date = (x, o) => new Date(x + "T12:00:00Z").toLocaleDateString(locale, { timeZone: "UTC", ...o }), clock = (h) => (lang === "fr" ? h.replace(":", "h").replace(/^0/, "").replace(/h00$/, "h") : h), dir = (deg) => (deg == null ? 0 : Math.round(deg / 45) % 8);
   const most = (l) => l.slice(0, 24).reduce((a, v, i) => (v > (l[a] ?? -1) ? i : a), 0), made = data.generated, h = isToday ? Math.min(23, Math.round(hourNow)) : 12, w = isToday ? h : most(d.vague), v = isToday ? h : most(d.vent);
@@ -69,12 +113,13 @@ function show(el, data, lang, locale) {
   const state = `${t.sea[seaState(d.vague[w])]} ${isToday ? t.moment(hourNow) : t.day(date(d.jour, { weekday: "long" }))}`;
   const story = [next ? t.goes(next, clock(next.t)) : t.tides(d.pmbm.map((e) => ({ pm: e.pm, c: clock(e.t) }))), t.waves(num(d.vague[w]), num(d.periode[w], 0), t.from[dir(d.houle[w])]),
     t.winds(t.breeze[breeze(d.vent[v])], num(d.vent[v], 0), t.from[dir(d.dir[v])], num(d.rafale[v], 0)), t.temps(t.sky[daySky(d)], isToday ? num(d.temp[h], 0) : d.max, num(d.eau[h], 0)), wet >= 0 ? t.shower(clock(String(wet).padStart(2, "0") + ":00")) : ""];
-  el.innerHTML = `<div class="sea-photo"><h3>${t.title}</h3><p>${t.updated(made.slice(0, 10) === today ? t.updatedToday : t.updatedDay(date(made.slice(0, 10), { day: "numeric", month: "long" })), clock(made.slice(11, 16)))}</p></div>` +
+  el.innerHTML = `<div class="sea-photo">${head}<p>${t.updated(made.slice(0, 10) === today ? t.updatedToday : t.updatedDay(date(made.slice(0, 10), { day: "numeric", month: "long" })), clock(made.slice(11, 16)))}</p></div>` +
     `<div class="sea-days" role="group" aria-label="${t.days}">` + days.map((x, i) => { const k = daySky(x); return `<button data-i="${i}" aria-pressed="${i === chosen}" aria-label="${date(x.jour, { weekday: "long", day: "numeric", month: "long" })}, ${t.sky[k]}, ${x.max}°"><span>${x.jour === today ? t.today : `${date(x.jour, { weekday: "short" }).replace(".", "")} ${+x.jour.slice(8)}`}</span>${icon(k, 32)}<b>${x.max}°</b></button>`; }).join("") + `</div>` +
     `<div class="sea-story"><h4>${state}</h4><p>${story.filter(Boolean).join(" ")}</p></div><div class="sea-chart"></div><p class="sea-read" aria-live="off"></p>` +
     `<p class="sea-sky">${moonSvg(d, 34)}<span>${t.moons[d.lune]}, ${t.lit(d.eclairee)}. ${t.sun(clock(d.lever), clock(d.coucher))}.</span></p>` +
     `<details class="sea-table"><summary>${t.table}</summary><div><table><thead><tr><th>${t.hour}</th><th>${t.tide} (m)</th><th>${t.wave} (m)</th><th>${t.wind} (km/h)</th><th>${t.rain} (mm)</th><th>${t.air} (°C)</th></tr></thead><tbody>` +
-      [0, 3, 6, 9, 12, 15, 18, 21].map((k) => `<tr><th>${clock(String(k).padStart(2, "0") + ":00")}</th><td>${num(d.maree[k], 2)}</td><td>${num(d.vague[k])}</td><td>${num(d.vent[k], 0)} ${t.dirs[dir(d.dir[k])]}</td><td>${num(d.pluie[k])}</td><td>${num(d.temp[k], 0)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${t.note}</p>`;
+      [0, 3, 6, 9, 12, 15, 18, 21].map((k) => `<tr><th>${clock(String(k).padStart(2, "0") + ":00")}</th><td>${num(d.maree[k], 2)}</td><td>${num(d.vague[k])}</td><td>${num(d.vent[k], 0)} ${t.dirs[dir(d.dir[k])]}</td><td>${num(d.pluie[k])}</td><td>${num(d.temp[k], 0)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${d && data.distance >= 15 ? t.far(data.distance) + " " : ""}${t.note}</p>`;
+  el.querySelector(".sea-city").onclick = pick;
   el.querySelectorAll(".sea-days button").forEach((b) => b.onclick = () => { chosen = +b.dataset.i; cursor = null; show(...last); el.querySelector(`[data-i="${chosen}"]`).focus({ preventScroll: true }); });
   const x = { t, num, clock, dir, isToday, hourNow };
   draw(el.querySelector(".sea-chart"), d, x); read(el, d, cursor ?? (isToday ? hourNow : 12), x);
@@ -118,5 +163,27 @@ function draw(box, d, x) {
   svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType !== "mouse") return; cross.setAttribute("visibility", "hidden"); cursor = null; read(panel, d, isToday ? hourNow : 12, x); });
 }
 let width = innerWidth; addEventListener("resize", () => { if (innerWidth !== width && last && last[0].isConnected) { width = innerWidth; show(...last); } });
-window.NasmostSea = { show };
+/** Le climat de Kribi : trois figures en SVG, dans le texte de la page pour garder sa police. */
+const CLIMATE = {
+  fr: { title: "Le climat de Kribi", years: "Moyennes de dix ans, de 2016 à 2025",
+    wind: "Il souffle de la mer vers la terre : 83 % du temps, il vient du secteur sud-ouest. Il fait 15 km/h en moyenne et 20 km/h en août, son mois le plus fort.",
+    swell: "Elle arrive presque toujours du sud-ouest, de l'Atlantique Sud. Les vagues font 0,9 m en moyenne, 1,1 m en juillet et en août, et dépassent 1,5 m moins de 2 % du temps.",
+    rain: "Il tombe 2 250 mm par an, en deux saisons : mars à juin, puis août à novembre, avec un maximum en septembre. Décembre et janvier sont secs, et février est juste à la limite. L'air reste entre 25 et 27 °C toute l'année.",
+    table: "Voir les chiffres", cols: ["Mois", "Pluie (mm)", "Température (°C)", "Vent (km/h)", "Vagues (m)"], source: "Vent, vagues et température : réanalyse ERA5 au large de Kribi (Copernicus, via Open-Meteo). Les vagues comptent la mer du vent et la houle, qui domine ici. Pluie : CHIRPS 2.0. Trait de côte : Natural Earth." },
+  en: { title: "The climate of Kribi", years: "Ten-year averages, 2016 to 2025",
+    wind: "It blows from sea to land: 83% of the time it comes from the south-west sector. It averages 15 km/h, and 20 km/h in August, its strongest month.",
+    swell: "It almost always arrives from the south-west, from the South Atlantic. Waves average 0.9 m, 1.1 m in July and August, and exceed 1.5 m less than 2% of the time.",
+    rain: "2,250 mm fall each year in two seasons: March to June, then August to November, with a peak in September. December and January are dry, and February is right on the limit. The air stays between 25 and 27 °C all year.",
+    table: "View the figures", cols: ["Month", "Rain (mm)", "Temperature (°C)", "Wind (km/h)", "Waves (m)"], source: "Wind, waves and temperature: ERA5 reanalysis off Kribi (Copernicus, via Open-Meteo). Waves include wind sea and swell, which dominates here. Rain: CHIRPS 2.0. Coastline: Natural Earth." },
+};
+const MONTHS = { rain: [29.1, 55, 158.8, 216.1, 264, 194.7, 136.2, 222.7, 393.4, 325.6, 212, 41.7], air: [26.79, 27.34, 27.16, 27, 26.71, 25.87, 25.11, 24.92, 25.27, 25.7, 26.11, 26.6],
+  wind: [4.11, 4.31, 3.93, 3.46, 3.41, 4.35, 5.19, 5.56, 4.58, 3.67, 3.53, 3.81], wave: [.74, .76, .77, .83, .88, 1.04, 1.12, 1.14, .99, .84, .76, .72] };
+function climate(el, lang, locale, load) {
+  const t = CLIMATE[lang], n = (v, d) => v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const figure = (k, text) => `<figure class="${k}"><div data-svg="${k}"></div>${k === "pluie" ? '<div data-svg="pluie-large"></div>' : ""}<figcaption>${text}</figcaption></figure>`;
+  el.innerHTML = `<h3>${t.title}</h3><p class="years">${t.years}</p><div class="figures">${figure("vent", t.wind)}${figure("houle", t.swell)}${figure("pluie", t.rain)}</div>` +
+    `<details class="sea-table"><summary>${t.table}</summary><div><table><thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>` + MONTHS.rain.map((r, i) => `<tr><th>${new Date(Date.UTC(2025, i, 15)).toLocaleDateString(locale, { month: "long", timeZone: "UTC" })}</th><td>${n(r, 0)}</td><td>${n(MONTHS.air[i], 1)}</td><td>${n(MONTHS.wind[i] * 3.6, 0)}</td><td>${n(MONTHS.wave[i], 2)}</td></tr>`).join("") + `</tbody></table></div></details><p class="sea-note">${t.source}</p>`;
+  el.querySelectorAll("[data-svg]").forEach(async (box) => { try { box.innerHTML = await load(`climat/${box.dataset.svg}-${lang}.svg`); } catch { /* le commentaire reste lisible */ } });
+}
+window.NasmostSea = { show: (...a) => { waiting = false; show(...a); }, file, climate, city: () => city, changed: (f) => { onCity = f; } };
 })();

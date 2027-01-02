@@ -22,7 +22,7 @@ on:
       - ".github/workflows/web.yml"
   schedule:
     - cron: "17 */3 * * *"   # flux d'actualités et d'offres
-    - cron: "2 3 * * *"      # mer et météo à Kribi, à 4 h (03:00 UTC)
+    - cron: "2 3 * * *"      # mer et météo des villes côtières, à 4 h (03:00 UTC)
     - cron: "1 11 20 10 *"   # mise en ligne (11:01 UTC = 12:01 à Kribi) ; essais suivants si GitHub tarde
     - cron: "20 11 20 10 *"
     - cron: "45 11 20 10 *"
@@ -85,8 +85,8 @@ jobs:
         run: |
           python tools/build_web_feeds.py . web/feeds || echo "::warning::Les flux n'ont pas pu être préparés ; le site est publié sans eux."
 
-      # Une seule mise à jour par jour, à 4 h ; les autres passages reprennent le fichier déjà en ligne.
-      - name: Mer et météo à Kribi
+      # Une seule mise à jour par jour, à 4 h ; les autres passages reprennent les fichiers déjà en ligne.
+      - name: Mer et météo des villes côtières
         run: |
           python tools/build_forecast.py web/feeds || echo "::warning::Prévisions indisponibles ; la page d'accueil l'indique."
 
