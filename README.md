@@ -169,6 +169,12 @@ Détails : `opportunites/README.md`.
 - **Mer et météo à Kribi** (accueil du site et de l'application) : `tools/build_forecast.py` prépare `feeds/previsions.json` une fois par jour,
   à 4 h (heure de Kribi) : marées, vagues, vent, pluie, lune, pour le jour et les 5 suivants (Open-Meteo, CC BY 4.0). `web/mer.js` l'affiche.
   Les photos des onglets de l'accueil (`web/photos/tuile-….webp`) et de la zone mer (`mer-….webp`) viennent de `tools/build_home_tiles.py`.
+- **Villes côtières** (1.4.1) : le même programme prépare `feeds/mer/<ville>.json` pour 26 autres villes, de Dakar au Cap. Pour en ajouter une :
+  `CITIES` dans `tools/build_forecast.py`, `COUNTRIES` dans `web/mer.js` et `sea/SeaCity.kt` dans l'application ; drapeaux dans `web/drapeaux` (flag-icons, MIT).
+- **Climat de Kribi** (1.4.1) : `tools/build_climat.py` dessine les figures de `web/climat` à partir de `tools/climat_kribi.json`, moyennes 2016-2025 (ERA5, CHIRPS, fond Esri).
+- **Annonces proposées par les utilisateurs** (1.4.1) : service `functions/api/[[route]].js` sur Cloudflare Pages (gratuit, sans carte), base D1 et fichiers KV déclarés dans
+  `wrangler.toml`, tables dans `functions/schema.sql`. Formulaire : `#/annonces/proposer` ; modération : `#/admin/annonces`, avec le jeton GitHub de l'administrateur.
+  Limites : 3 fichiers de 25 Mo par annonce, 48 h en ligne (prolongeables), effacement 7 jours après la fin.
 - **Vœux 2027** : la carte du Directeur (`web/voeux-2027.webp`) suit l'ouverture du site pendant 2 s, jusqu'au 9 janvier 2027
   (`GREETING` dans `web/app.js`). Elle est aussi dans `announcements/`, lue par le site et l'application Android.
 - **Sécurité** : la politique CSP (`web/index.html` et `web/_headers`) n'autorise que les scripts du
