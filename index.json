@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T18:02:03Z",
+ "generated": "2027-01-02T12:40:56Z",
  "tree": [
   {
    "path": ".gitignore",
@@ -3376,8 +3376,8 @@
   {
    "path": "README.md",
    "type": "blob",
-   "sha": "acfea03f5c39ed57806231963b8d79e1e5ec91d7",
-   "size": 10356
+   "sha": "4f5f6e3133d3f6392479b008b1627ccfc8d1c111",
+   "size": 11579
   },
   {
    "path": "SGMP/EDT SGMP 1 -02-08 MARS 2026.pdf",
@@ -4449,6 +4449,18 @@
    "size": 780
   },
   {
+   "path": "announcements/2027-01-02_Bonne_annee_2027.jpg",
+   "type": "blob",
+   "sha": "5d676a31b89f090346cc49b1c1f199670e8e65b7",
+   "size": 612135
+  },
+  {
+   "path": "announcements/2027-01-02_Bonne_annee_2027.txt",
+   "type": "blob",
+   "sha": "67f7f316d5aa6fe61cea3c84b2b9b19625712644",
+   "size": 764
+  },
+  {
    "path": "announcements/Communique_inscription_administrative_2026.pdf",
    "type": "blob",
    "sha": "7b5ff9d121cfae77b9852ae02994a50096db443e",
@@ -4845,16 +4857,28 @@
    "size": 786
   },
   {
+   "path": "tools/build_home_photo.py",
+   "type": "blob",
+   "sha": "a195775b8390b1452b34f73cd5f6a2d48fe41408",
+   "size": 6793
+  },
+  {
    "path": "tools/build_index.py",
    "type": "blob",
    "sha": "d9ceb0efa8118e3e9f76480fdead30eea91899b5",
    "size": 2956
   },
   {
+   "path": "tools/build_photos.py",
+   "type": "blob",
+   "sha": "aa0d456839b34bf8ef0087299effcf81c01a05f1",
+   "size": 3148
+  },
+  {
    "path": "tools/build_web_feeds.py",
    "type": "blob",
-   "sha": "7bae6cd949d9468b210697dea9f560aea21009d1",
-   "size": 6061
+   "sha": "c7af9533dbb58b4e031477a161851d3e41814dcf",
+   "size": 6945
   },
   {
    "path": "tools/build_web_stats.py",
@@ -4881,22 +4905,34 @@
    "size": 32764
   },
   {
+   "path": "web/_headers",
+   "type": "blob",
+   "sha": "f65666cf9b59e22657ff7c513fa4c1b953450a6f",
+   "size": 753
+  },
+  {
    "path": "web/admin.js",
    "type": "blob",
-   "sha": "6b1140c6552303028dc9dc99eba030d1efa50da3",
-   "size": 33284
+   "sha": "95f91a4d285b67c14e492d6e61a218ede57b2754",
+   "size": 35273
   },
   {
    "path": "web/app.js",
    "type": "blob",
-   "sha": "ee06ee687b4bd9d594fcb4222cf4d4913ca9027f",
-   "size": 80186
+   "sha": "f964e85277c25d5a2a93ffaefffbb8678d462103",
+   "size": 102880
   },
   {
    "path": "web/apple-touch-icon.png",
    "type": "blob",
    "sha": "b319ce885996efe8afe4d3c1fb2f480c1c88faed",
    "size": 28197
+  },
+  {
+   "path": "web/cote.webp",
+   "type": "blob",
+   "sha": "e65dad1a1e63b412a559d563a2ef2b444ac63b71",
+   "size": 78614
   },
   {
    "path": "web/icon-192.png",
@@ -4919,8 +4955,50 @@
   {
    "path": "web/index.html",
    "type": "blob",
-   "sha": "df4311a51687294d4f287d3d320e749d88a2dd38",
-   "size": 2192
+   "sha": "8858d23b7526b5dd94286c397d1f8d588e8742b0",
+   "size": 3864
+  },
+  {
+   "path": "web/liens/futurelearn.webp",
+   "type": "blob",
+   "sha": "26063c837ac31e277953eb404c665205720b5e5c",
+   "size": 4170
+  },
+  {
+   "path": "web/liens/ggosss.webp",
+   "type": "blob",
+   "sha": "3494d4ce237780f5efb17dcc187270ed32c1e3b0",
+   "size": 1360
+  },
+  {
+   "path": "web/liens/linkedin.webp",
+   "type": "blob",
+   "sha": "128050ca9c1a5864961c8a37139a7eec8c61d835",
+   "size": 270
+  },
+  {
+   "path": "web/liens/oceanprediction.webp",
+   "type": "blob",
+   "sha": "4e4fee5a5cf29450d0910c2ae81a60ab861b034d",
+   "size": 1624
+  },
+  {
+   "path": "web/liens/researchgate.webp",
+   "type": "blob",
+   "sha": "883fb25fa7a160f5e2129ada94630a92443fb291",
+   "size": 806
+  },
+  {
+   "path": "web/logo-enstmo.webp",
+   "type": "blob",
+   "sha": "575d28fde0f2ab30a9e62571b0635b335dd99aee",
+   "size": 15630
+  },
+  {
+   "path": "web/logo-ueb.webp",
+   "type": "blob",
+   "sha": "e83421b5f6b2deabbce5716527693133c4b97a80",
+   "size": 30294
   },
   {
    "path": "web/manifest.webmanifest",
@@ -4929,16 +5007,340 @@
    "size": 711
   },
   {
+   "path": "web/photo.js",
+   "type": "blob",
+   "sha": "1ff6875351bdf98be4bf5e4c19dba23ac8ee6962",
+   "size": 10153
+  },
+  {
+   "path": "web/photos/ACCUEIL-1000.webp",
+   "type": "blob",
+   "sha": "da96314b88ede32eff719003687acce6c3918a8c",
+   "size": 167712
+  },
+  {
+   "path": "web/photos/ACCUEIL-eau.webp",
+   "type": "blob",
+   "sha": "e0e18296ba8345603105f2539632146d4a69932b",
+   "size": 1608
+  },
+  {
+   "path": "web/photos/ACCUEILG-1900.webp",
+   "type": "blob",
+   "sha": "5285bc0717c1d3af223d19b5dbb4f7e7b53fe710",
+   "size": 281576
+  },
+  {
+   "path": "web/photos/ACCUEILG-eau.webp",
+   "type": "blob",
+   "sha": "22ab7d8f74a6d5bbde1cedbdb51be08958909cd9",
+   "size": 880
+  },
+  {
+   "path": "web/photos/ANCR-1000.webp",
+   "type": "blob",
+   "sha": "9fb170b8f7f302da54efb527cce6398151fd13cb",
+   "size": 79266
+  },
+  {
+   "path": "web/photos/ANCR-1900.webp",
+   "type": "blob",
+   "sha": "fa4604e56e90e9d9716392aeb9e4ee7cc7bf86fc",
+   "size": 211986
+  },
+  {
+   "path": "web/photos/CREDITS.txt",
+   "type": "blob",
+   "sha": "8560d97a29b8cac79e21e8f5b215395c055451c3",
+   "size": 2728
+  },
+  {
+   "path": "web/photos/GCO-1000.webp",
+   "type": "blob",
+   "sha": "3d546ffa6faaa42244568cc36ff647985d9fbde4",
+   "size": 101780
+  },
+  {
+   "path": "web/photos/GCO-1900.webp",
+   "type": "blob",
+   "sha": "d46d3c7c4a3631115e953a01beb927be58b75abf",
+   "size": 400328
+  },
+  {
+   "path": "web/photos/GCO-eau.webp",
+   "type": "blob",
+   "sha": "563647a532aa0e508d2ed8e271f974a1da2d9eb7",
+   "size": 1144
+  },
+  {
+   "path": "web/photos/GEM-1000.webp",
+   "type": "blob",
+   "sha": "43fc0aae234cf091eb92f7577b1ac8d2d136534a",
+   "size": 35622
+  },
+  {
+   "path": "web/photos/GEM-1900.webp",
+   "type": "blob",
+   "sha": "2783cd48e5e1f6ae10d93b803877256037fcca72",
+   "size": 98598
+  },
+  {
+   "path": "web/photos/GEM-eau.webp",
+   "type": "blob",
+   "sha": "6b144a23290187bddc35b69be8f193576d48d215",
+   "size": 462
+  },
+  {
+   "path": "web/photos/GMM-1000.webp",
+   "type": "blob",
+   "sha": "9892023fb4e00845da819999274bd47950cf8c16",
+   "size": 50618
+  },
+  {
+   "path": "web/photos/GMM-1900.webp",
+   "type": "blob",
+   "sha": "26a0187ab9097ae594f470b8366576cf70da592b",
+   "size": 104476
+  },
+  {
+   "path": "web/photos/GMP-1000.webp",
+   "type": "blob",
+   "sha": "29104071a55611564e042b8d4ea18a5878eb1853",
+   "size": 154036
+  },
+  {
+   "path": "web/photos/GMP-1900.webp",
+   "type": "blob",
+   "sha": "e079a23f7f8ae3e20c79002dfb5ed88bf8d2fbd0",
+   "size": 430756
+  },
+  {
+   "path": "web/photos/GMP-eau.webp",
+   "type": "blob",
+   "sha": "186ac689a3ed4d210c575664c124b57ff76b7780",
+   "size": 618
+  },
+  {
+   "path": "web/photos/GOHM-1000.webp",
+   "type": "blob",
+   "sha": "ce70e3696e6ac2b1bed78fbe7c54521f7c884aa4",
+   "size": 84802
+  },
+  {
+   "path": "web/photos/GOHM-1900.webp",
+   "type": "blob",
+   "sha": "1eade909dec525d45012f9979a5fc1dfe3ee7d6e",
+   "size": 216654
+  },
+  {
+   "path": "web/photos/GOHM-eau.webp",
+   "type": "blob",
+   "sha": "cf85ae97cb39fd7014259faf84958325598dcb2c",
+   "size": 1052
+  },
+  {
+   "path": "web/photos/NMSI-1000.webp",
+   "type": "blob",
+   "sha": "8a354d8af3c940c7826468fa4090fb27cf60bd7e",
+   "size": 64924
+  },
+  {
+   "path": "web/photos/NMSI-1900.webp",
+   "type": "blob",
+   "sha": "7ffb9d4bddf745e4894c139521aac4a02271317d",
+   "size": 202098
+  },
+  {
+   "path": "web/photos/PEM-1000.webp",
+   "type": "blob",
+   "sha": "aaa8c5a8728ea95d68bca82795c29d5a1cad842f",
+   "size": 43330
+  },
+  {
+   "path": "web/photos/PEM-1900.webp",
+   "type": "blob",
+   "sha": "7d3cf976c3a7712807608f017dc21def6226d3d0",
+   "size": 121714
+  },
+  {
+   "path": "web/photos/PEM-eau.webp",
+   "type": "blob",
+   "sha": "ece5829d348acaa9684ccac13df4e37b1b72c047",
+   "size": 1692
+  },
+  {
+   "path": "web/photos/SGMP-1000.webp",
+   "type": "blob",
+   "sha": "a6ac9253a09991decdb2cd4247f4d547c74e3962",
+   "size": 73170
+  },
+  {
+   "path": "web/photos/SGMP-1900.webp",
+   "type": "blob",
+   "sha": "f40b3c55775bf61c59387352c0c8943ac11f4572",
+   "size": 229762
+  },
+  {
+   "path": "web/photos/SGMP-eau.webp",
+   "type": "blob",
+   "sha": "21091fd10dd17193ebf286adfafad06c517be34e",
+   "size": 1194
+  },
+  {
+   "path": "web/photos/SSIP-1000.webp",
+   "type": "blob",
+   "sha": "356cf27f698a5d6aff1445300f31eb8dd30929f6",
+   "size": 63350
+  },
+  {
+   "path": "web/photos/SSIP-1900.webp",
+   "type": "blob",
+   "sha": "d306fae40ff5332367f63240640a81301b5ec5d9",
+   "size": 226658
+  },
+  {
+   "path": "web/photos/SSIP-eau.webp",
+   "type": "blob",
+   "sha": "69987e1793360e05ed3c6f4dfec58eeef9315108",
+   "size": 1540
+  },
+  {
+   "path": "web/photos/STMO-1000.webp",
+   "type": "blob",
+   "sha": "4e1ecef747344ee52ba0aed7b4ec722b6576495d",
+   "size": 45990
+  },
+  {
+   "path": "web/photos/STMO-1900.webp",
+   "type": "blob",
+   "sha": "b3cef2d89087f04de905354671f0546ec4fb1696",
+   "size": 168714
+  },
+  {
+   "path": "web/photos/STMO-eau.webp",
+   "type": "blob",
+   "sha": "986a1282555813e973b791cecede570ec1d4746d",
+   "size": 994
+  },
+  {
+   "path": "web/photos/logos-campus.webp",
+   "type": "blob",
+   "sha": "b3fa4bc0e0825cc701c3562f04f6adcdd64111ee",
+   "size": 43688
+  },
+  {
+   "path": "web/photos/page-accueil.webp",
+   "type": "blob",
+   "sha": "aa2678e6a4e50f6c45fc4f9431bd4c51af574aa9",
+   "size": 68736
+  },
+  {
+   "path": "web/photos/page-actualites.webp",
+   "type": "blob",
+   "sha": "ddac0b38cd5f33677ea44385c3a9f65ac8033d20",
+   "size": 98422
+  },
+  {
+   "path": "web/photos/page-annonces.webp",
+   "type": "blob",
+   "sha": "6115603a19803372f7fe1f8398db4035c27f78a1",
+   "size": 10536
+  },
+  {
+   "path": "web/photos/page-assistance.webp",
+   "type": "blob",
+   "sha": "3b4af19704dcf12c5d42daa665688d8194f86b50",
+   "size": 69152
+  },
+  {
+   "path": "web/photos/page-campus.webp",
+   "type": "blob",
+   "sha": "0162c8371edacfd39b2d7ae5f84e5d336308cece",
+   "size": 81952
+  },
+  {
+   "path": "web/photos/page-infos.webp",
+   "type": "blob",
+   "sha": "5250e9e48e774e0eea2c5282b8c54bed54a47a54",
+   "size": 45038
+  },
+  {
+   "path": "web/photos/page-opportunites.webp",
+   "type": "blob",
+   "sha": "1d4ef7bc228399de10bebbbf592fa5e3265dca54",
+   "size": 54626
+  },
+  {
+   "path": "web/photos/page-parcours.webp",
+   "type": "blob",
+   "sha": "81eb7d3fd5b6efd44b6cadd4e273fc05634dae0d",
+   "size": 32714
+  },
+  {
+   "path": "web/photos/page-recherche.webp",
+   "type": "blob",
+   "sha": "144eac7cffdd4dc7021868f72287c2ebe3fe3aa5",
+   "size": 47402
+  },
+  {
+   "path": "web/photos/vignettes.webp",
+   "type": "blob",
+   "sha": "2521acb6ffea5893558b5285b5e46ff8a8fed5d8",
+   "size": 34852
+  },
+  {
    "path": "web/style.css",
    "type": "blob",
-   "sha": "5a34fc5229b1ae331f96881a21210c85cbf1ec89",
-   "size": 16407
+   "sha": "067154fe730f9a32052b5d770afef72e85bfe77e",
+   "size": 32674
   },
   {
    "path": "web/sw.js",
    "type": "blob",
-   "sha": "73caac44359eceacfd910ac4e55f95e3330a3ad2",
-   "size": 2339
+   "sha": "688a7ce33776ebb357a13ea1edea9e91d442a854",
+   "size": 1994
+  },
+  {
+   "path": "web/vendor/LICENSES.txt",
+   "type": "blob",
+   "sha": "0b286a3ea21d52e77bb44268fd1f5e394085750f",
+   "size": 6809
+  },
+  {
+   "path": "web/vendor/archivo-latin.woff2",
+   "type": "blob",
+   "sha": "76fb0c347041df5356d961b250828d9567f19f52",
+   "size": 103264
+  },
+  {
+   "path": "web/vendor/d3-7.9.0.min.js",
+   "type": "blob",
+   "sha": "33bb880268a5403d6aa21a12389470cebd66e512",
+   "size": 279706
+  },
+  {
+   "path": "web/vendor/goatcounter-count.js",
+   "type": "blob",
+   "sha": "3b5f6bc87a35c67875fd3efe52e75f8317949d85",
+   "size": 9213
+  },
+  {
+   "path": "web/vendor/topojson-client-3.1.0.min.js",
+   "type": "blob",
+   "sha": "41433fa09fe01f1d5c8498ad74b79b4830d6378c",
+   "size": 7169
+  },
+  {
+   "path": "web/vendor/world-atlas-2.0.2-countries-110m.json",
+   "type": "blob",
+   "sha": "055d19ffcf3133435978527737ff8ad37a568c59",
+   "size": 107761
+  },
+  {
+   "path": "web/voeux-2027.webp",
+   "type": "blob",
+   "sha": "55a9ffb471a28dabbbcc704255b5df7b9f3649f4",
+   "size": 235158
   },
   {
    "path": "web/welcome.webp",
