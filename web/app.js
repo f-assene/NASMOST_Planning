@@ -425,7 +425,7 @@ if ("IntersectionObserver" in window) new IntersectionObserver((l) => document.b
 function setTopbar({ title, subtitle, back, actions = true, weekbar = false, tabs = false }) {
   $("title").innerHTML = esc(title) + (subtitle ? `<small>${esc(subtitle)}</small>` : "");
   document.title = title === "NASMOST Planning" ? title : `${title} · NASMOST Planning`;
-  $("backButton").hidden = !back; $("backButton").onclick = () => (history.length > 1 ? history.back() : go("#/"));
+  $("backButton").hidden = !back; $("backButton").onclick = () => (history.length > 1 && state.page !== "planning" ? history.back() : go("#/")); // l'emploi du temps revient toujours à l'accueil
   $("weekbar").hidden = !weekbar; $("tabs").hidden = !tabs; $("main").className = "main";
   $("actions").innerHTML = !actions ? "" :
     `<button class="icon-button" title="${esc(T().search)}" data-go="#/recherche">${svg("search")}</button>` +
@@ -440,6 +440,7 @@ function toggleMenu() {
   if (!menu.hidden) { menu.hidden = true; return; }
   const t = T(), dot = (space) => (unseen(space) ? "dot" : "");
   menu.innerHTML = [
+    ...(state.page ? [["#/", lang === "en" ? "Home page" : "Page d'accueil", ""]] : []),
     ["#/parcours", t.menuParcours, ""], ["#/accueil", t.menuWelcome, dot("accueil")], ["#/assistance", t.menuHelp, dot("assistance")],
     ["#/opportunites", t.menuOpportunities, dot("opportunites")], ["#/campus", t.menuCampus, dot("campus")],
     ["lang", t.menuLanguage, ""], ["color", t.menuColor, ""], ["#/infos", t.menuAbout, aboutUnseen() ? "dot" : ""], ["apk", t.menuApk, ""],
